@@ -21,7 +21,7 @@ class AdminService implements IAdminService {
   constructor(adminRepository: IAdminRepository) {
     this._adminRepository = adminRepository;
   }
-  async loginAdmin(email: string, password: string): Promise<{ adminAccessToken: string; refreshToken: string; admin: IAdmin | null }> {
+  async loginAdmin(email: string, password: string): Promise<{ accessToken: string; refreshToken: string; admin: IAdmin | null }> {
     
     logger.info(`checking login things`);
     const admin = await this._adminRepository.findUserByEmail(email);
@@ -48,7 +48,7 @@ class AdminService implements IAdminService {
     logger.info(admin2);
     logger.info(newRefreshToken);
     // return AdminMapper.toLoginResponse(admin, adminAccessToken, newRefreshToken);
-     return { adminAccessToken, refreshToken: newRefreshToken, admin };
+     return { accessToken:adminAccessToken, refreshToken: newRefreshToken, admin };
   }
 
 
@@ -97,10 +97,6 @@ class AdminService implements IAdminService {
 
   async updateCustomerBlockStatus(customerId: string, newStatus: number): Promise<ICustomer | null> { {
     logger.info('Processing status update:', customerId, newStatus);
-    // const user = await this._adminRepository.findCustomerById(customerId);
-    // if (!user) throw new Error('User not found');
-    // let updateData: Partial<ICustomer> = { blockStatus: newStatus };
-    // return await this._adminRepository.updateCustomerStatus(customerId, updateData);
     const customer = await this._adminRepository.findCustomerById(customerId);
 
     if (!customer) {

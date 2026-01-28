@@ -7,8 +7,7 @@
 // }
 
 export interface AdminLoginResponseDTO {
-  adminAccessToken: string;
-  refreshToken: string;
+  accessToken: string;
   admin: {
     id: string;
     email: string;

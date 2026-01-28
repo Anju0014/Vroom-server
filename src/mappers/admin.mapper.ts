@@ -26,11 +26,9 @@ export class AdminMapper {
   static toLoginResponse(
     admin: IAdmin,
     accessToken: string,
-    refreshToken: string
   ): AdminLoginResponseDTO {
     return {
-      adminAccessToken: accessToken,
-      refreshToken,
+      accessToken,
       admin: {
         id: admin._id.toString(),
         email: admin.email,

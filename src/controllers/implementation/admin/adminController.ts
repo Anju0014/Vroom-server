@@ -8,6 +8,9 @@ import { getCookieOptions } from '../../../utils/cookieOptions';
 import { AdminLoginRequestDTO } from '../../../dtos/admin/adminLogin.request.dto';
 import { UpdateCustomerBlockStatusRequestDTO } from '../../../dtos/customer/customerStatusUpdate.request.dto';
 import logger from '../../../utils/logger';
+import { AdminMapper } from '../../../mappers/admin.mapper';
+import { CustomerMapper } from '../../../mappers/customer.mapper';
+import { CarOwnerMapper } from '../../../mappers/carOwner.mapper';
 
 class AdminController implements IAdminController {
   private _adminService: IAdminService;
@@ -27,16 +30,27 @@ class AdminController implements IAdminController {
         return;
       }
 
-      const responseDTO = await this._adminService.loginAdmin(email, password);
+      const { accessToken, refreshToken, admin } = await this._adminService.loginAdmin(
+        email,
+        password
+      );
 
-      res.cookie('adminRefreshToken', responseDTO.refreshToken, getCookieOptions(true));
-      res.cookie('adminAccessToken', responseDTO.adminAccessToken, getCookieOptions(false));
+      if (!admin) {
+        res.status(StatusCode.NOT_FOUND).json({
+          success: false,
+          message: MESSAGES.ERROR.ADMIN_NOT_FOUND,
+        });
+        return;
+      }
 
+      res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+      res.cookie('accessToken', accessToken, getCookieOptions(false))
 
+      const adminLoginResponseDTO = AdminMapper.toLoginResponse(admin, accessToken);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
-        data: responseDTO,
+        data: adminLoginResponseDTO,
       });
     } catch (error) {
       logger.error('LoginError from Admin:', error);
@@ -46,7 +60,7 @@ class AdminController implements IAdminController {
 
   async logoutAdmin(req: Request, res: Response): Promise<void> {
     try {
-      const refreshToken = req.cookies.adminRefreshToken;
+      const refreshToken = req.cookies.refreshToken;
       if (!refreshToken) {
         logger.info('No refresh token found');
         res.status(StatusCode.BAD_REQUEST).json({
@@ -57,7 +71,7 @@ class AdminController implements IAdminController {
       }
       await this._adminService.logoutAdmin(refreshToken);
 
-      res.clearCookie('adminRefreshToken', {
+      res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
@@ -82,7 +96,7 @@ class AdminController implements IAdminController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.CUSTOMERS_FETCHED,
-        data: customers,
+        data: CustomerMapper.toDTOList(customers),
         total,
       });
     } catch (error) {
@@ -100,7 +114,7 @@ class AdminController implements IAdminController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.OWNERS_FETCHED || 'Car owners fetched successfully',
-        data: carOwners,
+        data: CarOwnerMapper.toDTOList(carOwners),
         total,
       });
     } catch (error) {
@@ -133,7 +147,7 @@ class AdminController implements IAdminController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Customer status updated successfully',
-        data: updatedCustomer,
+        data: CustomerMapper.toDTO(updatedCustomer),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);

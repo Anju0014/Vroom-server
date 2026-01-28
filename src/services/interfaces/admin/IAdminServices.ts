@@ -7,7 +7,7 @@ export interface IAdminService {
   loginAdmin(
     email: string,
     password: string
-  ): Promise<{ admin: IAdmin | null; adminAccessToken: string; refreshToken: string }>;
+  ): Promise<{ admin: IAdmin | null; accessToken: string; refreshToken: string }>;
   logoutAdmin(refreshToken: string): Promise<void>;
   listAllCustomers(
     page: number,
