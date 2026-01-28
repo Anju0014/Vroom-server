@@ -38,41 +38,41 @@ const customerDashBoardRepository = new CustomerDashBoardRepository();
 const customerDashBoardService = new CustomerDashBoardService(customerDashBoardRepository);
 const customerDashBoardController = new CustomerDashBoardController(customerDashBoardService);
 
-customerRouter.post('/signup', (req, res) => customerController.registerBasicDetails(req, res));
+customerRouter.post('/sign-up', (req, res) => customerController.registerBasicDetails(req, res));
 
-customerRouter.post('/verifyotp', (req, res) => customerController.verifyOtp(req, res));
+customerRouter.post('/verify-otp', (req, res) => customerController.verifyOtp(req, res));
 
-customerRouter.post('/resendotp', (req, res) => customerController.resendOtp(req, res));
+customerRouter.post('/resend-otp', (req, res) => customerController.resendOtp(req, res));
 
-customerRouter.post('/forgotpassword', (req, res) => customerController.forgotPassword(req, res));
+customerRouter.post('/forgot-password', (req, res) => customerController.forgotPassword(req, res));
 
-customerRouter.post('/resetpassword', (req, res) => customerController.resetPassword(req, res));
+customerRouter.post('/reset-password', (req, res) => customerController.resetPassword(req, res));
 
 customerRouter.post('/login', (req, res) => customerController.login(req, res));
 
-customerRouter.post('/changepassword', authMiddleware, (req, res) =>
+customerRouter.post('/me/password', authMiddleware, (req, res) =>
   customerController.changePassword(req, res)
 );
 
-customerRouter.post('/refreshToken', (req, res) =>
+customerRouter.post('/refresh-token', (req, res) =>
   customerController.renewRefreshAccessToken(req, res)
 );
 
-customerRouter.post('/logout', (req, res) => customerController.logout(req, res));
+customerRouter.post('/auth/logout', (req, res) => customerController.logout(req, res));
 
-customerRouter.post('/googleSignIn', (req, res) => customerController.googleSignIn(req, res));
+customerRouter.post('/auth/google', (req, res) => customerController.googleSignIn(req, res));
 
 // customerRouter.post('/googleSignOut', (req, res) => customerController.googleSignOut(req, res));
 
-customerRouter.get('/getCustomerProfile', authMiddleware, (req, res) =>
+customerRouter.get('/me', authMiddleware, (req, res) =>
   customerController.getCustomerProfile(req, res)
 );
 
-customerRouter.put('/updateProfile', authMiddleware, (req, res) =>
+customerRouter.put('/me', authMiddleware, (req, res) =>
   customerController.updateProfileCustomer(req, res)
 );
 
-customerRouter.put('/updateProfileIdProof', authMiddleware, (req, res) =>
+customerRouter.put('/me/id-proof', authMiddleware, (req, res) =>
   customerController.updateProfileCustomerIdProof(req, res)
 );
 
@@ -88,39 +88,39 @@ customerRouter.get('/car/featured', (req, res) =>
   customerCarAndBookingController.getFeaturedCars(req, res)
 );
 
-customerRouter.get('/car/getAllCars', (req, res) =>
+customerRouter.get('/cars', (req, res) =>
   customerCarAndBookingController.getAllCars(req, res)
 );
 
-customerRouter.get('/car/getCarDetails/:carId', (req, res) =>
+customerRouter.get('/car/car-details/:carId', (req, res) =>
   customerCarAndBookingController.getCarDetail(req, res)
 );
 
-customerRouter.get('/car/getBookingDetails/:carId', (req, res) =>
+customerRouter.get('/car/booking-details/:carId', (req, res) =>
   customerCarAndBookingController.getbookedDatesCars(req, res)
 );
 
 customerRouter.post('/bookings/create', (req, res) =>
   customerCarAndBookingController.createPendingBooking(req, res)
 );
-customerRouter.get('/bookings/checkBookingAvailability', (req, res) =>
+customerRouter.get('/bookings/availability', (req, res) =>
   customerCarAndBookingController.checkBookingAvailability(req, res)
 );
 customerRouter.patch(`/bookings/:bookingId/confirm`, (req, res) =>
   customerCarAndBookingController.confirmBooking(req, res)
 );
-customerRouter.patch(`/bookings/:bookingId/updatePendingBooking`, (req, res) =>
+customerRouter.patch(`/bookings/:bookingId/pendingBooking`, (req, res) =>
   customerCarAndBookingController.updatePendingBooking(req, res)
 );
 customerRouter.patch(`/bookings/:bookingId/fail`, (req, res) =>
   customerCarAndBookingController.failedBooking(req, res)
 );
 
-customerRouter.get('/getCustomerBookingDetails', authMiddleware, (req, res) =>
+customerRouter.get('/me/bookings', authMiddleware, (req, res) =>
   customerDashBoardController.getCustomerBookingDetails(req, res)
 );
 
-customerRouter.get('/getCustomerWalletDetails', authMiddleware, (req, res) =>
+customerRouter.get('/me/wallet', authMiddleware, (req, res) =>
   customerDashBoardController.getCustomerwalletDetails(req, res)
 );
 customerRouter.patch(`/bookings/:bookingId/cancel`, (req, res) =>

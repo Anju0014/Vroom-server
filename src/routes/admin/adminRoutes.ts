@@ -21,9 +21,9 @@ const adminOwnerController = new AdminOwnerController(adminOwnerService);
 
 // adminRouter.post("/resetpassword",(req,res)=>adminController.resetPasswordOwner(req,res))
 
-adminRouter.post('/login', (req, res) => adminController.loginAdmin(req, res));
+adminRouter.post('/auth/login', (req, res) => adminController.loginAdmin(req, res));
 
-adminRouter.post('/logout', (req, res) => adminController.logoutAdmin(req, res));
+adminRouter.post('/auth/logout', (req, res) => adminController.logoutAdmin(req, res));
 
 adminRouter.get('/customers', (req, res) => adminController.getAllCustomers(req, res));
 
@@ -39,23 +39,23 @@ adminRouter.get('/ownerpending', (req, res) =>
   adminOwnerController.getAllOwnersforVerify(req, res)
 );
 
-adminRouter.patch('/customers/updateblockstatus/:userId', (req, res) =>
+adminRouter.patch('/customers/block-status/:userId', (req, res) =>
   adminController.updateCustomerBlockStatus(req, res)
 );
 
-adminRouter.patch('/owners/updateblockstatus/:userId', (req, res) =>
+adminRouter.patch('/owners/block-status/:userId', (req, res) =>
   adminOwnerController.updateOwnerBlockStatus(req, res)
 );
 
-adminRouter.patch('/owners/updateverifystatus/:userId', (req, res) =>
+adminRouter.patch('/owners/verify-status/:userId', (req, res) =>
   adminOwnerController.updateOwnerVerifyStatus(req, res)
 );
 
-adminRouter.patch('/cars/updateblockstatus/:carId', (req, res) =>
+adminRouter.patch('/cars/block-status/:carId', (req, res) =>
   adminOwnerController.updateCarBlockStatus(req, res)
 );
 
-adminRouter.patch('/cars/updateverifystatus/:carId', (req, res) =>
+adminRouter.patch('/cars/verify-status/:carId', (req, res) =>
   adminOwnerController.updateCarVerifyStatus(req, res)
 );
 
