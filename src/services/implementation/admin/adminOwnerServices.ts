@@ -92,7 +92,7 @@ class AdminOwnerService implements IAdminOwnerService {
   async updateOwnerVerifyStatus(
     ownerId: string,
     verifyDetails: Partial<ICarOwner>
-  ):  Promise<ICarOwner | null> {
+  ):  Promise<ICarOwner> {
     const { verifyStatus, rejectionReason } = verifyDetails;
     if (verifyStatus === -1 && !rejectionReason) {
       throw new Error('Reason is required when rejecting');
@@ -125,7 +125,7 @@ class AdminOwnerService implements IAdminOwnerService {
   async updateOwnerBlockStatus(
     ownerId: string,
     newStatus: number
-  ): Promise<ICarOwner | null> {
+  ): Promise<ICarOwner> {
     logger.info('Processing status update:', ownerId, newStatus);
     const user = await this._adminOwnerRepository.findCarOwnerById(ownerId);
     if (!user) throw new Error('User not found');
@@ -140,25 +140,25 @@ class AdminOwnerService implements IAdminOwnerService {
     return updatedOwner;
   }
 
-  async updateCarBlockStatus(carId: string, newStatus: number):Promise<ICar | null> {
+  async updateCarBlockStatus(carId: string, newStatus: number):Promise<ICar> {
     logger.info('Processing status update:', carId, newStatus);
     const car = await this._adminOwnerRepository.findCarById(carId);
     if (!car) throw new Error('Car not found');
     let updateData: Partial<ICar> = { blockStatus: newStatus };
-     return await this._adminOwnerRepository.updateCarStatus(carId, updateData);
+     const updatedCar=await this._adminOwnerRepository.updateCarStatus(carId, updateData);
     // const updatedCar = await this._adminOwnerRepository.updateCarStatus(carId, {
     //   blockStatus: newStatus,
     // });
 
-    // if (!updatedCar) throw new Error('Error updating car block status');
+     if (!updatedCar) throw new Error('Error updating car block status');
 
-    // return AdminOwnerMapper.toCarVerifyDTO(updatedCar);
+    return updatedCar;
   }
 
   async updateCarVerifyStatus(
     carId: string,
     verifyDetails: Partial<ICar>
-  ): Promise<ICar | null> {
+  ): Promise<ICar> {
     const { verifyStatus, rejectionReason } = verifyDetails;
 
     if (verifyStatus === -1 && !rejectionReason) {

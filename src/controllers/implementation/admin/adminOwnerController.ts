@@ -4,6 +4,7 @@ import { IAdminOwnerService } from '../../../services/interfaces/admin/IAdminOwn
 import { StatusCode } from '../../../constants/statusCode';
 import { MESSAGES } from '../../../constants/message';
 import logger from '../../../utils/logger';
+import { AdminOwnerMapper } from '../../../mappers/adminOwner.mapper';
 
 class AdminOwnerController implements IAdminOwnerController {
   private _adminOwnerService: IAdminOwnerService;
@@ -26,7 +27,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.OWNERS_FETCHED || 'Car owners fetched successfully',
-        data: carOwners,
+        data: carOwners.map(AdminOwnerMapper.toOwnerVerifyDTO),
         total,
       });
     } catch (error) {
@@ -48,7 +49,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.CARS_FETCHED || 'Cars fetched successfully',
-        data: cars,
+        data: cars.map(AdminOwnerMapper.toCarVerifyDTO),
         total,
       });
     } catch (error) {
@@ -70,7 +71,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.CARS_FETCHED || 'Cars fetched successfully',
-        data: cars,
+        data: cars.map(AdminOwnerMapper.toCarVerifyDTO),
         total,
       });
     } catch (error) {
@@ -93,7 +94,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.BOOKINGS_FETCHED || 'Bookings fetched successfully',
-        data: bookings,
+        data: bookings.map(AdminOwnerMapper.toBookingDTO),
         total,
       });
     } catch (error) {
@@ -115,14 +116,14 @@ class AdminOwnerController implements IAdminOwnerController {
         status === -1
           ? { verifyStatus: status, rejectionReason: reason }
           : { verifyStatus: status };
-      let updatedUser = await this._adminOwnerService.updateOwnerVerifyStatus(
+      let updatedOwner = await this._adminOwnerService.updateOwnerVerifyStatus(
         userId,
         verifyDetails
       );
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Owner status updated successfully',
-        user: updatedUser,
+        data: AdminOwnerMapper.toOwnerVerifyDTO(updatedOwner),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
@@ -145,7 +146,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Owner status updated successfully',
-        user: updatedUser,
+        user: AdminOwnerMapper.toOwnerVerifyDTO(updatedUser)
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
@@ -169,7 +170,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Car status updated successfully',
-        car: updatedCar,
+        car: AdminOwnerMapper.toCarVerifyDTO(updatedCar),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
@@ -194,7 +195,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Car status updated successfully',
-        car: updatedCar,
+        car: AdminOwnerMapper.toCarVerifyDTO(updatedCar),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
