@@ -7,7 +7,7 @@ export interface ICustomerService {
   loginCustomer(
     email: string,
     password: string
-  ): Promise<{ customer: ICustomer | null; refreshToken: string; customerAccessToken: string }>;
+  ): Promise<{ customer: ICustomer | null; refreshToken: string; accessToken: string }>;
   renewAuthToken(oldRefreshToken: string): Promise<{ accessToken: string; refreshToken: string }>;
   forgotPassword(email: string): Promise<void>;
   resetPassword(token: string, newPassword: string, role: string): Promise<string>;
@@ -23,7 +23,7 @@ export interface ICustomerService {
     image: string,
     provider: string,
     role?: string
-  ): Promise<{ customerAccessToken: string; refreshToken: string; customer: ICustomer | null }>;
+  ): Promise<{ accessToken: string; refreshToken: string; customer: ICustomer | null }>;
   getCustomerProfile(customerId: string): Promise<{ customer: ICustomer }>;
   updateCustomerProfile(customerId: string, updatedData: Partial<ICustomer>): Promise<ICustomer>;
   updateCustomerProfileId(customerId: string, updatedData: Partial<ICustomer>): Promise<ICustomer>;

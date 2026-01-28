@@ -117,7 +117,7 @@ class CustomerService implements ICustomerService {
   async loginCustomer(
     email: string,
     password: string
-  ): Promise<{ customerAccessToken: string; refreshToken: string; customer: ICustomer | null }> {
+  ): Promise<{ accessToken: string; refreshToken: string; customer: ICustomer | null }> {
     logger.info(`checking login things`);
     const customer = await this._customerRepository.findUserByEmail(email);
     if (!customer) {
@@ -147,7 +147,7 @@ class CustomerService implements ICustomerService {
 
     await this._customerRepository.updateRefreshToken(customer._id.toString(), newRefreshToken);
 
-    return { customerAccessToken, refreshToken: newRefreshToken, customer };
+    return { accessToken:customerAccessToken, refreshToken: newRefreshToken, customer };
   }
 
   async renewAuthToken(
@@ -258,7 +258,7 @@ class CustomerService implements ICustomerService {
     profileImage: string,
     provider: string,
     role?: string
-  ): Promise<{ customerAccessToken: string; refreshToken: string; customer: ICustomer | null }> {
+  ): Promise<{ accessToken: string; refreshToken: string; customer: ICustomer | null }> {
     let customer = await this._customerRepository.findUserByEmail(email);
 
     logger.info('google login', customer);
@@ -288,7 +288,7 @@ class CustomerService implements ICustomerService {
 
     await this._customerRepository.updateRefreshToken(customer._id.toString(), refreshToken);
     // let customer2 = await this._customerRepository.findUserByEmail(email);
-    return { customerAccessToken, refreshToken, customer };
+    return { accessToken:customerAccessToken, refreshToken, customer };
   }
 
   async getCustomerProfile(customerId: string): Promise<{ customer: ICustomer }> {

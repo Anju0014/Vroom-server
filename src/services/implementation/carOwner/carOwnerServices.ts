@@ -124,7 +124,7 @@ class CarOwnerService implements ICarOwnerService {
   async loginCarOwner(
     email: string,
     password: string
-  ): Promise<{ ownerAccessToken: string; refreshToken: string; carOwner: ICarOwner | null }> {
+  ): Promise<{ accessToken: string; refreshToken: string; carOwner: ICarOwner | null }> {
     logger.info(`checking login things`);
     const carOwner = await this._carOwnerRepository.findUserByEmail(email);
     logger.info(carOwner);
@@ -155,7 +155,7 @@ class CarOwnerService implements ICarOwnerService {
 
     this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), newRefreshToken);
 
-    return { ownerAccessToken, refreshToken: newRefreshToken, carOwner };
+    return { accessToken:ownerAccessToken, refreshToken: newRefreshToken, carOwner };
   }
 
   async renewAuthToken(
@@ -308,7 +308,7 @@ class CarOwnerService implements ICarOwnerService {
     profileImage: string,
     provider: string,
     role?: string
-  ): Promise<{ ownerAccessToken: string; refreshToken: string; carOwner: ICarOwner | null }> {
+  ): Promise<{ accessToken: string; refreshToken: string; carOwner: ICarOwner | null }> {
     let carOwner = await this._carOwnerRepository.findUserByEmail(email);
 
     if (carOwner && carOwner.blockStatus === 1) {
@@ -336,7 +336,7 @@ class CarOwnerService implements ICarOwnerService {
 
     await this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), refreshToken);
     await this._carOwnerRepository.findUserByEmail(email);
-    return { ownerAccessToken, refreshToken, carOwner };
+    return { accessToken:ownerAccessToken, refreshToken, carOwner };
   }
 
   async getOwnerProfile(ownerId: string): Promise<ICarOwner> {

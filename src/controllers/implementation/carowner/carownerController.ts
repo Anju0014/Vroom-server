@@ -72,11 +72,11 @@ class CarOwnerController implements ICarOwnerController {
         return;
       }
 
-      const { ownerAccessToken, refreshToken, carOwner } =
+      const { accessToken, refreshToken, carOwner } =
         await this._carOwnerService.loginCarOwner(email, password);
 
-      res.cookie('carOwnerRefreshToken', refreshToken, getCookieOptions(true));
-      res.cookie('carOwnerAccessToken', ownerAccessToken, getCookieOptions(false));
+      res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+      res.cookie('accessToken', accessToken, getCookieOptions(false));
 
       if (!carOwner) {
         res.status(StatusCode.NOT_FOUND).json({ error: 'carOwner not found' });
@@ -85,7 +85,7 @@ class CarOwnerController implements ICarOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
-        ownerAccessToken,
+        accessToken,
         user: CarOwnerMapper.toPublicDTO(carOwner!),
       });
     } catch (error) {
@@ -97,7 +97,7 @@ class CarOwnerController implements ICarOwnerController {
   async renewRefreshAccessTokenOwner(req: Request, res: Response): Promise<void> {
     try {
       logger.info('Reached renewRefreshAccessTokenOwner');
-      const oldRefreshToken = req.cookies.carOwnerRefreshToken;
+      const oldRefreshToken = req.cookies.refreshToken;
       if (!oldRefreshToken) {
         res
           .status(StatusCode.UNAUTHORIZED)
@@ -108,8 +108,8 @@ class CarOwnerController implements ICarOwnerController {
       const { accessToken, refreshToken } =
         await this._carOwnerService.renewAuthToken(oldRefreshToken);
 
-      res.cookie('carOwnerRefreshToken', refreshToken, getCookieOptions(true));
-      res.cookie('carOwnerAccessToken', accessToken, getCookieOptions(false));
+      res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+      res.cookie('accessToken', accessToken, getCookieOptions(false));
       res.status(StatusCode.OK).json({ success: true, accessToken });
     } catch (error) {
       if (error instanceof Error) {
@@ -257,10 +257,10 @@ class CarOwnerController implements ICarOwnerController {
         return;
       }
 
-      const { ownerAccessToken, refreshToken, carOwner } =
+      const { accessToken, refreshToken, carOwner } =
         await this._carOwnerService.loginOwnerGoogle(fullName, email, profileImage, provider, role);
 
-      res.cookie('carOwnerRefreshToken', refreshToken, {
+      res.cookie('refreshToken', refreshToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
@@ -278,7 +278,7 @@ class CarOwnerController implements ICarOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
-        ownerAccessToken,
+        accessToken,
         user: CarOwnerMapper.toPublicDTO(carOwner),
       });
     } catch (error) {

@@ -68,20 +68,20 @@ class CustomerContoller implements ICustomerController {
         return;
       }
 
-      const { customerAccessToken, refreshToken, customer } =
+      const { accessToken, refreshToken, customer } =
         await this._customerService.loginCustomer(email, password);
 
-      res.cookie('customerRefreshToken', refreshToken, getCookieOptions(true));
-      res.cookie('customerAccessToken', customerAccessToken, getCookieOptions(false));
+      res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+      res.cookie('accessToken', accessToken, getCookieOptions(false));
       if (!customer) {
         res.status(StatusCode.NOT_FOUND).json({ error: 'Customer not found' });
         return;
       }
-      console.log(customerAccessToken)
+      console.log(accessToken)
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
-        customerAccessToken,
+        accessToken,
         user: CustomerMapper.toAuthDTO(customer),
         // user: {
         //   id: customer._id,
@@ -99,7 +99,7 @@ class CustomerContoller implements ICustomerController {
   async renewRefreshAccessToken(req: Request, res: Response): Promise<void> {
     try {
       logger.info('reached here at renewal');
-      const oldRefreshToken = req.cookies.customerRefreshToken;
+      const oldRefreshToken = req.cookies.refreshToken;
       if (!oldRefreshToken) {
         res
           .status(StatusCode.UNAUTHORIZED)
@@ -109,8 +109,8 @@ class CustomerContoller implements ICustomerController {
       const { accessToken, refreshToken } =
         await this._customerService.renewAuthToken(oldRefreshToken);
 
-      res.cookie('customerRefreshToken', refreshToken, getCookieOptions(true));
-      res.cookie('customerAccessToken', accessToken, getCookieOptions(false));
+      res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+      res.cookie('accessToken', accessToken, getCookieOptions(false));
 
       res.status(StatusCode.OK).json({ success: true, accessToken });
     } catch (error) {
@@ -196,7 +196,7 @@ class CustomerContoller implements ICustomerController {
       // res.clearCookie("customerRefreshToken", {
       //   ...getCookieOptions(true),
       // });
-      res.clearCookie('customerRefreshToken', {
+      res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
@@ -223,7 +223,7 @@ class CustomerContoller implements ICustomerController {
         return;
       }
 
-      const { customerAccessToken, refreshToken, customer } =
+      const { accessToken, refreshToken, customer } =
         await this._customerService.loginCustomerGoogle(
           fullName,
           email,
@@ -231,14 +231,14 @@ class CustomerContoller implements ICustomerController {
           provider,
           role
         );
-      res.cookie('customerRefreshToken', refreshToken, {
+      res.cookie('refreshToken', refreshToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
         maxAge: 7 * 24 * 60 * 60 * 1000,
       });
 
-      res.cookie('customerAccessToken', customerAccessToken, {
+      res.cookie('accessToken', accessToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
@@ -253,7 +253,7 @@ class CustomerContoller implements ICustomerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: 'Login successful',
-        customerAccessToken,
+        accessToken,
         user: customer ? CustomerMapper.toAuthDTO(customer) : null,
       });
     } catch (error) {
