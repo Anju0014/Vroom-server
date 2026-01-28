@@ -38,7 +38,7 @@ class AdminController implements IAdminController {
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
         data: responseDTO,
       });
-    } catch (error: any) {
+    } catch (error) {
       logger.error('LoginError from Admin:', error);
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
@@ -85,7 +85,7 @@ class AdminController implements IAdminController {
         data: customers,
         total,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -103,7 +103,7 @@ class AdminController implements IAdminController {
         data: carOwners,
         total,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -135,7 +135,7 @@ class AdminController implements IAdminController {
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Customer status updated successfully',
         data: updatedCustomer,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }

@@ -260,8 +260,8 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
       });
 
       res.status(StatusCode.OK).json({ success: true });
-    } catch (err: any) {
-      this.handleError(res, err, StatusCode.BAD_REQUEST);
+    } catch (error) {
+      this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
   }
 

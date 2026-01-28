@@ -22,7 +22,7 @@ class NotificationController implements INotificationController {
         success: true,
         data: notification,
       });
-    } catch (error: any) {
+    } catch (error) {
       logger.error('Create Notification Error:', error);
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
@@ -44,7 +44,7 @@ class NotificationController implements INotificationController {
         success: true,
         data: notifications,
       });
-    } catch (error: any) {
+    } catch (error) {
       logger.error('Get Notifications Error:', error);
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
@@ -69,7 +69,7 @@ class NotificationController implements INotificationController {
         success: true,
         data: updated,
       });
-    } catch (error: any) {
+    } catch (error) {
       logger.error('Mark As Read Error:', error);
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
@@ -93,7 +93,7 @@ class NotificationController implements INotificationController {
         success: true,
         count,
       });
-    } catch (error: any) {
+    } catch (error) {
       logger.error('Unread Count Error:', error);
 
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);

@@ -61,7 +61,7 @@ export const createPaymentData = async (req: Request, res: Response): Promise<vo
         'statusCode' in err && typeof err.statusCode === 'number'
           ? err.statusCode
           : StatusCode.BAD_REQUEST;
-      logger.error('Stripe error:', err.message, 'Code:', (err as any).code);
+      logger.error('Stripe error:', err.message);
       res.status(statusCode).json({ error: err.message });
       return;
     }

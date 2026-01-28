@@ -22,7 +22,7 @@ export interface BookingUserData {
   ownerContact: string;
   startDate: string;
   endDate: string;
-  totalPrice: 200;
+  totalPrice: number;
   status: string;
   createdAt: string;
   pickupLocation: string;

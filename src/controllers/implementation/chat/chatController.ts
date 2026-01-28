@@ -20,7 +20,7 @@ class ChatController implements IChatController {
       logger.info(',,,,,,,,,,,,,,,,,,,,,,,,,,,,,,', roomId);
       const messages = await this._chatService.fetchMessages(roomId);
       res.status(StatusCode.OK).json(messages);
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
       
     }
@@ -37,7 +37,7 @@ class ChatController implements IChatController {
       const chats = await this._chatService.fetchOwnerChats(ownerId);
       logger.info('ChatService', chats);
       res.status(StatusCode.OK).json(chats);
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
   }

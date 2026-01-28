@@ -327,7 +327,7 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
       const bookingDTOs = CarMapper.toCarBookingDTO(booking);
       logger.info('booking/ ', booking);
       res.status(StatusCode.OK).json({ success: true, booking: bookingDTOs });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
   }

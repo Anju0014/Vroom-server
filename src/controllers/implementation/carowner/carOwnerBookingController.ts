@@ -49,7 +49,7 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
         success: true,
         ...response,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }

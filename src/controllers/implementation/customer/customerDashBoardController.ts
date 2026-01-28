@@ -57,7 +57,7 @@ class CustomerDashBoardController implements ICustomerDashBoardController {
       await generateAndUploadReceipt(bookingId);
       logger.info('booking data', booking);
       res.status(StatusCode.OK).json({ success: true });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }

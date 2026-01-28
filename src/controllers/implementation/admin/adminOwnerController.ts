@@ -29,7 +29,7 @@ class AdminOwnerController implements IAdminOwnerController {
         data: carOwners,
         total,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -51,7 +51,7 @@ class AdminOwnerController implements IAdminOwnerController {
         data: cars,
         total,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -73,7 +73,7 @@ class AdminOwnerController implements IAdminOwnerController {
         data: cars,
         total,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -96,7 +96,7 @@ class AdminOwnerController implements IAdminOwnerController {
         data: bookings,
         total,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -124,7 +124,7 @@ class AdminOwnerController implements IAdminOwnerController {
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Owner status updated successfully',
         user: updatedUser,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -147,7 +147,7 @@ class AdminOwnerController implements IAdminOwnerController {
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Owner status updated successfully',
         user: updatedUser,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
@@ -171,7 +171,7 @@ class AdminOwnerController implements IAdminOwnerController {
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Car status updated successfully',
         car: updatedCar,
       });
-    } catch (error: any) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
