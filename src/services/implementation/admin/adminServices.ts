@@ -120,6 +120,7 @@ class AdminService implements IAdminService {
     return updatedCustomer;
   }
 }
+}
 
 export default AdminService;
 
