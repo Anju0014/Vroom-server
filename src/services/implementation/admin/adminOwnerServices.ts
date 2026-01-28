@@ -22,6 +22,7 @@ import {
 import { BookingListResponseDTO } from '../../../dtos/adminOwner/bookingList.response.dto';
 import { AdminOwnerMapper } from '../../../mappers/adminOwner.mapper';
 import logger from '../../../utils/logger';
+import { IBooking } from '../../../models/booking/bookingModel';
 
 class AdminOwnerService implements IAdminOwnerService {
   private _adminOwnerRepository: IAdminOwnerRepository;
@@ -34,19 +35,10 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ): Promise<OwnerVerifyListResponseDTO> {
+  ): Promise<{ carOwners: ICarOwner[]; total: number }> {
     try {
-      const { carOwners, total } = await this._adminOwnerRepository.getAllOwnerforVerify(
-        page,
-        limit,
-        search
-      );
-
-      return {
-        carOwners: carOwners.map(AdminOwnerMapper.toOwnerVerifyDTO),
-        total,
-      };
-      // return await this._adminOwnerRepository.getAllOwnerforVerify(page, limit, search);
+    
+       return await this._adminOwnerRepository.getAllOwnerforVerify(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -57,19 +49,12 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ): Promise<CarVerifyListResponseDTO> {
+  ): Promise<{ cars: ICar[]; total: number }> {
     try {
-      logger.info('reached222');
-      const { cars, total } = await this._adminOwnerRepository.getAllCarsforVerify(
-        page,
-        limit,
-        search
-      );
-      // return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);
-      return {
-        cars: cars.map(AdminOwnerMapper.toCarVerifyDTO),
-        total,
-      };
+      logger.info('reached222')
+    
+      return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);
+     
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -80,19 +65,10 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ): Promise<CarVerifyListResponseDTO> {
+  ):  Promise<{ cars: ICar[]; total: number }>{
     try {
-      const { cars, total } = await this._adminOwnerRepository.getAllVerifiedCars(
-        page,
-        limit,
-        search
-      );
-      // return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);
-      return {
-        cars: cars.map(AdminOwnerMapper.toCarVerifyDTO),
-        total,
-      };
-      // return await this._adminOwnerRepository.getAllVerifiedCars(page, limit, search);
+    
+       return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -103,19 +79,10 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ): Promise<BookingListResponseDTO> {
+  ): Promise<{ bookings: IBooking[]; total: number }>{
     try {
-      const { bookings, total } = await this._adminOwnerRepository.getAllBookings(
-        page,
-        limit,
-        search
-      );
-
-      return {
-        bookings: bookings.map(AdminOwnerMapper.toBookingDTO),
-        total,
-      };
-      // return await this._adminOwnerRepository.getAllBookings(page, limit, search);
+     
+      return await this._adminOwnerRepository.getAllBookings(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllBookings:', error);
       throw new Error('Failed to fetch bookings');
@@ -125,7 +92,7 @@ class AdminOwnerService implements IAdminOwnerService {
   async updateOwnerVerifyStatus(
     ownerId: string,
     verifyDetails: Partial<ICarOwner>
-  ): Promise<OwnerVerifyListItemDTO> {
+  ):  Promise<ICarOwner | null> {
     const { verifyStatus, rejectionReason } = verifyDetails;
     if (verifyStatus === -1 && !rejectionReason) {
       throw new Error('Reason is required when rejecting');
@@ -151,14 +118,14 @@ class AdminOwnerService implements IAdminOwnerService {
     }
 
     logger.info('message');
-    return AdminOwnerMapper.toOwnerVerifyDTO(updatedUser);
-    // return updatedUser;
+    // return AdminOwnerMapper.toOwnerVerifyDTO(updatedUser);
+    return updatedUser;
   }
 
   async updateOwnerBlockStatus(
     ownerId: string,
     newStatus: number
-  ): Promise<OwnerVerifyListItemDTO> {
+  ): Promise<ICarOwner | null> {
     logger.info('Processing status update:', ownerId, newStatus);
     const user = await this._adminOwnerRepository.findCarOwnerById(ownerId);
     if (!user) throw new Error('User not found');
@@ -170,28 +137,28 @@ class AdminOwnerService implements IAdminOwnerService {
 
     if (!updatedOwner) throw new Error('Error updating owner block status');
 
-    return AdminOwnerMapper.toOwnerVerifyDTO(updatedOwner);
+    return updatedOwner;
   }
 
-  async updateCarBlockStatus(carId: string, newStatus: number): Promise<CarVerifyListItemDTO> {
+  async updateCarBlockStatus(carId: string, newStatus: number):Promise<ICar | null> {
     logger.info('Processing status update:', carId, newStatus);
     const car = await this._adminOwnerRepository.findCarById(carId);
     if (!car) throw new Error('Car not found');
-    // let updateData: Partial<ICar> = { blockStatus: newStatus };
-    // return await this._adminOwnerRepository.updateCarStatus(carId, updateData);
-    const updatedCar = await this._adminOwnerRepository.updateCarStatus(carId, {
-      blockStatus: newStatus,
-    });
+    let updateData: Partial<ICar> = { blockStatus: newStatus };
+     return await this._adminOwnerRepository.updateCarStatus(carId, updateData);
+    // const updatedCar = await this._adminOwnerRepository.updateCarStatus(carId, {
+    //   blockStatus: newStatus,
+    // });
 
-    if (!updatedCar) throw new Error('Error updating car block status');
+    // if (!updatedCar) throw new Error('Error updating car block status');
 
-    return AdminOwnerMapper.toCarVerifyDTO(updatedCar);
+    // return AdminOwnerMapper.toCarVerifyDTO(updatedCar);
   }
 
   async updateCarVerifyStatus(
     carId: string,
     verifyDetails: Partial<ICar>
-  ): Promise<CarVerifyListItemDTO> {
+  ): Promise<ICar | null> {
     const { verifyStatus, rejectionReason } = verifyDetails;
 
     if (verifyStatus === -1 && !rejectionReason) {
@@ -225,8 +192,8 @@ class AdminOwnerService implements IAdminOwnerService {
       );
       await sendEmail({ to: updatedUser.email, ...emailContent });
     }
-    return AdminOwnerMapper.toCarVerifyDTO(updatedCar);
-    // return updatedCar;
+    // return AdminOwnerMapper.toCarVerifyDTO(updatedCar);
+    return updatedCar;
   }
 }
 

@@ -12,6 +12,8 @@ import { CustomerMapper } from '../../../mappers/customer.mapper';
 import { CarOwnerMapper } from '../../../mappers/carOwner.mapper';
 import { CustomerDTO } from '../../../dtos/customer/customer.dto';
 import logger from '../../../utils/logger';
+import { IAdmin } from '../../../models/admin/adminModel';
+import { ICarOwner } from '../../../models/carowner/carOwnerModel';
 
 class AdminService implements IAdminService {
   private _adminRepository: IAdminRepository;
@@ -19,10 +21,12 @@ class AdminService implements IAdminService {
   constructor(adminRepository: IAdminRepository) {
     this._adminRepository = adminRepository;
   }
-  async loginAdmin(email: string, password: string): Promise<AdminLoginResponseDTO> {
+  async loginAdmin(email: string, password: string): Promise<{ adminAccessToken: string; refreshToken: string; admin: IAdmin | null }> {
+    
     logger.info(`checking login things`);
     const admin = await this._adminRepository.findUserByEmail(email);
     logger.info(admin);
+    
     if (!admin) {
       logger.warn('not correct user');
       throw new Error('Invalid Credentials');
@@ -43,16 +47,18 @@ class AdminService implements IAdminService {
     const admin2 = await this._adminRepository.findUserByRefreshToken(newRefreshToken);
     logger.info(admin2);
     logger.info(newRefreshToken);
-    return AdminMapper.toLoginResponse(admin, adminAccessToken, newRefreshToken);
-    // return { adminAccessToken, refreshToken: newRefreshToken, admin };
+    // return AdminMapper.toLoginResponse(admin, adminAccessToken, newRefreshToken);
+     return { adminAccessToken, refreshToken: newRefreshToken, admin };
   }
+
+
 
   async logoutAdmin(refreshToken: string): Promise<void> {
     logger.info(refreshToken);
     const admin = await this._adminRepository.findUserByRefreshToken(refreshToken);
     logger.info(admin);
     if (!admin) {
-      logger.info(': no admin error');
+      logger.info('no admin error');
       throw new Error('User not found');
     }
     await this._adminRepository.clearRefreshToken(admin._id.toString());
@@ -62,15 +68,10 @@ class AdminService implements IAdminService {
     page: number,
     limit: number,
     search: string
-  ): Promise<CustomerListResponseDTO> {
+  ): Promise<{ customers: ICustomer[]; total: number }> {
     try {
-      const { customers, total } = await this._adminRepository.getAllCustomers(page, limit, search);
-
-      return {
-        customers: CustomerMapper.toDTOList(customers),
-        total,
-      };
-      // return await this._adminRepository.getAllCustomers(page, limit, search);
+      // const { customers, total } = await this._adminRepository.getAllCustomers(page, limit, search);
+       return await this._adminRepository.getAllCustomers(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -80,21 +81,21 @@ class AdminService implements IAdminService {
     page: number,
     limit: number,
     search: string
-  ): Promise<CarOwnerListResponseDTO> {
+  ): Promise<{ carOwners: ICarOwner[]; total: number }>{
     try {
-      const { carOwners, total } = await this._adminRepository.getAllOwners(page, limit, search);
-      return {
-        carOwners: CarOwnerMapper.toDTOList(carOwners),
-        total,
-      };
-      // return await this._adminRepository.getAllOwners(page, limit, search);
+      // const { carOwners, total } = await this._adminRepository.getAllOwners(page, limit, search);
+      // return {
+      //   carOwners,
+      //   total,
+      // };
+       return await this._adminRepository.getAllOwners(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
     }
   }
 
-  async updateCustomerBlockStatus(customerId: string, newStatus: number): Promise<CustomerDTO> {
+  async updateCustomerBlockStatus(customerId: string, newStatus: number): Promise<ICustomer | null> { {
     logger.info('Processing status update:', customerId, newStatus);
     // const user = await this._adminRepository.findCustomerById(customerId);
     // if (!user) throw new Error('User not found');
@@ -116,8 +117,9 @@ class AdminService implements IAdminService {
       throw new Error('Failed to update status');
     }
 
-    return CustomerMapper.toDTO(updatedCustomer);
+    return updatedCustomer;
   }
 }
 
 export default AdminService;
+
