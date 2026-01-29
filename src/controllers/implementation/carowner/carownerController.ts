@@ -37,7 +37,7 @@ class CarOwnerController implements ICarOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.OTP_VERIFIED,
-        carOwner: CarOwnerMapper.toPublicDTO(carOwner),
+        carOwner: CarOwnerMapper.toOtpVerifyDTO(carOwner),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -85,8 +85,7 @@ class CarOwnerController implements ICarOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
-        accessToken,
-        user: CarOwnerMapper.toPublicDTO(carOwner!),
+        ...CarOwnerMapper.toLoginDTO(carOwner, accessToken),
       });
     } catch (error) {
       logger.error(error);

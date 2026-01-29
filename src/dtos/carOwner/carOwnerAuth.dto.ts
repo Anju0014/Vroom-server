@@ -16,6 +16,14 @@ export interface OtpVerifyRequestDTO {
   otp: string;
 }
 
+export interface OtpVerifyResponseDTO {
+  id: string;
+  fullName: string;
+  email: string;
+  role: string;
+}
+
+
 export interface CarOwnerLoginResponseDTO {
   owner: {
     id: string;
@@ -33,4 +41,20 @@ export interface AuthTokenResponseDTO {
 
 export interface GenericMessageResponseDTO {
   message: string;
+}
+
+export interface LoginCarOwnerRequestDTO {
+  email: string;
+  password: string;
+}
+
+export interface LoginCarOwnerResponseDTO {
+  accessToken: string;
+  user: {
+    id: string;
+    fullName: string;
+    email: string;
+    role: string;
+    profileImage?: string;
+  };
 }

@@ -3,6 +3,7 @@ import { ICarOwner } from '../models/carowner/carOwnerModel';
 import { CarOwnerDTO } from '../dtos/carOwner/carOwner.dto';
 import { CarOwnerVerifyListDTO } from '../dtos/carOwner/carOwnerVerify.dto';
 import { CarOwnerPublicDTO } from '../dtos/carOwner/carOwnerPublic.dto';
+import { LoginCarOwnerResponseDTO, OtpVerifyResponseDTO } from '../dtos/carOwner/carOwnerAuth.dto';
 
 export class CarOwnerMapper {
   static toDTO(owner: ICarOwner): CarOwnerDTO {
@@ -59,4 +60,28 @@ export class CarOwnerMapper {
       createdAt: owner.createdAt,
     };
   }
+
+  static toOtpVerifyDTO(owner: ICarOwner): OtpVerifyResponseDTO {
+  return {
+    id: owner._id.toString(),
+    fullName: owner.fullName,
+    email: owner.email,
+    role: owner.role,
+  };
+}
+static toLoginDTO(
+  owner: ICarOwner,
+  accessToken: string
+): LoginCarOwnerResponseDTO {
+  return {
+    accessToken,
+    user: {
+      id: owner._id.toString(),
+      fullName: owner.fullName,
+      email: owner.email,
+      role: owner.role,
+      profileImage: owner.profileImage,
+    },
+  };
+}
 }
