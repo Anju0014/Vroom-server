@@ -41,7 +41,7 @@ class AdminService implements IAdminService {
       email: admin.email,
       role: 'admin',
     });
-    const newRefreshToken = JwtUtils.generateRefreshToken({ id: admin._id });
+    const newRefreshToken = JwtUtils.generateRefreshToken({ id: admin._id,role: 'admin', });
 
     await this._adminRepository.updateRefreshToken(admin._id.toString(), newRefreshToken);
     const admin2 = await this._adminRepository.findUserByRefreshToken(newRefreshToken);
@@ -52,6 +52,45 @@ class AdminService implements IAdminService {
   }
 
 
+  async renewAuthToken(
+    oldRefreshToken: string
+  ): Promise<{ accessToken: string; refreshToken: string }> {
+    
+    const decoded = JwtUtils.verifyToken(oldRefreshToken, true);
+    logger.info('Decoded refresh token:', decoded);
+    if (!decoded || typeof decoded === 'string') {
+      logger.warn('Invalid or malformed refresh token');
+      throw new Error('Invalid refresh token');
+    }
+    if (decoded.message === 'Token expired') {
+      logger.warn('Refresh token has expired');
+      throw new Error('Refresh token expired');
+    }
+    if (!decoded.id) {
+      logger.warn('No ID in refresh token payload');
+      throw new Error('Invalid refresh token');
+    }
+
+    const admin = await this._adminRepository.findById(decoded.id);
+    logger.info('Stored refresh token:', admin?.refreshToken);
+    logger.info('Provided refresh token:', oldRefreshToken);
+
+    if (!admin || admin.refreshToken !== oldRefreshToken) {
+      logger.warn('Refresh token mismatch or user not found');
+      throw new Error('Invalid refresh token');
+    }
+
+    const adminAccessToken = JwtUtils.generateAccessToken({
+      id: admin._id,
+      email: admin.email,
+      role: 'admin',
+    });
+    const newRefreshToken = JwtUtils.generateRefreshToken({ id: admin._id,role: 'admin', });
+
+    await this._adminRepository.updateRefreshToken(admin._id.toString(), newRefreshToken);
+
+    return { accessToken:adminAccessToken, refreshToken:newRefreshToken };
+  }
 
   async logoutAdmin(refreshToken: string): Promise<void> {
     logger.info(refreshToken);

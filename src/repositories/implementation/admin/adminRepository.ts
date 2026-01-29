@@ -97,6 +97,9 @@ class AdminRepository extends BaseRepository<IAdmin> implements IAdminRepository
 
     return response;
   }
+   async findById(adminId: string): Promise<IAdmin | null> {
+      return await Admin.findOne({ _id: adminId });
+    }
 
   async updateCustomerStatus(
     customerId: string,

@@ -151,7 +151,7 @@ class CarOwnerService implements ICarOwnerService {
       email: carOwner.email,
       role: 'carOwner',
     });
-    const newRefreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id });
+    const newRefreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id ,role: 'carOwner',});
 
     this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), newRefreshToken);
 
@@ -194,7 +194,7 @@ class CarOwnerService implements ICarOwnerService {
       email: carOwner.email,
       role: 'carOwner',
     });
-    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id });
+    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id,role: 'carOwner' });
     await this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), refreshToken);
 
     return { accessToken, refreshToken };
@@ -332,7 +332,7 @@ class CarOwnerService implements ICarOwnerService {
       email: carOwner.email,
       role: 'carOwner',
     });
-    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id });
+    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id ,role: 'carOwner',});
 
     await this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), refreshToken);
     await this._carOwnerRepository.findUserByEmail(email);

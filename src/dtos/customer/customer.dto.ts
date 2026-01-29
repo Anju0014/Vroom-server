@@ -1,3 +1,6 @@
+import { IAddress } from "../../models/customer/customerModel";
+
+
 export interface CustomerDTO {
   id: string;
   fullName: string;
@@ -10,4 +13,5 @@ export interface CustomerDTO {
   idVerified: boolean;
   profileImage?: string;
   createdAt?: Date;
+  address?:IAddress;
 }

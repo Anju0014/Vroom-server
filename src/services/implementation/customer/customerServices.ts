@@ -143,7 +143,7 @@ class CustomerService implements ICustomerService {
       email: customer.email,
       role: 'customer',
     });
-    const newRefreshToken = JwtUtils.generateRefreshToken({ id: customer._id });
+    const newRefreshToken = JwtUtils.generateRefreshToken({ id: customer._id,role: 'customer', });
 
     await this._customerRepository.updateRefreshToken(customer._id.toString(), newRefreshToken);
 
@@ -186,7 +186,7 @@ class CustomerService implements ICustomerService {
       email: customer.email,
       role: 'customer',
     });
-    const refreshToken = JwtUtils.generateRefreshToken({ id: customer._id });
+    const refreshToken = JwtUtils.generateRefreshToken({ id: customer._id,role: 'customer', });
     await this._customerRepository.updateRefreshToken(customer._id.toString(), refreshToken);
 
     return { accessToken, refreshToken };
@@ -284,7 +284,7 @@ class CustomerService implements ICustomerService {
       email: customer.email,
       role: 'customer',
     });
-    const refreshToken = JwtUtils.generateRefreshToken({ id: customer._id });
+    const refreshToken = JwtUtils.generateRefreshToken({ id: customer._id,role: 'customer', });
 
     await this._customerRepository.updateRefreshToken(customer._id.toString(), refreshToken);
     // let customer2 = await this._customerRepository.findUserByEmail(email);

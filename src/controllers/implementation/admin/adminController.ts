@@ -86,6 +86,29 @@ class AdminController implements IAdminController {
     }
   }
 
+
+    async renewRefreshAccessTokenAdmin(req: Request, res: Response): Promise<void> {
+      try {
+        logger.info('Reached renewRefreshAccessAdmin');
+        const oldRefreshToken = req.cookies.refreshToken;
+        if (!oldRefreshToken) {
+          res
+            .status(StatusCode.UNAUTHORIZED)
+            .json({ success: false, message: MESSAGES.ERROR.UNAUTHORIZED });
+          return;
+        }
+  
+        const { accessToken, refreshToken } =
+          await this._adminService.renewAuthToken(oldRefreshToken);
+  
+        res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+        res.cookie('accessToken', accessToken, getCookieOptions(false));
+        res.status(StatusCode.OK).json({ success: true, accessToken });
+      } catch (error) {
+            this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
+      }
+    }
+
   async getAllCustomers(req: Request, res: Response): Promise<void> {
     try {
       const page = parseInt(req.query.page as string) || 1;

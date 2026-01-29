@@ -60,7 +60,7 @@ carOwnerRouter.post('/logout', (req, res) => carOwnerController.logout(req, res)
 
 carOwnerRouter.post('/auth/google', (req, res) => carOwnerController.googleSignIn(req, res));
 
-carOwnerRouter.post('/refreshToken', (req, res) =>carOwnerController.renewRefreshAccessTokenOwner(req, res));
+carOwnerRouter.post('/refresh-token', (req, res) =>carOwnerController.renewRefreshAccessTokenOwner(req, res));
 
 carOwnerRouter.post('/complete-registration', authMiddleware, verifyRole(['carOwner']), (req, res) =>carOwnerController.completeRegistration(req, res));
 
