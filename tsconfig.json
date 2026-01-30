@@ -20,7 +20,7 @@
       "@middlewares/*": ["middlewares/*"],
       "@utils/*": ["utils/*"],
       "@config/*": ["config/*"],
-      "@types/*": ["types/*"],
+      "@app-types/*": ["types/*"],
       "@constants/*": ["constants/*"],
       "@dtos/*": ["dtos/*"],
       "@jobs/*": ["jobs/*"],

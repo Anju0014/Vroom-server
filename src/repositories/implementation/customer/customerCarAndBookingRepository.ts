@@ -4,7 +4,7 @@ import { HydratedDocument } from 'mongoose';
 import { Car, ICar } from '@models/car/carModel';
 import { Booking, IBooking } from '@models/booking/bookingModel';
 import { Counter } from '@models/counter/counterModel'; // wherever your model is
-import { BookingData } from 'types/bookingData';
+import { BookingData } from '@app-types/bookingData';
 
 class CustomerCarAndBookingRepository
   extends BaseRepository<ICar>

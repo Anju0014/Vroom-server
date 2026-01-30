@@ -1,6 +1,6 @@
 import { IBooking } from '@models/booking/bookingModel';
 import { ICar } from '@models/car/carModel';
-import { BookingData } from 'types/bookingData';
+import { BookingData } from '@app-types/bookingData';
 
 export interface ICustomerCarAndBookingService {
   getNearbyCars(lat: number, lng: number, maxDistance: number): Promise<ICar[]>;

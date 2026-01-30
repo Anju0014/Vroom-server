@@ -1,6 +1,6 @@
 import { ICar } from '@models/car/carModel';
 import { IBooking } from '@models/booking/bookingModel';
-import { BookingData } from 'types/bookingData';
+import { BookingData } from '@app-types/bookingData';
 
 interface ICustomerCarAndBookingRepository {
   // createCar(car:Partial<ICar>): Promise<ICar>

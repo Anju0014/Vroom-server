@@ -7,6 +7,8 @@ interface INotification extends Document {
   title: string;
   message: string;
   type: string;
+  iconKey: string;
+  severity: string;
   metadata?: Record<string, any>;
   isRead: boolean;
   createdAt: Date;
@@ -19,6 +21,8 @@ const NotificationSchema = new Schema<INotification>(
     title: { type: String, required: true },
     message: { type: String, required: true },
     type: { type: String, required: true },
+    iconKey:{type:String},
+    severity:{type:String},
     metadata: { type: Schema.Types.Mixed },
     isRead: { type: Boolean, default: false },
   },
