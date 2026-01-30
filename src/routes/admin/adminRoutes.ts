@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import AdminController from '../../controllers/implementation/admin/adminController';
-import AdminRepository from '../../repositories/implementation/admin/adminRepository';
-import AdminService from '../../services/implementation/admin/adminServices';
+import AdminController from '@controllers/implementation/admin/adminController';
+import AdminRepository from '@repositories/implementation/admin/adminRepository';
+import AdminService from '@services/implementation/admin/adminServices';
 
-import AdminOwnerController from '../../controllers/implementation/admin/adminOwnerController';
-import AdminOwnerRepository from '../../repositories/implementation/admin/adminOwnerRepository';
-import AdminOwnerService from '../../services/implementation/admin/adminOwnerServices';
+import AdminOwnerController from '@controllers/implementation/admin/adminOwnerController';
+import AdminOwnerRepository from '@repositories/implementation/admin/adminOwnerRepository';
+import AdminOwnerService from '@services/implementation/admin/adminOwnerServices';
 
 const adminRouter = Router();
 

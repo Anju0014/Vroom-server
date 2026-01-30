@@ -9,7 +9,28 @@
     "skipLibCheck": true,
 
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+
+    "baseUrl": "./src",
+    "paths": {
+      "@controllers/*": ["controllers/*"],
+      "@services/*": ["services/*"],
+      "@repositories/*": ["repositories/*"],
+      "@routes/*": ["routes/*"],
+      "@middlewares/*": ["middlewares/*"],
+      "@utils/*": ["utils/*"],
+      "@config/*": ["config/*"],
+      "@types/*": ["types/*"],
+      "@constants/*": ["constants/*"],
+      "@dtos/*": ["dtos/*"],
+      "@jobs/*": ["jobs/*"],
+      "@mappers/*": ["mappers/*"],
+      "@models/*": ["models/*"],
+      "@seeds/*": ["seeds/*"],
+      "@sockets/*": ["sockets/*"],
+      "@templates/*": ["templates/*"]
+
+    }
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules"]

@@ -1,10 +1,10 @@
-import ICustomerCarAndBookingRepository from '../../interfaces/customer/ICustomerCarAndBookingRepository';
-import { BaseRepository } from '../../base/BaseRepository';
+import ICustomerCarAndBookingRepository from '@repositories/interfaces/customer/ICustomerCarAndBookingRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
 import { HydratedDocument } from 'mongoose';
-import { Car, ICar } from '../../../models/car/carModel';
-import { Booking, IBooking } from '../../../models/booking/bookingModel';
-import { BookingData } from '../../../types/bookingData';
-import { Counter } from '../../../models/counter/counterModel'; // wherever your model is
+import { Car, ICar } from '@models/car/carModel';
+import { Booking, IBooking } from '@models/booking/bookingModel';
+import { Counter } from '@models/counter/counterModel'; // wherever your model is
+import { BookingData } from 'types/bookingData';
 
 class CustomerCarAndBookingRepository
   extends BaseRepository<ICar>

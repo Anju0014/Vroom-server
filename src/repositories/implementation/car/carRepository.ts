@@ -1,6 +1,6 @@
-import ICarRepository from '../../interfaces/car/ICarRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import { Car, ICar } from '../../../models/car/carModel';
+import ICarRepository from '@repositories/interfaces/car/ICarRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import { Car, ICar } from '@models/car/carModel';
 
 class CarRepository extends BaseRepository<ICar> implements ICarRepository {
   constructor() {

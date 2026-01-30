@@ -1,11 +1,11 @@
 import { Response, Request } from 'express';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { StatusCode } from '../../../constants/statusCode';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { StatusCode } from '@constants/statusCode';
 
-import IChatController from '../../interfaces/chat/IChatController';
-import { IChatService } from '../../../services/interfaces/chat/IChatServices';
-import { MESSAGES } from '../../../constants/message';
-import logger from '../../../utils/logger';
+import IChatController from '@controllers/interfaces/chat/IChatController';
+import { IChatService } from '@services/interfaces/chat/IChatServices';
+import { MESSAGES } from '@constants/message';
+import logger from '@utils/logger';
 
 class ChatController implements IChatController {
   private _chatService: IChatService;

@@ -1,14 +1,14 @@
 import { Response, Request } from 'express';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { MESSAGES } from '../../../constants/message';
-import { StatusCode } from '../../../constants/statusCode';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { MESSAGES } from '@constants/message';
+import { StatusCode } from '@constants/statusCode';
 
-import ICustomerCarAndBookingController from '../../interfaces/customer/ICustomerCarAndBookingController';
-import { ICustomerCarAndBookingService } from '../../../services/interfaces/customer/ICustomerCarAndBookingServices';
-import { generateAndUploadReceipt } from '../../../services/receiptService';
-import { Booking } from '../../../models/booking/bookingModel';
-import { CustomerCarMapper } from '../../../mappers/customerCar.mapper';
-import logger from '../../../utils/logger';
+import ICustomerCarAndBookingController from '@controllers/interfaces/customer/ICustomerCarAndBookingController';
+import { ICustomerCarAndBookingService } from '@services/interfaces/customer/ICustomerCarAndBookingServices';
+import { generateAndUploadReceipt } from '@services/receiptService';
+import { Booking } from '@models/booking/bookingModel';
+import { CustomerCarMapper } from '@mappers/customerCar.mapper';
+import logger from '@utils/logger';
 
 class CustomerCarAndBookingController implements ICustomerCarAndBookingController {
   private _customerCarService: ICustomerCarAndBookingService;

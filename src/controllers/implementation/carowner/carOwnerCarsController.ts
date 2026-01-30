@@ -1,14 +1,14 @@
 import { Response, Request } from 'express';
-import { ICar } from '../../../models/car/carModel';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { MESSAGES } from '../../../constants/message';
-import { StatusCode } from '../../../constants/statusCode';
+import { ICar } from 'models/car/carModel';
+import { CustomRequest } from 'middlewares/authMiddleWare';
+import { MESSAGES } from 'constants/message';
+import { StatusCode } from 'constants/statusCode';
 
-import ICarOwnerCarsController from '../../interfaces/carowner/ICarOwnerCarsController';
-import { ICarOwnerCarsService } from '../../../services/interfaces/carOwner/ICarOwnerCarsServices';
-import { CarMapper } from '../../../mappers/car.mapper';
-import { CarListResponseDTO } from '../../../dtos/car/carList.response.dto';
-import logger from '../../../utils/logger';
+import ICarOwnerCarsController from '@controllers/interfaces/carowner/ICarOwnerCarsController';
+import { ICarOwnerCarsService } from '@services/interfaces/carOwner/ICarOwnerCarsServices';
+import { CarMapper } from '@mappers/car.mapper';
+import { CarListResponseDTO } from '@dtos/car/carList.response.dto';
+import logger from '@utils/logger';
 
 class CarOwnerCarsController implements ICarOwnerCarsController {
   private _ownerscarService: ICarOwnerCarsService;

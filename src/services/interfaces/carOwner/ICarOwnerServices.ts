@@ -1,4 +1,4 @@
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
 
 export interface ICarOwnerService {
   registerBasicDetails(carOwnerDetails: Partial<ICarOwner>): Promise<{ carOwner: ICarOwner }>;

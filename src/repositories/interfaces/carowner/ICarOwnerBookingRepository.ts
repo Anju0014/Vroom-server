@@ -1,4 +1,4 @@
-import { IBooking } from '../../../models/booking/bookingModel';
+import { IBooking } from '@models/booking/bookingModel';
 
 interface ICarOwnerBookingRepository {
   getBookingsForCarOwner(

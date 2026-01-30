@@ -1,6 +1,6 @@
 // dtos/complaints/complaintResponse.dto.ts
 
-import { IComplaint } from "../../models/complaints/complaintModel";
+import { IComplaint } from "@models/complaints/complaintModel";
 
 export const mapComplaintToResponse = (complaint: IComplaint) => ({
   id: complaint._id,

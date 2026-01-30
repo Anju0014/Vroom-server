@@ -1,4 +1,4 @@
-import { CarDTO } from './car.dto';
+import { CarDTO } from '@dtos/car/car.dto';
 
 export interface CarListResponseDTO {
   cars: CarDTO[];

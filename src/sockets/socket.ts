@@ -1,8 +1,8 @@
 import { Server } from 'socket.io';
 import http from 'http';
-import bookingSocket from './bookingSocket';
-import chatSocket from './chatSocket';
-import notificationSocket from './notificationSocket';
+import bookingSocket from '@sockets/bookingSocket';
+import chatSocket from '@sockets/chatSocket';
+import notificationSocket from '@sockets/notificationSocket';
 
 let io: Server;
 

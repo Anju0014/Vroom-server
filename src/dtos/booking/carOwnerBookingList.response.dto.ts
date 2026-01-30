@@ -1,5 +1,5 @@
-import { BookingDTO } from './booking.dto';
-import { CarOwnerBookingDTO } from './carOwnerBooking.dto';
+import { BookingDTO } from '@dtos/booking/booking.dto';
+import { CarOwnerBookingDTO } from '@dtos/booking/carOwnerBooking.dto';
 
 export interface CarOwnerBookingListResponseDTO {
   bookings: CarOwnerBookingDTO[];

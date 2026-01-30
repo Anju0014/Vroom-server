@@ -1,8 +1,8 @@
-import IAdminRepository from '../../../repositories/interfaces/admin/IAdminRepository';
-import { IAdmin } from '../../../models/admin/adminModel';
-import { ICustomer } from '../../../models/customer/customerModel';
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
-import { ICar } from '../../../models/car/carModel';
+import IAdminRepository from '@repositories/interfaces/admin/IAdminRepository';
+import { IAdmin } from '@models/admin/adminModel';
+import { ICustomer } from '@models/customer/customerModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
+import { ICar } from '@models/car/carModel';
 export interface IAdminService {
   loginAdmin(
     email: string,

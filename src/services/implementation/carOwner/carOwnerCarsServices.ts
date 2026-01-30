@@ -1,13 +1,13 @@
-import ICarOwnerCarsRepository from '../../../repositories/interfaces/carOwner/ICarOwnerCarsRepository';
-import { ICarOwnerCarsService } from '../../interfaces/carOwner/ICarOwnerCarsServices';
-import { ICar } from '../../../models/car/carModel';
-import { IBooking } from '../../../models/booking/bookingModel';
+import ICarOwnerCarsRepository from '@repositories/interfaces/carOwner/ICarOwnerCarsRepository';
+import { ICarOwnerCarsService } from '@services/interfaces/carOwner/ICarOwnerCarsServices';
+import { ICar } from '@models/car/carModel';
+import { IBooking } from '@models/booking/bookingModel';
 import mongoose from 'mongoose';
-import { INotificationService } from '../../interfaces/notification/INotificationServices';
-import IAdminRepository from '../../../repositories/interfaces/admin/IAdminRepository';
-import { NotificationTemplates } from '../../../templates/notificationTemplates';
-import ICarOwnerRepository from '../../../repositories/interfaces/carOwner/ICarOwnerRepository';
-import logger from '../../../utils/logger';
+import { INotificationService } from '@services/interfaces/notification/INotificationServices';
+import IAdminRepository from '@repositories/interfaces/admin/IAdminRepository';
+import { NotificationTemplates } from '@templates/notificationTemplates';
+import ICarOwnerRepository from '@repositories/interfaces/carOwner/ICarOwnerRepository';
+import logger from '@utils/logger';
 
 class CarOwnerCarsService implements ICarOwnerCarsService {
   private _ownersCarRepository: ICarOwnerCarsRepository;

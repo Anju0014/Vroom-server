@@ -1,19 +1,19 @@
 import { Router } from 'express';
-import CarOwnerController from '../../controllers/implementation/carOwner/carownerController';
-import CarOwnerService from '../../services/implementation/carOwner/carOwnerServices';
-import CarOwnerRepository from '../../repositories/implementation/carOwner/carOwnerRepository';
-import authMiddleware, { verifyRole } from '../../middlewares/authMiddleWare';
+import CarOwnerController from '@controllers/implementation/carOwner/carownerController';
+import CarOwnerService from '@services/implementation/carOwner/carOwnerServices';
+import CarOwnerRepository from '@repositories/implementation/carOwner/carOwnerRepository';
+import authMiddleware, { verifyRole } from '@middlewares/authMiddleWare';
 
-import CarOwnerCarsController from '../../controllers/implementation/carOwner/carOwnerCarsController';
-import CarOwnerCarsService from '../../services/implementation/carOwner/carOwnerCarsServices';
-import CarOwnerCarsRepository from '../../repositories/implementation/carOwner/carOwnerCarsRepository';
+import CarOwnerCarsController from '@controllers/implementation/carOwner/carOwnerCarsController';
+import CarOwnerCarsService from '@services/implementation/carOwner/carOwnerCarsServices';
+import CarOwnerCarsRepository from '@repositories/implementation/carOwner/carOwnerCarsRepository';
 
-import CarOwnerBookingRepository from '../../repositories/implementation/carOwner/carOwnerBookingRepository';
-import CarOwnerBookingService from '../../services/implementation/carOwner/carOwnerBookingServices';
-import CarOwnerBookingController from '../../controllers/implementation/carOwner/carOwnerBookingController';
-import NotificationService from '../../services/implementation/notification/notificationServices';
-import NotificationRepository from '../../repositories/implementation/notification/notificationRepository';
-import AdminRepository from '../../repositories/implementation/admin/adminRepository';
+import CarOwnerBookingRepository from '@repositories/implementation/carOwner/carOwnerBookingRepository';
+import CarOwnerBookingService from '@services/implementation/carOwner/carOwnerBookingServices';
+import CarOwnerBookingController from '@controllers/implementation/carOwner/carOwnerBookingController';
+import NotificationService from '@services/implementation/notification/notificationServices';
+import NotificationRepository from '@repositories/implementation/notification/notificationRepository';
+import AdminRepository from '@repositories/implementation/admin/adminRepository';
 
 const carOwnerRouter = Router();
 

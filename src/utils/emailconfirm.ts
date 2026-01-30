@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
-import { passwordResetTemplate } from '../templates/emailTemplates';
+import { passwordResetTemplate } from '@templates/emailTemplates';
 
 dotenv.config();
 

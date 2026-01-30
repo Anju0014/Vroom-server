@@ -1,4 +1,4 @@
-import { IAddress } from "../../models/customer/customerModel";
+import { IAddress } from "@models/customer/customerModel";
 
 
 export interface CustomerDTO {

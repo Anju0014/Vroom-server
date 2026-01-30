@@ -1,4 +1,4 @@
-import { ICar } from '../../../models/car/carModel';
+import { ICar } from '@models/car/carModel';
 
 interface ICarRepository {
   createCar(car: Partial<ICar>): Promise<ICar>;

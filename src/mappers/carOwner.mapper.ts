@@ -1,9 +1,9 @@
-import { ICarOwner } from '../models/carowner/carOwnerModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
 
-import { CarOwnerDTO } from '../dtos/carOwner/carOwner.dto';
-import { CarOwnerVerifyListDTO } from '../dtos/carOwner/carOwnerVerify.dto';
-import { CarOwnerPublicDTO } from '../dtos/carOwner/carOwnerPublic.dto';
-import { LoginCarOwnerResponseDTO, OtpVerifyResponseDTO } from '../dtos/carOwner/carOwnerAuth.dto';
+import { CarOwnerDTO } from '@dtos/carOwner/carOwner.dto';
+import { CarOwnerVerifyListDTO } from '@dtos/carOwner/carOwnerVerify.dto';
+import { CarOwnerPublicDTO } from '@dtos/carOwner/carOwnerPublic.dto';
+import { LoginCarOwnerResponseDTO, OtpVerifyResponseDTO } from '@dtos/carOwner/carOwnerAuth.dto';
 
 export class CarOwnerMapper {
   static toDTO(owner: ICarOwner): CarOwnerDTO {

@@ -1,16 +1,16 @@
 import { Response, Request } from 'express';
-import IAdminController from '../../interfaces/admin/IAdminController';
-import { IAdminService } from '../../../services/interfaces/admin/IAdminServices';
-import { StatusCode } from '../../../constants/statusCode';
-import { MESSAGES } from '../../../constants/message';
-import { getCookieOptions } from '../../../utils/cookieOptions';
+import IAdminController from '@controllers/interfaces/admin/IAdminController';
+import { IAdminService } from '@services/interfaces/admin/IAdminServices';
+import { StatusCode } from '@constants/statusCode';
+import { MESSAGES } from '@constants/message';
+import { getCookieOptions } from '@utils/cookieOptions';
 
-import { AdminLoginRequestDTO } from '../../../dtos/admin/adminLogin.request.dto';
-import { UpdateCustomerBlockStatusRequestDTO } from '../../../dtos/customer/customerStatusUpdate.request.dto';
-import logger from '../../../utils/logger';
-import { AdminMapper } from '../../../mappers/admin.mapper';
-import { CustomerMapper } from '../../../mappers/customer.mapper';
-import { CarOwnerMapper } from '../../../mappers/carOwner.mapper';
+import { AdminLoginRequestDTO } from '@dtos/admin/adminLogin.request.dto';
+import { UpdateCustomerBlockStatusRequestDTO } from '@dtos/customer/customerStatusUpdate.request.dto';
+import logger from '@utils/logger';
+import { AdminMapper } from '@mappers/admin.mapper';
+import { CustomerMapper } from '@mappers/customer.mapper';
+import { CarOwnerMapper } from '@mappers/carOwner.mapper';
 
 class AdminController implements IAdminController {
   private _adminService: IAdminService;

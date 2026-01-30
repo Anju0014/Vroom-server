@@ -1,11 +1,11 @@
 import ChatMessage, { IChatMessage } from '../../../models/chatMessage/chatMessageModel';
 
-import IChatRepository from '../../interfaces/chat/IChatRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import { Booking } from '../../../models/booking/bookingModel';
-import { Customer } from '../../../models/customer/customerModel';
-import { CarOwner } from '../../../models/carowner/carOwnerModel';
-import logger from '../../../utils/logger';
+import IChatRepository from '@repositories/interfaces/chat/IChatRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import { Booking } from '@models/booking/bookingModel';
+import { Customer } from '@models/customer/customerModel';
+import { CarOwner } from '@models/carowner/carOwnerModel';
+import logger from '@utils/logger';
 
 class ChatRepository extends BaseRepository<IChatMessage> implements IChatRepository {
   constructor() {

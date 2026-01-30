@@ -1,7 +1,7 @@
-import { IAdmin } from '../../../models/admin/adminModel';
+import { IAdmin } from '@models/admin/adminModel';
 
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
-import { ICustomer } from '../../../models/customer/customerModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
+import { ICustomer } from '@models/customer/customerModel';
 
 interface IAdminRepository {
   findPrimaryAdmin(): Promise<IAdmin | null>;

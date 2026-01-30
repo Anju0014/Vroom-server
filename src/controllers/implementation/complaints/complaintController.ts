@@ -1,12 +1,12 @@
 import { Response, Request } from 'express';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { StatusCode } from '../../../constants/statusCode';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { StatusCode } from '@constants/statusCode';
 
-import IComplaintController from '../../interfaces/complaints/IComplaintController';
-import IComplaintService from '../../../services/interfaces/complaints/IComplaintServices';
-import { MESSAGES } from '../../../constants/message';
-import logger from '../../../utils/logger';
-import { mapComplaintToResponse } from '../../../dtos/complaints/complaintResponse.dto';
+import IComplaintController from '@controllers/interfaces/complaints/IComplaintController';
+import IComplaintService from '@services/interfaces/complaints/IComplaintServices';
+import { MESSAGES } from '@constants/message';
+import logger from '@utils/logger';
+import { mapComplaintToResponse } from '@dtos/complaints/complaintResponse.dto';
 
 class ComplaintController implements IComplaintController {
   private _complaintService: IComplaintService;

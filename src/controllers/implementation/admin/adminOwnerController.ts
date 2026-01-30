@@ -1,10 +1,10 @@
 import { Response, Request } from 'express';
-import IAdminOwnerController from '../../interfaces/admin/IAdminOwnerController';
-import { IAdminOwnerService } from '../../../services/interfaces/admin/IAdminOwnerServices';
-import { StatusCode } from '../../../constants/statusCode';
-import { MESSAGES } from '../../../constants/message';
-import logger from '../../../utils/logger';
-import { AdminOwnerMapper } from '../../../mappers/adminOwner.mapper';
+import IAdminOwnerController from '@controllers/interfaces/admin/IAdminOwnerController';
+import { IAdminOwnerService } from '@services/interfaces/admin/IAdminOwnerServices';
+import { StatusCode } from '@constants/statusCode';
+import { MESSAGES } from '@constants/message';
+import logger from '@utils/logger';
+import { AdminOwnerMapper } from '@mappers/adminOwner.mapper';
 
 class AdminOwnerController implements IAdminOwnerController {
   private _adminOwnerService: IAdminOwnerService;

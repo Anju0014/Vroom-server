@@ -1,4 +1,4 @@
-import { IBooking } from '../../../models/booking/bookingModel';
+import { IBooking } from '@models/booking/bookingModel';
 
 export interface ICustomerDashBoardService {
   getCustomerBookings(userId: string, page: number, limit: number): Promise<any>;

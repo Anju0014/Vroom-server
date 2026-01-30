@@ -1,9 +1,9 @@
-import ICustomerDashBoardRepository from '../../../repositories/interfaces/customer/ICustomerDashBoardRepository';
-import { ICustomerDashBoardService } from '../../interfaces/customer/ICustomerDashBoardServices';
+import ICustomerDashBoardRepository from '@repositories/interfaces/customer/ICustomerDashBoardRepository';
+import { ICustomerDashBoardService } from '@services/interfaces/customer/ICustomerDashBoardServices';
 
-import { stripe } from '../../../config/stripeConfig';
-import { IBooking } from '../../../models/booking/bookingModel';
-import logger from '../../../utils/logger';
+import { stripe } from '@config/stripeConfig';
+import { IBooking } from '@models/booking/bookingModel';
+import logger from '@utils/logger';
 
 class CustomerDashBoardService implements ICustomerDashBoardService {
   private _customerDashRepository: ICustomerDashBoardRepository;

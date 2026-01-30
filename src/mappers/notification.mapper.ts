@@ -1,6 +1,6 @@
 import { plainToInstance } from 'class-transformer';
-import { NotificationResponseDto } from '../dtos/notification.dto';
-import { INotification } from '../models/notification/notificationModel';
+import { NotificationResponseDto } from '@dtos/notification.dto';
+import { INotification } from '@models/notification/notificationModel';
 
 export class NotificationMapper {
   static toDto(entity: INotification): NotificationResponseDto {

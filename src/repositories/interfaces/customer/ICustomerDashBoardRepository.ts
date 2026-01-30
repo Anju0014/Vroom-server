@@ -1,5 +1,5 @@
-import { IBooking } from '../../../models/booking/bookingModel';
-import { IWallet } from '../../../models/wallet/walletModel';
+import { IBooking } from '@models/booking/bookingModel';
+import { IWallet } from '@models/wallet/walletModel';
 
 interface ICustomerDashBoardRepository {
   findBookingsByUserId(userId: string, page: number, limit: number): Promise<any>;

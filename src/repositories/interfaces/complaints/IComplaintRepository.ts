@@ -1,6 +1,6 @@
 
 
-import { IComplaint } from "../../../models/complaints/complaintModel";
+import { IComplaint } from "@models/complaints/complaintModel";
 
 interface IComplaintRepository {
   create(data: Partial<IComplaint>): Promise<IComplaint>;

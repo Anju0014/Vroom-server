@@ -1,5 +1,5 @@
-import { CustomerWalletDTO } from '../dtos/transaction/customerWallet.dto';
-import { TransactionDTO } from '../dtos/transaction/transaction.dto';
+import { CustomerWalletDTO } from '@dtos/transaction/customerWallet.dto';
+import { TransactionDTO } from '@dtos/transaction/transaction.dto';
 
 export class CustomerWalletMapper {
   static toDTO(wallet: any): CustomerWalletDTO {

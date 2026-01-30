@@ -1,5 +1,5 @@
-import { IBooking } from '../models/booking/bookingModel';
-import { CarOwnerBookingDTO } from '../dtos/booking/carOwnerBooking.dto';
+import { IBooking } from '@models/booking/bookingModel';
+import { CarOwnerBookingDTO } from '@dtos/booking/carOwnerBooking.dto';
 
 export class BookingMapper {
   static toCarOwnerBookingDTO(booking: IBooking): CarOwnerBookingDTO {

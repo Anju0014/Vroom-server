@@ -1,4 +1,4 @@
-import { ICustomer } from '../../../models/customer/customerModel';
+import { ICustomer } from '@models/customer/customerModel';
 
 export interface ICustomerService {
   registerBasicDetails(customerDetails: Partial<ICustomer>): Promise<{ customer: ICustomer }>;

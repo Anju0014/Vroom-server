@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
-import { Admin } from '../models/admin/adminModel';
+import { Admin } from '@models/admin/adminModel';
 
 dotenv.config();
 

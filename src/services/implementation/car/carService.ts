@@ -1,6 +1,6 @@
-import ICarRepository from '../../../repositories/interfaces/car/ICarRepository';
-import { ICarService } from '../../interfaces/car/ICarServices';
-import { ICar } from '../../../models/car/carModel';
+import ICarRepository from '@repositories/interfaces/car/ICarRepository';
+import { ICarService } from '@services/interfaces/car/ICarServices';
+import { ICar } from '@models/car/carModel';
 import mongoose from 'mongoose';
 
 class CarService implements ICarService {

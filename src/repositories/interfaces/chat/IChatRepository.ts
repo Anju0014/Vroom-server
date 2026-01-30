@@ -1,4 +1,4 @@
-import { IChatMessage } from '../../../models/chatMessage/chatMessageModel';
+import { IChatMessage } from '@models/chatMessage/chatMessageModel';
 
 interface IChatRepository {
   saveMessage(data: Partial<IChatMessage>): Promise<IChatMessage>;

@@ -1,7 +1,7 @@
-import { CarOwner, ICarOwner } from '../../../models/carowner/carOwnerModel';
-import ICarOwnerRepository from '../../interfaces/carOwner/ICarOwnerRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import logger from '../../../utils/logger';
+import { CarOwner, ICarOwner } from '@models/carowner/carOwnerModel';
+import ICarOwnerRepository from '@repositories/interfaces/carOwner/ICarOwnerRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import logger from '@utils/logger';
 
 class CarOwnerRepository extends BaseRepository<ICarOwner> implements ICarOwnerRepository {
   constructor() {

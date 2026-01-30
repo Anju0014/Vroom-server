@@ -1,8 +1,8 @@
-import { ICarOwnerBookingService } from '../../interfaces/carOwner/ICarOwnerBookingServices';
+import { ICarOwnerBookingService } from '@services/interfaces/carOwner/ICarOwnerBookingServices';
 
-import ICarOwnerBookingRepository from '../../../repositories/interfaces/carOwner/ICarOwnerBookingRepository';
+import ICarOwnerBookingRepository from '@repositories/interfaces/carOwner/ICarOwnerBookingRepository';
 
-import { IBooking } from '../../../models/booking/bookingModel';
+import { IBooking } from '@models/booking/bookingModel';
 
 class CarOwnerBookingService implements ICarOwnerBookingService {
   private _ownersBookingRepository: ICarOwnerBookingRepository;

@@ -1,19 +1,11 @@
-import IAdminRepository from '../../../repositories/interfaces/admin/IAdminRepository';
-import { IAdminService } from '../../interfaces/admin/IAdminServices';
-import PasswordUtils from '../../../utils/passwordUtils';
-import JwtUtils from '../../../utils/jwtUtils';
-import { ICustomer } from '../../../models/customer/customerModel';
-
-import { AdminLoginResponseDTO } from '../../../dtos/admin/adminLogin.response.dto';
-import { CustomerListResponseDTO } from '../../../dtos/customer/customerList.response.dto';
-import { CarOwnerListResponseDTO } from '../../../dtos/carOwner/carOwnerList.response.dto';
-import { AdminMapper } from '../../../mappers/admin.mapper';
-import { CustomerMapper } from '../../../mappers/customer.mapper';
-import { CarOwnerMapper } from '../../../mappers/carOwner.mapper';
-import { CustomerDTO } from '../../../dtos/customer/customer.dto';
-import logger from '../../../utils/logger';
-import { IAdmin } from '../../../models/admin/adminModel';
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
+import IAdminRepository from '@repositories/interfaces/admin/IAdminRepository';
+import { IAdminService } from '@services/interfaces/admin/IAdminServices';
+import PasswordUtils from '@utils/passwordUtils';
+import JwtUtils from '@utils/jwtUtils';
+import { ICustomer } from '@models/customer/customerModel';
+import logger from '@utils/logger';
+import { IAdmin } from '@models/admin/adminModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
 
 class AdminService implements IAdminService {
   private _adminRepository: IAdminRepository;

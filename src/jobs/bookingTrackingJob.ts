@@ -1,7 +1,7 @@
 import cron from 'node-cron';
-import { Booking } from '../models/booking/bookingModel';
-import { sendEmail } from '../utils/emailconfirm';
-import { trackingEmailTemplate } from '../templates/emailTemplates';
+import { Booking } from '@models/booking/bookingModel';
+import { sendEmail } from '@utils/emailconfirm';
+import { trackingEmailTemplate } from '@templates/emailTemplates';
 
 cron.schedule('0 0 * * *', async () => {
   console.log('Running daily booking job...');

@@ -1,14 +1,14 @@
 import { Response, Request } from 'express';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { MESSAGES } from '../../../constants/message';
-import { StatusCode } from '../../../constants/statusCode';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { MESSAGES } from '@constants/message';
+import { StatusCode } from '@constants/statusCode';
 
-import ICustomerDashBoardController from '../../interfaces/customer/ICustomerDashBoardController';
-import { ICustomerDashBoardService } from '../../../services/interfaces/customer/ICustomerDashBoardServices';
-import { generateAndUploadReceipt } from '../../../services/receiptService';
-import { CustomerBookingMapper } from '../../../mappers/customerBooking.mapper';
-import logger from '../../../utils/logger';
-import { CustomerWalletMapper } from '../../../mappers/customerWallet.mapper';
+import ICustomerDashBoardController from '@controllers/interfaces/customer/ICustomerDashBoardController';
+import { ICustomerDashBoardService } from '@services/interfaces/customer/ICustomerDashBoardServices';
+import { generateAndUploadReceipt } from '@services/receiptService';
+import { CustomerBookingMapper } from '@mappers/customerBooking.mapper';
+import logger from '@utils/logger';
+import { CustomerWalletMapper } from '@mappers/customerWallet.mapper';
 
 class CustomerDashBoardController implements ICustomerDashBoardController {
   private _customerDashService: ICustomerDashBoardService;

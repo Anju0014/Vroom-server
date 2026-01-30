@@ -1,9 +1,9 @@
-import { ICar } from '../models/car/carModel';
-import { IBooking } from '../models/booking/bookingModel';
-import { CustomerCarDTO } from '../dtos/customer/customerCar.dto';
-import { CustomerCarDetailDTO } from '../dtos/customer/customerCarDetail.dto';
-import { BookedDateRangeDTO } from '../dtos/booking/bookedDateRange.dto';
-import { CustomerBookingDTO } from '../dtos/booking/customerBooking.dto';
+import { ICar } from '@models/car/carModel';
+import { IBooking } from '@models/booking/bookingModel';
+import { CustomerCarDTO } from '@dtos/customer/customerCar.dto';
+import { CustomerCarDetailDTO } from '@dtos/customer/customerCarDetail.dto';
+import { BookedDateRangeDTO } from '@dtos/booking/bookedDateRange.dto';
+import { CustomerBookingDTO } from '@dtos/booking/customerBooking.dto';
 
 export class CustomerCarMapper {
 static toCarDTO(car: ICar): CustomerCarDTO {

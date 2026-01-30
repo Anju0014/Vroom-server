@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import ChatController from '../../controllers/implementation/chat/chatController';
-import ChatService from '../../services/implementation/chat/chatServices';
-import ChatRepository from '../../repositories/implementation/chat/chatRepository';
-import authMiddleware from '../../middlewares/authMiddleWare';
+import ChatController from '@controllers/implementation/chat/chatController';
+import ChatService from '@services/implementation/chat/chatServices';
+import ChatRepository from '@repositories/implementation/chat/chatRepository';
+import authMiddleware from '@middlewares/authMiddleWare';
 const chatRouter = Router();
 
 const chatRepository = new ChatRepository();

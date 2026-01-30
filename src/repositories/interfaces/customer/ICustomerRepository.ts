@@ -1,4 +1,4 @@
-import { ICustomer } from '../../../models/customer/customerModel';
+import { ICustomer } from '@models/customer/customerModel';
 
 interface ICustomerRepository {
   findUserByEmail(email: string): Promise<ICustomer | null>;

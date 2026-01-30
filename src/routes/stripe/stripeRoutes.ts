@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { createPaymentData } from '../../controllers/implementation/stripe/stripeController';
+import { createPaymentData } from '@controllers/implementation/stripe/stripeController';
 
 const router = Router();
 

@@ -1,4 +1,4 @@
-import { IChatMessage } from '../../../models/chatMessage/chatMessageModel';
+import { IChatMessage } from '@models/chatMessage/chatMessageModel';
 
 export interface IChatService {
   addMessage(roomId: string, senderId: string, message: string): Promise<IChatMessage>;

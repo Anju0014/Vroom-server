@@ -1,7 +1,7 @@
 import { Server, Socket } from 'socket.io';
 
-import ChatService from '../services/implementation/chat/chatServices';
-import ChatRepository from '../repositories/implementation/chat/chatRepository';
+import ChatService from '@services/implementation/chat/chatServices';
+import ChatRepository from '@repositories/implementation/chat/chatRepository';
 
 const chatService = new ChatService(new ChatRepository());
 

@@ -1,11 +1,11 @@
-import ICustomerRepository from '../../../repositories/interfaces/customer/ICustomerRepository';
-import { ICustomerService } from '../../interfaces/customer/ICustomerServices';
-import { sendEmail, sendResetEmail } from '../../../utils/emailconfirm';
-import { ICustomer } from '../../../models/customer/customerModel';
-import PasswordUtils from '../../../utils/passwordUtils';
-import JwtUtils from '../../../utils/jwtUtils';
-import { otpTemplate } from '../../../templates/emailTemplates';
-import logger from '../../../utils/logger';
+import ICustomerRepository from '@repositories/interfaces/customer/ICustomerRepository';
+import { ICustomerService } from '@services/interfaces/customer/ICustomerServices';
+import { sendEmail, sendResetEmail } from '@utils/emailconfirm';
+import { ICustomer } from '@models/customer/customerModel';
+import PasswordUtils from '@utils/passwordUtils';
+import JwtUtils from '@utils/jwtUtils';
+import { otpTemplate } from '@templates/emailTemplates';
+import logger from '@utils/logger';
 
 class CustomerService implements ICustomerService {
   private _customerRepository: ICustomerRepository;

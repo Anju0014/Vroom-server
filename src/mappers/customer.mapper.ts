@@ -1,8 +1,8 @@
-import { ICustomer } from '../models/customer/customerModel';
-import { CustomerDTO } from '../dtos/customer/customer.dto';
-import { CustomerAuthDTO } from '../dtos/customer/customerAuth.dto';
-import { CustomerBasicDTO } from '../dtos/customer/customerBasic.dto';
-import { CustomerUpdateDTO } from '../dtos/customer/customerUpdate.dto';
+import { ICustomer } from '@models/customer/customerModel';
+import { CustomerDTO } from '@dtos/customer/customer.dto';
+import { CustomerAuthDTO } from '@dtos/customer/customerAuth.dto';
+import { CustomerBasicDTO } from '@dtos/customer/customerBasic.dto';
+import { CustomerUpdateDTO } from '@dtos/customer/customerUpdate.dto';
 
 export class CustomerMapper {
   static toDTO(customer: ICustomer): CustomerDTO {

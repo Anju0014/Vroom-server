@@ -1,4 +1,4 @@
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
 
 interface ICarOwnerRepository {
   findUserByEmail(email: string): Promise<ICarOwner | null>;

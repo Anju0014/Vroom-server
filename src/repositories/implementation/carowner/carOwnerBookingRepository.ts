@@ -1,7 +1,7 @@
-import ICarOwnerBookingRepository from '../../interfaces/carOwner/ICarOwnerBookingRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import { Car, ICar } from '../../../models/car/carModel';
-import { Booking, IBooking } from '../../../models/booking/bookingModel';
+import ICarOwnerBookingRepository from '@repositories/interfaces/carOwner/ICarOwnerBookingRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import { Car, ICar } from '@models/car/carModel';
+import { Booking, IBooking } from '@models/booking/bookingModel';
 
 class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwnerBookingRepository {
   constructor() {

@@ -1,9 +1,9 @@
-import IAdminOwnerRepository from '../../../repositories/interfaces/admin/IAdminOwnerRepository';
-import { IAdminOwnerService } from '../../interfaces/admin/IAdminOwnerServices';
+import IAdminOwnerRepository from '@repositories/interfaces/admin/IAdminOwnerRepository';
+import { IAdminOwnerService } from '@services/interfaces/admin/IAdminOwnerServices';
 
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
-import { sendEmail } from '../../../utils/emailconfirm';
-import { ICar } from '../../../models/car/carModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
+import { sendEmail } from '@utils/emailconfirm';
+import { ICar } from '@models/car/carModel';
 
 import {
   carVerificationRejectedTemplate,

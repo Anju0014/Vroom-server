@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import NotificationController from '../../controllers/implementation/notification/notificationController';
-import NotificationService from '../../services/implementation/notification/notificationServices';
-import NotificationRepository from '../../repositories/implementation/notification/notificationRepository';
+import NotificationController from '@controllers/implementation/notification/notificationController';
+import NotificationService from '@services/implementation/notification/notificationServices';
+import NotificationRepository from '@repositories/implementation/notification/notificationRepository';
 const notificationRouter = Router();
 
 const notificationRepository = new NotificationRepository();

@@ -1,14 +1,7 @@
 
-import {CreateComplaintDTO,UpdateComplaintByAdminDTO}  from '../../../dtos/complaints/complaint.dto'
-
-
-
-import IComplaintRepository from '../../../repositories/interfaces/complaints/IComplaintRepository';
-import IComplaintService  from '../../interfaces/complaints/IComplaintServices';
-
-import { IChatMessage } from '../../../models/chatMessage/chatMessageModel';
-
-import logger from '../../../utils/logger';
+import {CreateComplaintDTO,UpdateComplaintByAdminDTO}  from '@dtos/complaints/complaint.dto'
+import IComplaintRepository from '@repositories/interfaces/complaints/IComplaintRepository';
+import IComplaintService  from '@services/interfaces/complaints/IComplaintServices';
 import { Types } from 'mongoose';
 
 class ComplaintService implements IComplaintService {

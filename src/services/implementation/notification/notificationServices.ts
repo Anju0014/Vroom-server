@@ -1,10 +1,10 @@
 import { validateOrReject } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateNotificationDto, NotificationResponseDto } from '../../../dtos/notification.dto';
-import { NotificationMapper } from '../../../mappers/notification.mapper';
-import INotificationRepository from '../../../repositories/interfaces/notification/INotificationRepository';
-import { INotificationService } from '../../interfaces/notification/INotificationServices';
-import { getIO } from '../../../sockets/socket';
+import { CreateNotificationDto, NotificationResponseDto } from '@dtos/notification.dto';
+import { NotificationMapper } from '@mappers/notification.mapper';
+import INotificationRepository from '@repositories/interfaces/notification/INotificationRepository';
+import { INotificationService } from '@services/interfaces/notification/INotificationServices';
+import { getIO } from '@sockets/socket';
 
 class NotificationService implements INotificationService {
   private _notificationRepository: INotificationRepository;

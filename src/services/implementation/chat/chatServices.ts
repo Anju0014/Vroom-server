@@ -1,9 +1,9 @@
-import IChatRepository from '../../../repositories/interfaces/chat/IChatRepository';
-import { IChatService } from '../../interfaces/chat/IChatServices';
+import IChatRepository from '@repositories/interfaces/chat/IChatRepository';
+import { IChatService } from '@services/interfaces/chat/IChatServices';
 
-import { IChatMessage } from '../../../models/chatMessage/chatMessageModel';
+import { IChatMessage } from '@models/chatMessage/chatMessageModel';
 
-import logger from '../../../utils/logger';
+import logger from '@utils/logger';
 
 class ChatService implements IChatService {
   private _chatRepository: IChatRepository;

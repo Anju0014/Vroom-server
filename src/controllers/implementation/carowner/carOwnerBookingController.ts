@@ -1,14 +1,14 @@
 import { Response } from 'express';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { MESSAGES } from '../../../constants/message';
-import { StatusCode } from '../../../constants/statusCode';
-import ICarOwnerBookingController from '../../interfaces/carowner/ICarOwnerBookingController';
-import { ICarOwnerBookingService } from '../../../services/interfaces/carOwner/ICarOwnerBookingServices';
-import { Booking } from '../../../models/booking/bookingModel';
-import { generateViewRecieptPresignedUrl } from '../../../services/s3Service';
-import { OwnerBookingListResponseDTO } from '../../../dtos/booking/carOwnerBookingList.response.dto';
-import { toBookingDTOs } from '../../../mappers/ownerBooking.mapper';
-import logger from '../../../utils/logger';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { MESSAGES } from '@constants/message';
+import { StatusCode } from '@constants/statusCode';
+import ICarOwnerBookingController from '@controllers/interfaces/carowner/ICarOwnerBookingController';
+import { ICarOwnerBookingService } from '@services/interfaces/carOwner/ICarOwnerBookingServices';
+import { Booking } from '@models/booking/bookingModel';
+import { generateViewRecieptPresignedUrl } from '@services/s3Service';
+import { OwnerBookingListResponseDTO } from '@dtos/booking/carOwnerBookingList.response.dto';
+import { toBookingDTOs } from '@mappers/ownerBooking.mapper';
+import logger from '@utils/logger';
 
 class CarOwnerBookingController implements ICarOwnerBookingController {
   private _ownerBookingService: ICarOwnerBookingService;

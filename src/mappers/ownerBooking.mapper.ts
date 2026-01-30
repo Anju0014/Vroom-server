@@ -1,6 +1,6 @@
-import { BookingDTO } from '../dtos/booking/booking.dto';
-import { IBooking } from '../models/booking/bookingModel';
-import { generateViewRecieptPresignedUrl } from '../services/s3Service';
+import { BookingDTO } from '@dtos/booking/booking.dto';
+import { IBooking } from '@models/booking/bookingModel';
+import { generateViewRecieptPresignedUrl } from '@services/s3Service';
 
 export async function toBookingDTO(booking: IBooking): Promise<BookingDTO> {
   let receiptUrl: string | undefined = undefined;

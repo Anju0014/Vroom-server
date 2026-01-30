@@ -1,9 +1,9 @@
-import { ICarOwner } from '../models/carowner/carOwnerModel';
-import { ICar } from '../models/car/carModel';
-import { IBooking } from '../models/booking/bookingModel';
-import { OwnerVerifyListItemDTO } from '../dtos/adminOwner/carOwnerVerifyList.response.dto';
-import { CarVerifyListItemDTO } from '../dtos/adminOwner/carVerifyList.response.dto';
-import { BookingListItemDTO } from '../dtos/adminOwner/bookingList.response.dto';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
+import { ICar } from '@models/car/carModel';
+import { IBooking } from '@models/booking/bookingModel';
+import { OwnerVerifyListItemDTO } from '@dtos/adminOwner/carOwnerVerifyList.response.dto';
+import { CarVerifyListItemDTO } from '@dtos/adminOwner/carVerifyList.response.dto';
+import { BookingListItemDTO } from '@dtos/adminOwner/bookingList.response.dto';
 
 export class AdminOwnerMapper {
   static toOwnerVerifyDTO(owner: ICarOwner): OwnerVerifyListItemDTO {

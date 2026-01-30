@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import { stripe } from '../../../config/stripeConfig';
-import { Booking } from '../../../models/booking/bookingModel'; // Adjust path to your Booking model
-import { StatusCode } from '../../../constants/statusCode';
-import logger from '../../../utils/logger';
+import { stripe } from '@config/stripeConfig';
+import { Booking } from '@models/booking/bookingModel'; // Adjust path to your Booking model
+import { StatusCode } from '@constants/statusCode';
+import logger from '@utils/logger';
 
 export const createPaymentData = async (req: Request, res: Response): Promise<void> => {
   logger.info('Received payment intent request:', req.body);

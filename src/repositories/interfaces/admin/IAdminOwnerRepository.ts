@@ -1,6 +1,6 @@
-import { ICar } from '../../../models/car/carModel';
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
-import { IBooking } from '../../../models/booking/bookingModel';
+import { ICar } from '@models/car/carModel';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
+import { IBooking } from '@models/booking/bookingModel';
 
 interface IAdminOwnerRepository {
   getAllOwnerforVerify(

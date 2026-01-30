@@ -1,4 +1,4 @@
-import { ICar } from '../../../models/car/carModel';
+import { ICar } from '@models/car/carModel';
 
 export interface ICarService {
   registerNewCar(carDetails: Partial<ICar>, ownerId: string): Promise<ICar>;

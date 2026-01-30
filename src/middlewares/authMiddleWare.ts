@@ -1,9 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
-import JwtUtils from '../utils/jwtUtils';
-import { Customer } from '../models/customer/customerModel';
-import { CarOwner } from '../models/carowner/carOwnerModel';
-import { StatusCode } from '../constants/statusCode';
-import logger from '../utils/logger';
+import JwtUtils from '@utils/jwtUtils';
+import { Customer } from '@models/customer/customerModel';
+import { CarOwner } from '@models/carowner/carOwnerModel';
+import { StatusCode } from '@constants/statusCode';
+import logger from '@utils/logger';
 
 export interface CustomRequest extends Request {
   userId?: string;

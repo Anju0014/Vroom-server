@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
-import ICustomerController from '../../interfaces/customer/ICustomerContoller';
-import { ICustomerService } from '../../../services/interfaces/customer/ICustomerServices';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { MESSAGES } from '../../../constants/message';
-import { StatusCode } from '../../../constants/statusCode';
-import { getCookieOptions } from '../../../utils/cookieOptions';
-import { CustomerMapper } from '../../../mappers/customer.mapper';
-import logger from '../../../utils/logger';
+import ICustomerController from '@controllers/interfaces/customer/ICustomerContoller';
+import { ICustomerService } from '@services/interfaces/customer/ICustomerServices';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { MESSAGES } from '@constants/message';
+import { StatusCode } from '@constants/statusCode';
+import { getCookieOptions } from '@utils/cookieOptions';
+import { CustomerMapper } from '@mappers/customer.mapper';
+import logger from '@utils/logger';
 
 class CustomerContoller implements ICustomerController {
   private _customerService: ICustomerService;

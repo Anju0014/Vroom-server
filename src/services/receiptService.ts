@@ -1,6 +1,6 @@
 import PDFDocument from 'pdfkit';
-import { Booking } from '../models/booking/bookingModel';
-import { s3 } from '../config/s3Config';
+import { Booking } from '@models/booking/bookingModel';
+import { s3 } from '@config/s3Config';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 
 export async function generateAndUploadReceipt(bookingId: string): Promise<string> {

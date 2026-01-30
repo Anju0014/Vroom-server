@@ -1,15 +1,15 @@
-import ICarOwnerRepository from '../../../repositories/interfaces/carOwner/ICarOwnerRepository';
-import { ICarOwnerService } from '../../interfaces/carOwner/ICarOwnerServices';
-import { sendEmail, sendResetEmail } from '../../../utils/emailconfirm';
-import { ICarOwner } from '../../../models/carowner/carOwnerModel';
-import PasswordUtils from '../../../utils/passwordUtils';
-import JwtUtils from '../../../utils/jwtUtils';
+import ICarOwnerRepository from '@repositories/interfaces/carOwner/ICarOwnerRepository';
+import { ICarOwnerService } from '@services/interfaces/carOwner/ICarOwnerServices';
+import { sendEmail, sendResetEmail } from '@utils/emailconfirm';
+import { ICarOwner } from '@models/carowner/carOwnerModel';
+import PasswordUtils from '@utils/passwordUtils';
+import JwtUtils from '@utils/jwtUtils';
 
-import { otpTemplate } from '../../../templates/emailTemplates';
-import { NotificationTemplates } from '../../../templates/notificationTemplates';
-import IAdminRepository from '../../../repositories/interfaces/admin/IAdminRepository';
-import { INotificationService } from '../../interfaces/notification/INotificationServices';
-import logger from '../../../utils/logger';
+import { otpTemplate } from '@templates/emailTemplates';
+import { NotificationTemplates } from '@templates/notificationTemplates';
+import IAdminRepository from '@repositories/interfaces/admin/IAdminRepository';
+import { INotificationService } from '@services/interfaces/notification/INotificationServices';
+import logger from '@utils/logger';
 
 class CarOwnerService implements ICarOwnerService {
   private _carOwnerRepository: ICarOwnerRepository;

@@ -1,10 +1,10 @@
-import { Admin, IAdmin } from '../../../models/admin/adminModel';
-import IAdminRepository from '../../interfaces/admin/IAdminRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import { Customer, ICustomer } from '../../../models/customer/customerModel';
-import { CarOwner, ICarOwner } from '../../../models/carowner/carOwnerModel';
-import { buildSearchQuery } from '../../../utils/queryUtils';
-import logger from '../../../utils/logger';
+import { Admin, IAdmin } from '@models/admin/adminModel';
+import IAdminRepository from '@repositories/interfaces/admin/IAdminRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import { Customer, ICustomer } from '@models/customer/customerModel';
+import { CarOwner, ICarOwner } from '@models/carowner/carOwnerModel';
+import { buildSearchQuery } from '@utils/queryUtils';
+import logger from '@utils/logger';
 
 // interface PaginationResult<T> {
 //   data: T[];

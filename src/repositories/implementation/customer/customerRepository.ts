@@ -1,6 +1,6 @@
-import { Customer, ICustomer } from '../../../models/customer/customerModel';
-import ICustomerRepository from '../../interfaces/customer/ICustomerRepository';
-import { BaseRepository } from '../../base/BaseRepository';
+import { Customer, ICustomer } from '@models/customer/customerModel';
+import ICustomerRepository from '@repositories/interfaces/customer/ICustomerRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
 
 class CustomerRepository extends BaseRepository<ICustomer> implements ICustomerRepository {
   constructor() {

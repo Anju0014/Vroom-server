@@ -1,4 +1,4 @@
-import { INotification } from '../../../models/notification/notificationModel';
+import { INotification } from '@models/notification/notificationModel';
 interface INotificationRepository {
   create(data: Partial<INotification>): Promise<INotification>;
   findByUserId(userId: string, limit: number): Promise<INotification[]>;

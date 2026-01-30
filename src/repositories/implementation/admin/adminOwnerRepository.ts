@@ -1,12 +1,12 @@
-import { Admin, IAdmin } from '../../../models/admin/adminModel';
-import IAdminOwnerRepository from '../../interfaces/admin/IAdminOwnerRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import { CarOwner, ICarOwner } from '../../../models/carowner/carOwnerModel';
-import { Car, ICar } from '../../../models/car/carModel';
-import { Booking } from '../../../models/booking/bookingModel';
+import { Admin, IAdmin } from '@models/admin/adminModel';
+import IAdminOwnerRepository from '@repositories/interfaces/admin/IAdminOwnerRepository';
+import { BaseRepository } from '@repositories//base/BaseRepository';
+import { CarOwner, ICarOwner } from '@models/carowner/carOwnerModel';
+import { Car, ICar } from '@models/car/carModel';
+import { Booking } from '@models/booking/bookingModel';
 import { PipelineStage } from 'mongoose';
-import { buildSearchQuery } from '../../../utils/queryUtils';
-import logger from '../../../utils/logger';
+import { buildSearchQuery } from '@utils/queryUtils';
+import logger from '@utils/logger';
 
 class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwnerRepository {
   constructor() {

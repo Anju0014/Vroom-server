@@ -1,4 +1,4 @@
-import { TransactionDTO } from './transaction.dto';
+import { TransactionDTO } from '@dtos/transaction/transaction.dto';
 
 export interface CustomerWalletDTO {
   balance: number;

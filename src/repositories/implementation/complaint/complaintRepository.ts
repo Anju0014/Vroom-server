@@ -1,5 +1,5 @@
-import { Complaint, IComplaint } from "../../../models/complaints/complaintModel";
-import  IComplaintRepository  from "../../interfaces/complaints/IComplaintRepository"
+import { Complaint, IComplaint } from "@models/complaints/complaintModel";
+import  IComplaintRepository  from "@repositories/interfaces/complaints/IComplaintRepository"
 
  class ComplaintRepository implements IComplaintRepository {
 

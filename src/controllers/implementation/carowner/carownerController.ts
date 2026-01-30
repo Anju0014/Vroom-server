@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
-import ICarOwnerController from '../../interfaces/carowner/ICarOwnerContoller';
-import { ICarOwnerService } from '../../../services/interfaces/carOwner/ICarOwnerServices';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { MESSAGES } from '../../../constants/message';
-import { StatusCode } from '../../../constants/statusCode';
-import { getCookieOptions } from '../../../utils/cookieOptions';
-import { CarOwnerMapper } from '../../../mappers/carOwner.mapper';
-import logger from '../../../utils/logger';
+import ICarOwnerController from '@controllers/interfaces/carowner/ICarOwnerContoller';
+import { ICarOwnerService } from '@services/interfaces/carOwner/ICarOwnerServices';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { MESSAGES } from '@constants/message';
+import { StatusCode } from '@constants/statusCode';
+import { getCookieOptions } from '@utils/cookieOptions';
+import { CarOwnerMapper } from '@mappers/carOwner.mapper';
+import logger from '@utils/logger';
 
 class CarOwnerController implements ICarOwnerController {
   private _carOwnerService: ICarOwnerService;

@@ -1,9 +1,9 @@
-import ICarOwnerCarsRepository from '../../interfaces/carOwner/ICarOwnerCarsRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import { Car, ICar } from '../../../models/car/carModel';
-import { Booking, IBooking } from '../../../models/booking/bookingModel';
+import ICarOwnerCarsRepository from '@repositories/interfaces/carOwner/ICarOwnerCarsRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import { Car, ICar } from '@models/car/carModel';
+import { Booking, IBooking } from '@models/booking/bookingModel';
 import { startOfDay, endOfDay } from 'date-fns';
-import logger from '../../../utils/logger';
+import logger from '@utils/logger';
 
 class CarOwnerCarsRepository extends BaseRepository<ICar> implements ICarOwnerCarsRepository {
   constructor() {

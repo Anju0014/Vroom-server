@@ -1,15 +1,15 @@
-import ICustomerCarAndBookingRepository from '../../../repositories/interfaces/customer/ICustomerCarAndBookingRepository';
-import { ICustomerCarAndBookingService } from '../../interfaces/customer/ICustomerCarAndBookingServices';
-import { Car, ICar } from '../../../models/car/carModel';
-import { BookingData, UpdateTrackingProps } from '../../../types/bookingData';
-import generateTrackingToken from '../../../utils/trackingIDGenerator';
-import { getIO } from '../../../sockets/socket';
+import ICustomerCarAndBookingRepository from '@repositories/interfaces/customer/ICustomerCarAndBookingRepository';
+import { ICustomerCarAndBookingService } from '@services/interfaces/customer/ICustomerCarAndBookingServices';
+import { Car, ICar } from '@models/car/carModel';
+import { BookingData, UpdateTrackingProps } from 'types/bookingData';
+import generateTrackingToken from '@utils/trackingIDGenerator';
+import { getIO } from '@sockets/socket';
 import { endOfDay } from 'date-fns';
 
-import { IBooking } from '../../../models/booking/bookingModel';
-import { NotificationTemplates } from '../../../templates/notificationTemplates';
-import { INotificationService } from '../../interfaces/notification/INotificationServices';
-import logger from '../../../utils/logger';
+import { IBooking } from '@models/booking/bookingModel';
+import { NotificationTemplates } from '@templates/notificationTemplates';
+import { INotificationService } from '@services/interfaces/notification/INotificationServices';
+import logger from '@utils/logger';
 
 class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
   private _customerCarRepository: ICustomerCarAndBookingRepository;

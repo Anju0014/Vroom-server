@@ -1,5 +1,5 @@
 import { Model, Document, ClientSession, UpdateQuery, FilterQuery } from 'mongoose';
-import { IBaseRepository } from './IBaseRepository';
+import { IBaseRepository } from '@repositories/base/IBaseRepository';
 
 export abstract class BaseRepository<T extends Document> implements IBaseRepository<T> {
   constructor(private model: Model<T>) {}

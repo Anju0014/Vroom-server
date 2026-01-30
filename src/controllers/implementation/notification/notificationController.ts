@@ -1,11 +1,11 @@
 import { Response, Request } from 'express';
-import { CustomRequest } from '../../../middlewares/authMiddleWare';
-import { StatusCode } from '../../../constants/statusCode';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { StatusCode } from '@constants/statusCode';
 
-import INotificationController from '../../interfaces/notification/INotificationController';
-import { INotificationService } from '../../../services/interfaces/notification/INotificationServices';
-import { MESSAGES } from '../../../constants/message';
-import logger from '../../../utils/logger';
+import INotificationController from '@controllers/interfaces/notification/INotificationController';
+import { INotificationService } from '@services/interfaces/notification/INotificationServices';
+import { MESSAGES } from '@constants/message';
+import logger from '@utils/logger';
 
 class NotificationController implements INotificationController {
   private _notificationService: INotificationService;

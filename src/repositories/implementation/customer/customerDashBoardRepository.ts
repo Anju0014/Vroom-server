@@ -1,11 +1,11 @@
-import { Customer, ICustomer } from '../../../models/customer/customerModel';
-import ICustomerDashBoardRepository from '../../interfaces/customer/ICustomerDashBoardRepository';
-import { BaseRepository } from '../../base/BaseRepository';
-import { Booking, IBooking } from '../../../models/booking/bookingModel';
+import { Customer, ICustomer } from '@models/customer/customerModel';
+import ICustomerDashBoardRepository from '@repositories/interfaces/customer/ICustomerDashBoardRepository';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import { Booking, IBooking } from '@models/booking/bookingModel';
 
 import { HydratedDocument, Types } from 'mongoose';
-import { Wallet, IWallet } from '../../../models/wallet/walletModel';
-import logger from '../../../utils/logger';
+import { Wallet, IWallet } from '@models/wallet/walletModel';
+import logger from '@utils/logger';
 
 class CustomerDashBoardRepository
   extends BaseRepository<ICustomer>

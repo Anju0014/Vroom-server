@@ -1,19 +1,19 @@
 import { Router } from 'express';
-import CustomerController from '../../controllers/implementation/customer/customerController';
-import CustomerService from '../../services/implementation/customer/customerServices';
-import CustomerRepository from '../../repositories/implementation/customer/customerRepository';
+import CustomerController from '@controllers/implementation/customer/customerController';
+import CustomerService from '@services/implementation/customer/customerServices';
+import CustomerRepository from '@repositories/implementation/customer/customerRepository';
 
-import CustomerCarAndBookingController from '../../controllers/implementation/customer/customerCarAndBookingController';
-import CustomerCarAndBookingService from '../../services/implementation/customer/customerCarAndBookingServices';
-import CustomerCarAndBookingRepository from '../../repositories/implementation/customer/customerCarAndBookingRepository';
+import CustomerCarAndBookingController from '@controllers/implementation/customer/customerCarAndBookingController';
+import CustomerCarAndBookingService from '@services/implementation/customer/customerCarAndBookingServices';
+import CustomerCarAndBookingRepository from '@repositories/implementation/customer/customerCarAndBookingRepository';
 
-import CustomerDashBoardController from '../../controllers/implementation/customer/customerDashBoardController';
-import CustomerDashBoardService from '../../services/implementation/customer/customerDashBoardServices';
-import CustomerDashBoardRepository from '../../repositories/implementation/customer/customerDashBoardRepository';
+import CustomerDashBoardController from '@controllers/implementation/customer/customerDashBoardController';
+import CustomerDashBoardService from '@services/implementation/customer/customerDashBoardServices';
+import CustomerDashBoardRepository from '@repositories/implementation/customer/customerDashBoardRepository';
 
-import authMiddleware from '../../middlewares/authMiddleWare';
-import NotificationService from '../../services/implementation/notification/notificationServices';
-import NotificationRepository from '../../repositories/implementation/notification/notificationRepository';
+import authMiddleware from '@middlewares/authMiddleWare';
+import NotificationService from '@services/implementation/notification/notificationServices';
+import NotificationRepository from '@repositories/implementation/notification/notificationRepository';
 
 const customerRouter = Router();
 

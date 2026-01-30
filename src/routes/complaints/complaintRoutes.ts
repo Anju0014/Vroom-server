@@ -1,9 +1,9 @@
 import { Router } from "express";
 
-import ComplaintController from "../../controllers/implementation/complaints/complaintController";
-import ComplaintService from "../../services/implementation/complaints/complaintService";
-import ComplaintRepository from "../../repositories/implementation/complaint/complaintRepository";
-import authMiddleware, {checkBlocked,verifyRole,} from "../../middlewares/authMiddleWare";
+import ComplaintController from "@controllers/implementation/complaints/complaintController";
+import ComplaintService from "@services/implementation/complaints/complaintService";
+import ComplaintRepository from "@repositories/implementation/complaint/complaintRepository";
+import authMiddleware, {checkBlocked,verifyRole,} from "@middlewares/authMiddleWare";
 
 const complaintRouter = Router();
 

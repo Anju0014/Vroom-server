@@ -25,12 +25,12 @@
 //     };
 //   }
 // }
-import { ICar } from '../models/car/carModel';
-import { IBooking } from '../models/booking/bookingModel';
-import { RegisterCarResponseDTO } from '../dtos/car/registerCar.response.dto';
-import { CarOwnerCarDTO } from '../dtos/car/carOwnerCar.dto';
-import { CarDTO } from '../dtos/car/car.dto';
-import { CarBookingDTO } from '../dtos/car/carBooking.dto';
+import { ICar } from '@models/car/carModel';
+import { IBooking } from '@models/booking/bookingModel';
+import { RegisterCarResponseDTO } from '@dtos/car/registerCar.response.dto';
+import { CarOwnerCarDTO } from '@dtos/car/carOwnerCar.dto';
+import { CarDTO } from '@dtos/car/car.dto';
+import { CarBookingDTO } from '@dtos/car/carBooking.dto';
 
 export class CarMapper {
   static toRegisterResponse(car: ICar): RegisterCarResponseDTO {

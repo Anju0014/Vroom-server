@@ -1,5 +1,5 @@
-import { CreateComplaintDTO, UpdateComplaintByAdminDTO } from "../../../dtos/complaints/complaint.dto";
-import { IComplaint } from "../../../models/complaints/complaintModel";
+import { CreateComplaintDTO, UpdateComplaintByAdminDTO } from "@dtos/complaints/complaint.dto";
+import { IComplaint } from "@models/complaints/complaintModel";
 
 interface IComplaintService {
   createComplaint(

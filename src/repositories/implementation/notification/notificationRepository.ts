@@ -1,6 +1,6 @@
-import { Notification, INotification } from '../../../models/notification/notificationModel';
-import { BaseRepository } from '../../base/BaseRepository';
-import INotificationRepository from '../../interfaces/notification/INotificationRepository';
+import { Notification, INotification } from '@models/notification/notificationModel';
+import { BaseRepository } from '@repositories/base/BaseRepository';
+import INotificationRepository from '@repositories/interfaces/notification/INotificationRepository';
 
 export class NotificationRepository
   extends BaseRepository<INotification>
