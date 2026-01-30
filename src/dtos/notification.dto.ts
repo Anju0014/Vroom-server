@@ -27,6 +27,8 @@ export class NotificationResponseDto {
   @Expose() title!: string;
   @Expose() message!: string;
   @Expose() type!: string;
+  @Expose() iconKey!: string;
+  @Expose() severity!: string;
   @Expose() metadata?: Record<string, any>;
   @Expose() isRead!: boolean;
   @Expose() @Type(() => Date) createdAt!: Date;
