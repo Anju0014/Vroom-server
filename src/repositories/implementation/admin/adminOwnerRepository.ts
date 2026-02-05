@@ -130,7 +130,7 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
 
       const total = await Car.countDocuments(filter);
 
-      return { cars:cars as ICarPopulated[], total };
+      return { cars: cars as ICarPopulated[], total };
     } catch (error) {
       logger.error('Error in getAllVerifiedCars:', error);
       throw new Error('Database query failed');

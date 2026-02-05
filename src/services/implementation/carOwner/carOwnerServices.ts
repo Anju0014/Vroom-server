@@ -151,11 +151,11 @@ class CarOwnerService implements ICarOwnerService {
       email: carOwner.email,
       role: 'carOwner',
     });
-    const newRefreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id ,role: 'carOwner',});
+    const newRefreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id, role: 'carOwner' });
 
     this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), newRefreshToken);
 
-    return { accessToken:ownerAccessToken, refreshToken: newRefreshToken, carOwner };
+    return { accessToken: ownerAccessToken, refreshToken: newRefreshToken, carOwner };
   }
 
   async renewAuthToken(
@@ -194,7 +194,7 @@ class CarOwnerService implements ICarOwnerService {
       email: carOwner.email,
       role: 'carOwner',
     });
-    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id,role: 'carOwner' });
+    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id, role: 'carOwner' });
     await this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), refreshToken);
 
     return { accessToken, refreshToken };
@@ -332,11 +332,11 @@ class CarOwnerService implements ICarOwnerService {
       email: carOwner.email,
       role: 'carOwner',
     });
-    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id ,role: 'carOwner',});
+    const refreshToken = JwtUtils.generateRefreshToken({ id: carOwner._id, role: 'carOwner' });
 
     await this._carOwnerRepository.updateRefreshToken(carOwner._id.toString(), refreshToken);
     await this._carOwnerRepository.findUserByEmail(email);
-    return { accessToken:ownerAccessToken, refreshToken, carOwner };
+    return { accessToken: ownerAccessToken, refreshToken, carOwner };
   }
 
   async getOwnerProfile(ownerId: string): Promise<ICarOwner> {

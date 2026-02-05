@@ -62,26 +62,23 @@ export class CarOwnerMapper {
   }
 
   static toOtpVerifyDTO(owner: ICarOwner): OtpVerifyResponseDTO {
-  return {
-    id: owner._id.toString(),
-    fullName: owner.fullName,
-    email: owner.email,
-    role: owner.role,
-  };
-}
-static toLoginDTO(
-  owner: ICarOwner,
-  accessToken: string
-): LoginCarOwnerResponseDTO {
-  return {
-    accessToken,
-    user: {
+    return {
       id: owner._id.toString(),
       fullName: owner.fullName,
       email: owner.email,
       role: owner.role,
-      profileImage: owner.profileImage,
-    },
-  };
-}
+    };
+  }
+  static toLoginDTO(owner: ICarOwner, accessToken: string): LoginCarOwnerResponseDTO {
+    return {
+      accessToken,
+      user: {
+        id: owner._id.toString(),
+        fullName: owner.fullName,
+        email: owner.email,
+        role: owner.role,
+        profileImage: owner.profileImage,
+      },
+    };
+  }
 }

@@ -18,10 +18,10 @@ export class CustomerMapper {
       idVerified: customer.idVerified,
       profileImage: customer.profileImage,
       createdAt: customer.createdAt,
-      address:customer.address&&
-       Object.values(customer.address).some(Boolean)
-        ? customer.address
-        : undefined,
+      address:
+        customer.address && Object.values(customer.address).some(Boolean)
+          ? customer.address
+          : undefined,
     };
   }
 

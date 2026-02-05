@@ -88,9 +88,7 @@ customerRouter.get('/car/featured', (req, res) =>
   customerCarAndBookingController.getFeaturedCars(req, res)
 );
 
-customerRouter.get('/cars', (req, res) =>
-  customerCarAndBookingController.getAllCars(req, res)
-);
+customerRouter.get('/cars', (req, res) => customerCarAndBookingController.getAllCars(req, res));
 
 customerRouter.get('/car/car-details/:carId', (req, res) =>
   customerCarAndBookingController.getCarDetail(req, res)

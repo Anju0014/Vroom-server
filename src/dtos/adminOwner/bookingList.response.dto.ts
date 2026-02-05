@@ -6,7 +6,7 @@ export interface BookingListItemDTO {
   carId: string;
   startDate: Date;
   endDate: Date;
-  totalPrice:number;
+  totalPrice: number;
   status: string | number;
   createdAt?: Date;
 }
@@ -29,20 +29,19 @@ export interface BookingListDetailItemDTO {
   customer: {
     id: string;
     fullName: string;
-    email:string
+    email: string;
   };
 
   carOwner: {
     id: string;
     fullName: string;
-    email:string;
+    email: string;
   };
 
   car: {
     id: string;
     carName: string;
-    brand:string;
-    model:string;
+    brand: string;
+    model: string;
   };
 }
-

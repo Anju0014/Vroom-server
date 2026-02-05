@@ -43,8 +43,9 @@ const carOwnerBookingRepository = new CarOwnerBookingRepository();
 const carOwnerBookingService = new CarOwnerBookingService(carOwnerBookingRepository);
 const carOwnerBookingController = new CarOwnerBookingController(carOwnerBookingService);
 
-
-carOwnerRouter.post('/sign-up', (req, res) => carOwnerController.registerBasicDetailsOwner(req, res));
+carOwnerRouter.post('/sign-up', (req, res) =>
+  carOwnerController.registerBasicDetailsOwner(req, res)
+);
 
 carOwnerRouter.post('/verify-otp', (req, res) => carOwnerController.verifyOtpOwner(req, res));
 
@@ -52,32 +53,42 @@ carOwnerRouter.post('/resend-otp', (req, res) => carOwnerController.resendOtpOwn
 
 carOwnerRouter.post('/login', (req, res) => carOwnerController.loginOwner(req, res));
 
-carOwnerRouter.post('/forgot-password', (req, res) =>carOwnerController.forgotPasswordOwner(req, res));
+carOwnerRouter.post('/forgot-password', (req, res) =>
+  carOwnerController.forgotPasswordOwner(req, res)
+);
 
-carOwnerRouter.post('/reset-password', (req, res) =>carOwnerController.resetPasswordOwner(req, res));
+carOwnerRouter.post('/reset-password', (req, res) =>
+  carOwnerController.resetPasswordOwner(req, res)
+);
 
 carOwnerRouter.post('/logout', (req, res) => carOwnerController.logout(req, res));
 
 carOwnerRouter.post('/auth/google', (req, res) => carOwnerController.googleSignIn(req, res));
 
-carOwnerRouter.post('/refresh-token', (req, res) =>carOwnerController.renewRefreshAccessTokenOwner(req, res));
+carOwnerRouter.post('/refresh-token', (req, res) =>
+  carOwnerController.renewRefreshAccessTokenOwner(req, res)
+);
 
-carOwnerRouter.post('/complete-registration', authMiddleware, verifyRole(['carOwner']), (req, res) =>carOwnerController.completeRegistration(req, res));
+carOwnerRouter.post(
+  '/complete-registration',
+  authMiddleware,
+  verifyRole(['carOwner']),
+  (req, res) => carOwnerController.completeRegistration(req, res)
+);
 
 // carOwnerRouter.post("/googleSignOut",(req,res)=>carOwnerController.googleSignOut(req,res))
 
-carOwnerRouter.get('/me', authMiddleware, (req, res) =>carOwnerController.getOwnerProfile(req, res));
+carOwnerRouter.get('/me', authMiddleware, (req, res) =>
+  carOwnerController.getOwnerProfile(req, res)
+);
 
-carOwnerRouter.put('/me', authMiddleware, (req, res) =>carOwnerController.updateProfileOwner(req, res));
+carOwnerRouter.put('/me', authMiddleware, (req, res) =>
+  carOwnerController.updateProfileOwner(req, res)
+);
 
-carOwnerRouter.post('/me/password', authMiddleware, (req, res) =>carOwnerController.changePasswordOwner(req, res));
-
-
-
-
-
-
-
+carOwnerRouter.post('/me/password', authMiddleware, (req, res) =>
+  carOwnerController.changePasswordOwner(req, res)
+);
 
 carOwnerRouter.get('/checkblockstatus/:userId', authMiddleware, (req, res) =>
   carOwnerController.getBlockStatus(req, res)

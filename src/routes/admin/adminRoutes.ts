@@ -29,7 +29,9 @@ adminRouter.get('/customers', (req, res) => adminController.getAllCustomers(req,
 
 adminRouter.get('/owners', (req, res) => adminController.getAllOwners(req, res));
 
-adminRouter.post('/refresh-token', (req, res) =>adminController.renewRefreshAccessTokenAdmin(req, res));
+adminRouter.post('/refresh-token', (req, res) =>
+  adminController.renewRefreshAccessTokenAdmin(req, res)
+);
 
 adminRouter.get('/pendingcars', (req, res) => adminOwnerController.getAllCarsforVerify(req, res));
 

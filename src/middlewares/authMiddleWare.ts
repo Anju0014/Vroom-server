@@ -16,7 +16,7 @@ const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): 
     console.log('checking auth');
     const token = req.header('Authorization')?.replace('Bearer ', '').trim();
     if (!token) {
-      console.log("no token")
+      console.log('no token');
       res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized. No token provided.' });
       return;
     }
@@ -59,7 +59,6 @@ export const verifyRole = (allowedRoles: ('carOwner' | 'customer' | 'admin')[]) 
   };
 };
 
-
 export const checkBlocked = async (
   req: CustomRequest,
   res: Response,
@@ -69,53 +68,43 @@ export const checkBlocked = async (
     const { userId, role } = req;
 
     if (!userId || !role) {
-      res
-        .status(StatusCode.UNAUTHORIZED)
-        .json({ message: "Unauthorized: Missing user data." });
+      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized: Missing user data.' });
       return;
     }
 
     // Admins are never blocked
-    if (role === "admin") {
+    if (role === 'admin') {
       next();
       return;
     }
 
     let user: any;
 
-    if (role === "customer") {
+    if (role === 'customer') {
       user = await Customer.findById(userId);
-    } else if (role === "carOwner") {
+    } else if (role === 'carOwner') {
       user = await CarOwner.findById(userId);
     }
 
     if (!user) {
-      res
-        .status(StatusCode.NOT_FOUND)
-        .json({ message: "User not found." });
+      res.status(StatusCode.NOT_FOUND).json({ message: 'User not found.' });
       return;
     }
 
     // 1 = blocked, 0 = active
     if (user.blockStatus === 1) {
-      res
-        .status(StatusCode.FORBIDDEN)
-        .json({
-          message: "Your account is blocked. Contact support.",
-        });
+      res.status(StatusCode.FORBIDDEN).json({
+        message: 'Your account is blocked. Contact support.',
+      });
       return;
     }
 
     next();
   } catch (err) {
-    logger.error("Block check error:", err);
-    res
-      .status(StatusCode.INTERNAL_SERVER_ERROR)
-      .json({ message: "Internal server error." });
+    logger.error('Block check error:', err);
+    res.status(StatusCode.INTERNAL_SERVER_ERROR).json({ message: 'Internal server error.' });
   }
 };
-
-
 
 // export const checkBlocked = async (req: CustomRequest, res: Response, next: NextFunction) => {
 //   try {

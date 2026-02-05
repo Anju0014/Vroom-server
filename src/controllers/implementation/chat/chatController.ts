@@ -22,7 +22,6 @@ class ChatController implements IChatController {
       res.status(StatusCode.OK).json(messages);
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
-      
     }
   }
 

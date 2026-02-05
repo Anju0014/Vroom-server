@@ -19,7 +19,7 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
 
   async getNearbyCars(req: Request, res: Response): Promise<void> {
     const { lat, lng, maxDistance = '50' } = req.query;
-     
+
     if (!lat || !lng) {
       res.status(StatusCode.BAD_REQUEST).json({
         success: false,
@@ -147,7 +147,7 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
       this.handleError(res, err);
     }
   }
-  
+
   async checkBookingAvailability(req: Request, res: Response): Promise<void> {
     logger.info('reached availability point');
     try {

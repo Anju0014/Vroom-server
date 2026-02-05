@@ -72,8 +72,10 @@ class CarOwnerController implements ICarOwnerController {
         return;
       }
 
-      const { accessToken, refreshToken, carOwner } =
-        await this._carOwnerService.loginCarOwner(email, password);
+      const { accessToken, refreshToken, carOwner } = await this._carOwnerService.loginCarOwner(
+        email,
+        password
+      );
 
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
@@ -256,8 +258,13 @@ class CarOwnerController implements ICarOwnerController {
         return;
       }
 
-      const { accessToken, refreshToken, carOwner } =
-        await this._carOwnerService.loginOwnerGoogle(fullName, email, profileImage, provider, role);
+      const { accessToken, refreshToken, carOwner } = await this._carOwnerService.loginOwnerGoogle(
+        fullName,
+        email,
+        profileImage,
+        provider,
+        role
+      );
 
       res.cookie('refreshToken', refreshToken, {
         httpOnly: true,

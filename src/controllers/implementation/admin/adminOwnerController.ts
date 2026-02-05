@@ -45,7 +45,7 @@ class AdminOwnerController implements IAdminOwnerController {
         limit,
         search
       );
-     
+
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.CARS_FETCHED || 'Cars fetched successfully',
@@ -91,7 +91,7 @@ class AdminOwnerController implements IAdminOwnerController {
       );
       logger.info('Finished calling listAllBookings()');
       // logger.info(bookings);
-      console.log(bookings)
+      console.log(bookings);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.BOOKINGS_FETCHED || 'Bookings fetched successfully',
@@ -147,7 +147,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Owner status updated successfully',
-        user: AdminOwnerMapper.toOwnerVerifyDTO(updatedUser)
+        user: AdminOwnerMapper.toOwnerVerifyDTO(updatedUser),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);

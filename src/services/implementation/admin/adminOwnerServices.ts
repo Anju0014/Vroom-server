@@ -38,8 +38,7 @@ class AdminOwnerService implements IAdminOwnerService {
     search: string
   ): Promise<{ carOwners: ICarOwner[]; total: number }> {
     try {
-    
-       return await this._adminOwnerRepository.getAllOwnerforVerify(page, limit, search);
+      return await this._adminOwnerRepository.getAllOwnerforVerify(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -52,10 +51,9 @@ class AdminOwnerService implements IAdminOwnerService {
     search: string
   ): Promise<{ cars: ICarPopulated[]; total: number }> {
     try {
-      logger.info('reached222')
-    
+      logger.info('reached222');
+
       return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);
-     
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -66,10 +64,9 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ):  Promise<{ cars: ICarPopulated[]; total: number }>{
+  ): Promise<{ cars: ICarPopulated[]; total: number }> {
     try {
-    
-       return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);
+      return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -80,9 +77,8 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ): Promise<{ bookings: IBooking[]; total: number }>{
+  ): Promise<{ bookings: IBooking[]; total: number }> {
     try {
-     
       return await this._adminOwnerRepository.getAllBookings(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllBookings:', error);
@@ -93,7 +89,7 @@ class AdminOwnerService implements IAdminOwnerService {
   async updateOwnerVerifyStatus(
     ownerId: string,
     verifyDetails: Partial<ICarOwner>
-  ):  Promise<ICarOwner> {
+  ): Promise<ICarOwner> {
     const { verifyStatus, rejectionReason } = verifyDetails;
     if (verifyStatus === -1 && !rejectionReason) {
       throw new Error('Reason is required when rejecting');
@@ -123,10 +119,7 @@ class AdminOwnerService implements IAdminOwnerService {
     return updatedUser;
   }
 
-  async updateOwnerBlockStatus(
-    ownerId: string,
-    newStatus: number
-  ): Promise<ICarOwner> {
+  async updateOwnerBlockStatus(ownerId: string, newStatus: number): Promise<ICarOwner> {
     logger.info('Processing status update:', ownerId, newStatus);
     const user = await this._adminOwnerRepository.findCarOwnerById(ownerId);
     if (!user) throw new Error('User not found');
@@ -141,25 +134,22 @@ class AdminOwnerService implements IAdminOwnerService {
     return updatedOwner;
   }
 
-  async updateCarBlockStatus(carId: string, newStatus: number):Promise<ICar> {
+  async updateCarBlockStatus(carId: string, newStatus: number): Promise<ICar> {
     logger.info('Processing status update:', carId, newStatus);
     const car = await this._adminOwnerRepository.findCarById(carId);
     if (!car) throw new Error('Car not found');
     let updateData: Partial<ICar> = { blockStatus: newStatus };
-     const updatedCar=await this._adminOwnerRepository.updateCarStatus(carId, updateData);
+    const updatedCar = await this._adminOwnerRepository.updateCarStatus(carId, updateData);
     // const updatedCar = await this._adminOwnerRepository.updateCarStatus(carId, {
     //   blockStatus: newStatus,
     // });
 
-     if (!updatedCar) throw new Error('Error updating car block status');
+    if (!updatedCar) throw new Error('Error updating car block status');
 
     return updatedCar;
   }
 
-  async updateCarVerifyStatus(
-    carId: string,
-    verifyDetails: Partial<ICar>
-  ): Promise<ICar> {
+  async updateCarVerifyStatus(carId: string, verifyDetails: Partial<ICar>): Promise<ICar> {
     const { verifyStatus, rejectionReason } = verifyDetails;
 
     if (verifyStatus === -1 && !rejectionReason) {

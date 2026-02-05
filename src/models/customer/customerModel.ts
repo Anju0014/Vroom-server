@@ -121,4 +121,4 @@ const CustomerSchema = new Schema<ICustomer>(
 
 const Customer = mongoose.model<ICustomer>('customer', CustomerSchema);
 
-export { ICustomer, Customer,IAddress };
+export { ICustomer, Customer, IAddress };

@@ -28,22 +28,13 @@ class CustomerDashBoardService implements ICustomerDashBoardService {
   //   return this._customerDashRepository.walletsByUserCount(userId);
   // }
 
-  async getCustomerWallet(
-  userId: string,
-  page: number,
-  limit: number
-) {
-  return this._customerDashRepository.findWalletByUserWithTransactions(
-    userId,
-    page,
-    limit
-  );
-}
+  async getCustomerWallet(userId: string, page: number, limit: number) {
+    return this._customerDashRepository.findWalletByUserWithTransactions(userId, page, limit);
+  }
 
-async getCustomerWalletTransactionCount(userId: string) {
-  return this._customerDashRepository.getTransactionCount(userId);
-}
-
+  async getCustomerWalletTransactionCount(userId: string) {
+    return this._customerDashRepository.getTransactionCount(userId);
+  }
 
   async cancelBooking(bookingId: string): Promise<IBooking> {
     const booking = await this._customerDashRepository.findBookingById(bookingId);
@@ -94,7 +85,6 @@ async getCustomerWalletTransactionCount(userId: string) {
       `Refund added to wallet after cancellation`
     );
 
-    
     booking.status = 'cancelled';
     booking.cancellationFee = cancellationFee;
     booking.refundedAmount = refundAmount;

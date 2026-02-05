@@ -14,7 +14,6 @@ export interface CarVerifyListResponseDTO {
   total: number;
 }
 
-
 export interface CarVerifyDTO {
   id: string;
   carName: string;
@@ -42,14 +41,14 @@ export interface CarVerifyDTO {
   blockStatus: number;
   available?: boolean;
   unavailableDates: Date[];
-  location?:{
-    address:string;
-    landmark:string;
-    coordinates:{
-       type: 'Point';
-      coordinates:[number,number];
-    }
-  }
+  location?: {
+    address: string;
+    landmark: string;
+    coordinates: {
+      type: 'Point';
+      coordinates: [number, number];
+    };
+  };
   createdAt: Date;
   updatedAt: Date;
 }

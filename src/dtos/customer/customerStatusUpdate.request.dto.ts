@@ -1,3 +1,3 @@
 export interface UpdateCustomerBlockStatusRequestDTO {
-  status: number; 
+  status: number;
 }

@@ -13,12 +13,14 @@ class AdminService implements IAdminService {
   constructor(adminRepository: IAdminRepository) {
     this._adminRepository = adminRepository;
   }
-  async loginAdmin(email: string, password: string): Promise<{ accessToken: string; refreshToken: string; admin: IAdmin | null }> {
-    
+  async loginAdmin(
+    email: string,
+    password: string
+  ): Promise<{ accessToken: string; refreshToken: string; admin: IAdmin | null }> {
     logger.info(`checking login things`);
     const admin = await this._adminRepository.findUserByEmail(email);
     logger.info(admin);
-    
+
     if (!admin) {
       logger.warn('not correct user');
       throw new Error('Invalid Credentials');
@@ -33,21 +35,19 @@ class AdminService implements IAdminService {
       email: admin.email,
       role: 'admin',
     });
-    const newRefreshToken = JwtUtils.generateRefreshToken({ id: admin._id,role: 'admin', });
+    const newRefreshToken = JwtUtils.generateRefreshToken({ id: admin._id, role: 'admin' });
 
     await this._adminRepository.updateRefreshToken(admin._id.toString(), newRefreshToken);
     const admin2 = await this._adminRepository.findUserByRefreshToken(newRefreshToken);
     logger.info(admin2);
     logger.info(newRefreshToken);
     // return AdminMapper.toLoginResponse(admin, adminAccessToken, newRefreshToken);
-     return { accessToken:adminAccessToken, refreshToken: newRefreshToken, admin };
+    return { accessToken: adminAccessToken, refreshToken: newRefreshToken, admin };
   }
-
 
   async renewAuthToken(
     oldRefreshToken: string
   ): Promise<{ accessToken: string; refreshToken: string }> {
-    
     const decoded = JwtUtils.verifyToken(oldRefreshToken, true);
     logger.info('Decoded refresh token:', decoded);
     if (!decoded || typeof decoded === 'string') {
@@ -77,11 +77,11 @@ class AdminService implements IAdminService {
       email: admin.email,
       role: 'admin',
     });
-    const newRefreshToken = JwtUtils.generateRefreshToken({ id: admin._id,role: 'admin', });
+    const newRefreshToken = JwtUtils.generateRefreshToken({ id: admin._id, role: 'admin' });
 
     await this._adminRepository.updateRefreshToken(admin._id.toString(), newRefreshToken);
 
-    return { accessToken:adminAccessToken, refreshToken:newRefreshToken };
+    return { accessToken: adminAccessToken, refreshToken: newRefreshToken };
   }
 
   async logoutAdmin(refreshToken: string): Promise<void> {
@@ -102,7 +102,7 @@ class AdminService implements IAdminService {
   ): Promise<{ customers: ICustomer[]; total: number }> {
     try {
       // const { customers, total } = await this._adminRepository.getAllCustomers(page, limit, search);
-       return await this._adminRepository.getAllCustomers(page, limit, search);
+      return await this._adminRepository.getAllCustomers(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
@@ -112,42 +112,45 @@ class AdminService implements IAdminService {
     page: number,
     limit: number,
     search: string
-  ): Promise<{ carOwners: ICarOwner[]; total: number }>{
+  ): Promise<{ carOwners: ICarOwner[]; total: number }> {
     try {
       // const { carOwners, total } = await this._adminRepository.getAllOwners(page, limit, search);
       // return {
       //   carOwners,
       //   total,
       // };
-       return await this._adminRepository.getAllOwners(page, limit, search);
+      return await this._adminRepository.getAllOwners(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
       throw new Error('Failed to fetch customers');
     }
   }
 
-  async updateCustomerBlockStatus(customerId: string, newStatus: number): Promise<ICustomer | null> { {
-    logger.info('Processing status update:', customerId, newStatus);
-    const customer = await this._adminRepository.findCustomerById(customerId);
+  async updateCustomerBlockStatus(
+    customerId: string,
+    newStatus: number
+  ): Promise<ICustomer | null> {
+    {
+      logger.info('Processing status update:', customerId, newStatus);
+      const customer = await this._adminRepository.findCustomerById(customerId);
 
-    if (!customer) {
-      throw new Error('User not found');
+      if (!customer) {
+        throw new Error('User not found');
+      }
+      let updateData: Partial<ICustomer> = { blockStatus: newStatus };
+
+      const updatedCustomer = await this._adminRepository.updateCustomerStatus(
+        customerId,
+        updateData
+      );
+
+      if (!updatedCustomer) {
+        throw new Error('Failed to update status');
+      }
+
+      return updatedCustomer;
     }
-    let updateData: Partial<ICustomer> = { blockStatus: newStatus };
-
-    const updatedCustomer = await this._adminRepository.updateCustomerStatus(
-      customerId,
-      updateData
-    );
-
-    if (!updatedCustomer) {
-      throw new Error('Failed to update status');
-    }
-
-    return updatedCustomer;
   }
-}
 }
 
 export default AdminService;
-

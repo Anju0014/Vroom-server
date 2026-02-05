@@ -3,7 +3,10 @@ import { ICar } from '@models/car/carModel';
 import { IBooking } from '@models/booking/bookingModel';
 import { OwnerVerifyListItemDTO } from '@dtos/adminOwner/carOwnerVerifyList.response.dto';
 import { CarVerifyDTO, CarVerifyListItemDTO } from '@dtos/adminOwner/carVerifyList.response.dto';
-import { BookingListDetailItemDTO, BookingListItemDTO } from '@dtos/adminOwner/bookingList.response.dto';
+import {
+  BookingListDetailItemDTO,
+  BookingListItemDTO,
+} from '@dtos/adminOwner/bookingList.response.dto';
 import { ICarPopulated } from '@models/car/carTypesModel';
 
 export class AdminOwnerMapper {
@@ -43,45 +46,42 @@ export class AdminOwnerMapper {
       endDate: booking.endDate,
       status: booking.status,
       createdAt: booking.createdAt,
-      totalPrice:booking.totalPrice
+      totalPrice: booking.totalPrice,
     };
   }
 
   static toBookingListDTO(booking: any): BookingListDetailItemDTO {
-  return {
-    id: booking._id.toString(),
-    bookingId: booking.bookingId,
+    return {
+      id: booking._id.toString(),
+      bookingId: booking.bookingId,
 
-    startDate: booking.startDate,
-    endDate: booking.endDate,
-    status: booking.status,
-    totalPrice: booking.totalPrice,
-    createdAt: booking.createdAt,
+      startDate: booking.startDate,
+      endDate: booking.endDate,
+      status: booking.status,
+      totalPrice: booking.totalPrice,
+      createdAt: booking.createdAt,
 
-    customer: {
-      id: booking.customer._id.toString(),
-      fullName: booking.customer.fullName,
-      email:booking.customer.email,
-    },
+      customer: {
+        id: booking.customer._id.toString(),
+        fullName: booking.customer.fullName,
+        email: booking.customer.email,
+      },
 
-    carOwner: {
-      id: booking.carOwner._id.toString(),
-      fullName: booking.carOwner.fullName,
-      email:booking.carOwner.email
-    },
+      carOwner: {
+        id: booking.carOwner._id.toString(),
+        fullName: booking.carOwner.fullName,
+        email: booking.carOwner.email,
+      },
 
-    car: {
-      id: booking.car._id.toString(),
-      carName: booking.car.carName,
-      model: booking.car.model,
-      brand:booking.car.brand
+      car: {
+        id: booking.car._id.toString(),
+        carName: booking.car.carName,
+        model: booking.car.model,
+        brand: booking.car.brand,
+      },
+    };
+  }
 
-    },
-  };
-}
-
-
-  
   static toCarVerifyDetailDTO(car: ICarPopulated): CarVerifyDTO {
     return {
       id: car._id.toString(),
@@ -110,20 +110,16 @@ export class AdminOwnerMapper {
       blockStatus: car.blockStatus,
       available: car.available,
       unavailableDates: car.unavailableDates,
-      location:{
-        address:car.location.address,
-        landmark:car.location.landmark,
+      location: {
+        address: car.location.address,
+        landmark: car.location.landmark,
         coordinates: {
           type: 'Point',
           coordinates: car.location.coordinates.coordinates,
-      },
+        },
       },
       createdAt: car.createdAt,
       updatedAt: car.updatedAt,
     };
   }
 }
-
-  
-
-

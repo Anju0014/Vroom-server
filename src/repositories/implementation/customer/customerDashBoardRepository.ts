@@ -57,33 +57,29 @@ class CustomerDashBoardRepository
     return count;
   }
 
-  async findWalletByUserWithTransactions(
-  userId: string,
-  page: number,
-  limit: number
-) {
-  const skip = (page - 1) * limit;
+  async findWalletByUserWithTransactions(userId: string, page: number, limit: number) {
+    const skip = (page - 1) * limit;
 
-  const result = await Wallet.aggregate([
-    { $match: { userId: new Types.ObjectId(userId) } },
-    {
-      $project: {
-        balance: 1,
-        totalTransactions: { $size: "$transactions" },
-        transactions: {
-          $slice: ["$transactions", skip, limit],
+    const result = await Wallet.aggregate([
+      { $match: { userId: new Types.ObjectId(userId) } },
+      {
+        $project: {
+          balance: 1,
+          totalTransactions: { $size: '$transactions' },
+          transactions: {
+            $slice: ['$transactions', skip, limit],
+          },
         },
       },
-    },
-  ]);
+    ]);
 
-  return result[0] || null;
-}
+    return result[0] || null;
+  }
 
-async getTransactionCount(userId: string): Promise<number> {
-  const wallet = await Wallet.findOne({ userId }, { transactions: 1 });
-  return wallet ? wallet.transactions.length : 0;
-}
+  async getTransactionCount(userId: string): Promise<number> {
+    const wallet = await Wallet.findOne({ userId }, { transactions: 1 });
+    return wallet ? wallet.transactions.length : 0;
+  }
 
   async findBookingById(bookingId: string): Promise<IBooking | null> {
     return Booking.findById(bookingId);

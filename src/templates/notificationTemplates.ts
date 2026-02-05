@@ -6,7 +6,6 @@ import {
 } from '@app-types/notification/notification.enums';
 
 export const NotificationTemplates = {
-
   /* ========================= CUSTOMER ========================= */
 
   bookingConfirmed(
@@ -46,11 +45,7 @@ export const NotificationTemplates = {
     };
   },
 
-  paymentSuccess(
-    customerId: string,
-    bookingId: string,
-    amount: number
-  ): NotificationPayload {
+  paymentSuccess(customerId: string, bookingId: string, amount: number): NotificationPayload {
     return {
       userId: customerId,
       role: 'CUSTOMER',
@@ -87,11 +82,7 @@ export const NotificationTemplates = {
 
   /* ========================= OWNER ========================= */
 
-  bookingRequest(
-    ownerId: string,
-    bookingId: string,
-    carModel: string
-  ): NotificationPayload {
+  bookingRequest(ownerId: string, bookingId: string, carModel: string): NotificationPayload {
     return {
       userId: ownerId,
       role: 'OWNER',
@@ -121,11 +112,7 @@ export const NotificationTemplates = {
     };
   },
 
-  paymentCredited(
-    ownerId: string,
-    bookingId: string,
-    amount: number
-  ): NotificationPayload {
+  paymentCredited(ownerId: string, bookingId: string, amount: number): NotificationPayload {
     return {
       userId: ownerId,
       role: 'OWNER',
@@ -142,31 +129,28 @@ export const NotificationTemplates = {
     ownerId: string,
     carId: string,
     carModel: string,
-    status: 'APPROVED' | 'REJECTED', 
-    reason?: string 
-  ): NotificationPayload { 
-      return { 
-        userId: ownerId, 
-        role: 'OWNER',
-        title: status === 'APPROVED' ? 'Car Approved' : 'Car Rejected',
-        message: 
-          status === 'APPROVED' 
+    status: 'APPROVED' | 'REJECTED',
+    reason?: string
+  ): NotificationPayload {
+    return {
+      userId: ownerId,
+      role: 'OWNER',
+      title: status === 'APPROVED' ? 'Car Approved' : 'Car Rejected',
+      message:
+        status === 'APPROVED'
           ? `Your car ${carModel} has been approved by admin.`
           : `Your car ${carModel} was rejected.${reason ? ` Reason: ${reason}` : ''}`,
-        type: NotificationType.CAR_VERIFICATION, 
-        severity: status === 'APPROVED' ? NotificationSeverity.SUCCESS :  NotificationSeverity.ERROR, 
-        iconKey: status === 'APPROVED' ? NotificationIconKey.CAR_APPROVED : NotificationIconKey.CAR_REJECTED, 
-        metadata: { carId, status, reason }
-      }; 
-    },
+      type: NotificationType.CAR_VERIFICATION,
+      severity: status === 'APPROVED' ? NotificationSeverity.SUCCESS : NotificationSeverity.ERROR,
+      iconKey:
+        status === 'APPROVED' ? NotificationIconKey.CAR_APPROVED : NotificationIconKey.CAR_REJECTED,
+      metadata: { carId, status, reason },
+    };
+  },
 
   /* ========================= ADMIN ========================= */
 
-  newCarForApproval(
-    adminId: string,
-    carId: string,
-    ownerName: string
-  ): NotificationPayload {
+  newCarForApproval(adminId: string, carId: string, ownerName: string): NotificationPayload {
     return {
       userId: adminId,
       role: 'ADMIN',
@@ -179,11 +163,7 @@ export const NotificationTemplates = {
     };
   },
 
-  newCarOwnerForApproval(
-    adminId: string,
-    ownerId: string,
-    ownerName: string
-  ): NotificationPayload {
+  newCarOwnerForApproval(adminId: string, ownerId: string, ownerName: string): NotificationPayload {
     return {
       userId: adminId,
       role: 'ADMIN',
@@ -196,11 +176,7 @@ export const NotificationTemplates = {
     };
   },
 
-  highPriorityBookingIssue(
-    adminId: string,
-    bookingId: string,
-    issue: string
-  ): NotificationPayload {
+  highPriorityBookingIssue(adminId: string, bookingId: string, issue: string): NotificationPayload {
     return {
       userId: adminId,
       role: 'ADMIN',
@@ -213,11 +189,7 @@ export const NotificationTemplates = {
     };
   },
 
-  newDisputeReported(
-    adminId: string,
-    disputeId: string,
-    bookingId: string
-  ): NotificationPayload {
+  newDisputeReported(adminId: string, disputeId: string, bookingId: string): NotificationPayload {
     return {
       userId: adminId,
       role: 'ADMIN',
@@ -230,4 +202,3 @@ export const NotificationTemplates = {
     };
   },
 };
-

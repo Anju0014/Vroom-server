@@ -25,10 +25,7 @@ export interface IAdminOwnerService {
     search: string
   ): Promise<{ bookings: IBooking[]; total: number }>;
 
-  updateOwnerVerifyStatus(
-    ownerId: string,
-    verifyDetails: Partial<ICarOwner>
-  ): Promise<ICarOwner>;
+  updateOwnerVerifyStatus(ownerId: string, verifyDetails: Partial<ICarOwner>): Promise<ICarOwner>;
   updateOwnerBlockStatus(ownerId: string, newStatus: number): Promise<ICarOwner>;
   updateCarBlockStatus(carId: string, newStatus: number): Promise<ICar>;
   updateCarVerifyStatus(carId: string, verifyDetails: Partial<ICar>): Promise<ICar>;

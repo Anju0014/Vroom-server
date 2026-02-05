@@ -68,8 +68,10 @@ class CustomerContoller implements ICustomerController {
         return;
       }
 
-      const { accessToken, refreshToken, customer } =
-        await this._customerService.loginCustomer(email, password);
+      const { accessToken, refreshToken, customer } = await this._customerService.loginCustomer(
+        email,
+        password
+      );
 
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
@@ -77,7 +79,7 @@ class CustomerContoller implements ICustomerController {
         res.status(StatusCode.NOT_FOUND).json({ error: 'Customer not found' });
         return;
       }
-      console.log(accessToken)
+      console.log(accessToken);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
@@ -260,8 +262,6 @@ class CustomerContoller implements ICustomerController {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
-
-  
 
   async getCustomerProfile(req: CustomRequest, res: Response): Promise<void> {
     try {

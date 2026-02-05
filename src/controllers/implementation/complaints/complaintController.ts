@@ -16,86 +16,70 @@ class ComplaintController implements IComplaintController {
   }
 
   async createComplaint(req: CustomRequest, res: Response) {
-    console.log("report")
+    console.log('report');
     const { userId, role } = req;
-    console.log(userId,role)
-      if (!userId || !role) {
-         res.status(StatusCode.UNAUTHORIZED).json({
-          message: "Unauthorized",
-        });
-        return
-      }
-    if (role === "admin") {
-     res.status(StatusCode.FORBIDDEN).json({
-      message: "Admins cannot create complaints",
-    });
-    return
-  }
+    console.log(userId, role);
+    if (!userId || !role) {
+      res.status(StatusCode.UNAUTHORIZED).json({
+        message: 'Unauthorized',
+      });
+      return;
+    }
+    if (role === 'admin') {
+      res.status(StatusCode.FORBIDDEN).json({
+        message: 'Admins cannot create complaints',
+      });
+      return;
+    }
 
-      const complaint = await this._complaintService.createComplaint(
-        req.body,
-        userId,
-        role
-      );
+    const complaint = await this._complaintService.createComplaint(req.body, userId, role);
 
-     res.status(StatusCode.CREATED).json({
-      message: "Complaint created successfully",
+    res.status(StatusCode.CREATED).json({
+      message: 'Complaint created successfully',
       complaint: mapComplaintToResponse(complaint),
     });
-    return
+    return;
   }
 
+  async getMyComplaints(req: CustomRequest, res: Response) {
+    const { userId, role } = req;
+    if (!userId || !role) {
+      res.status(StatusCode.UNAUTHORIZED).json({
+        message: 'Unauthorized',
+      });
+      return;
+    }
+    if (role === 'admin') {
+      res.status(StatusCode.FORBIDDEN).json({
+        message: 'Admins cannot create complaints',
+      });
+      return;
+    }
 
-   async getMyComplaints(req: CustomRequest, res: Response) {
-    const {userId,role} = req;
-      if (!userId || !role) {
-        res.status(StatusCode.UNAUTHORIZED).json({
-          message: "Unauthorized",
-        });
-         return
-      }
-      if (role === "admin") {
-     res.status(StatusCode.FORBIDDEN).json({
-      message: "Admins cannot create complaints",
-    });
-     return
+    const complaints = await this._complaintService.getMyComplaints(userId, role);
+
+    res.status(StatusCode.OK).json(complaints);
+    return;
   }
-
-    const complaints =
-      await this._complaintService.getMyComplaints(userId,role);
-
-     res.status(StatusCode.OK).json(complaints);
-      return
-  }
-
 
   async getAllComplaints(req: Request, res: Response) {
-    const complaints =
-      await this._complaintService.getAllComplaints();
+    const complaints = await this._complaintService.getAllComplaints();
 
-   res.status(StatusCode.OK).json(complaints);
-    return
+    res.status(StatusCode.OK).json(complaints);
+    return;
   }
 
-
-  async updateComplaintByAdmin(
-    req: Request,
-    res: Response
-  ) {
+  async updateComplaintByAdmin(req: Request, res: Response) {
     const { id } = req.params;
 
-    const updatedComplaint =
-      await this._complaintService.updateComplaintByAdmin(
-        id,
-        req.body
-      );
+    const updatedComplaint = await this._complaintService.updateComplaintByAdmin(id, req.body);
 
-   res.status(StatusCode.OK).json({
-      message: "Complaint updated successfully",
+    res.status(StatusCode.OK).json({
+      message: 'Complaint updated successfully',
       updatedComplaint,
     });
-     return
+    return;
   }
 }
 
-export default ComplaintController
+export default ComplaintController;

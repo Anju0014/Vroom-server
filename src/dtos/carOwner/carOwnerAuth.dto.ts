@@ -23,7 +23,6 @@ export interface OtpVerifyResponseDTO {
   role: string;
 }
 
-
 export interface CarOwnerLoginResponseDTO {
   owner: {
     id: string;

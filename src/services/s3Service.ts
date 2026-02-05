@@ -50,4 +50,3 @@ export const generateViewRecieptPresignedUrl = async (
 
   return getSignedUrl(s3, command, { expiresIn });
 };
-
