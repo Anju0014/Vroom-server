@@ -1,4 +1,28 @@
-import { createLogger, transports, format } from 'winston';
+// import { createLogger, transports, format } from 'winston';
+
+// const logger = createLogger({
+//   level: 'info',
+//   format: format.combine(
+//     format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
+//     format.errors({ stack: true }),
+//     format.splat(),
+//     format.json()
+//   ),
+//   defaultMeta: { service: 'vroom-backend' },
+//   transports: [
+//     new transports.Console(),
+//     new transports.File({ filename: 'logs/error.log', level: 'error' }),
+//     new transports.File({ filename: 'logs/combined.log' }),
+//   ],
+// });
+
+// export default logger;
+
+
+import { createLogger, format, transports } from 'winston';
+import 'winston-daily-rotate-file';
+
+const DailyRotateFile = require('winston-daily-rotate-file');
 
 const logger = createLogger({
   level: 'info',
@@ -11,9 +35,24 @@ const logger = createLogger({
   defaultMeta: { service: 'vroom-backend' },
   transports: [
     new transports.Console(),
-    new transports.File({ filename: 'logs/error.log', level: 'error' }),
-    new transports.File({ filename: 'logs/combined.log' }),
+   new DailyRotateFile({
+  filename: 'logs/%DATE%-error.log',
+  datePattern: 'YYYY-MM-DD',
+  maxFiles: '5d',
+  zippedArchive: true,
+  auditFile: 'logs/audit-error.json',
+}),
+
+    new DailyRotateFile({
+  filename: 'logs/%DATE%-combined.log',
+  datePattern: 'YYYY-MM-DD',
+  maxFiles: '3d',
+  zippedArchive: true,
+  auditFile: 'logs/audit-combined.json',  // move audit file here
+}),
+
   ],
 });
 
 export default logger;
+
