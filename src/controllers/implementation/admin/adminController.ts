@@ -170,7 +170,7 @@ class AdminController implements IAdminController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATUS_UPDATED || 'Customer status updated successfully',
-        data: CustomerMapper.toDTO(updatedCustomer),
+        user: CustomerMapper.toDTO(updatedCustomer),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);

@@ -45,11 +45,11 @@ class AdminOwnerController implements IAdminOwnerController {
         limit,
         search
       );
-
+     
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.CARS_FETCHED || 'Cars fetched successfully',
-        data: cars.map(AdminOwnerMapper.toCarVerifyDTO),
+        data: cars.map(AdminOwnerMapper.toCarVerifyDetailDTO),
         total,
       });
     } catch (error) {
@@ -71,7 +71,7 @@ class AdminOwnerController implements IAdminOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.CARS_FETCHED || 'Cars fetched successfully',
-        data: cars.map(AdminOwnerMapper.toCarVerifyDTO),
+        data: cars.map(AdminOwnerMapper.toCarVerifyDetailDTO),
         total,
       });
     } catch (error) {
@@ -90,11 +90,12 @@ class AdminOwnerController implements IAdminOwnerController {
         search
       );
       logger.info('Finished calling listAllBookings()');
-      logger.info(bookings);
+      // logger.info(bookings);
+      console.log(bookings)
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.BOOKINGS_FETCHED || 'Bookings fetched successfully',
-        data: bookings.map(AdminOwnerMapper.toBookingDTO),
+        data: bookings.map(AdminOwnerMapper.toBookingListDTO),
         total,
       });
     } catch (error) {

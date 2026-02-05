@@ -1,6 +1,7 @@
 import { ICarOwner } from '@models/carowner/carOwnerModel';
 import { ICar } from '@models/car/carModel';
 import { IBooking } from '@models/booking/bookingModel';
+import { ICarPopulated } from '@models/car/carTypesModel';
 
 export interface IAdminOwnerService {
   listAllOwnerforVerify(
@@ -12,12 +13,12 @@ export interface IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ): Promise<{ cars: ICar[]; total: number }>;
+  ): Promise<{ cars: ICarPopulated[]; total: number }>;
   listAllVerifiedCars(
     page: number,
     limit: number,
     search: string
-  ): Promise<{ cars: ICar[]; total: number }>;
+  ): Promise<{ cars: ICarPopulated[]; total: number }>;
   listAllBookings(
     page: number,
     limit: number,

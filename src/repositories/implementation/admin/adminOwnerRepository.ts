@@ -7,6 +7,7 @@ import { Booking } from '@models/booking/bookingModel';
 import { PipelineStage } from 'mongoose';
 import { buildSearchQuery } from '@utils/queryUtils';
 import logger from '@utils/logger';
+import { ICarPopulated } from '@models/car/carTypesModel';
 
 class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwnerRepository {
   constructor() {
@@ -75,7 +76,7 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
     page: number,
     limit: number,
     search: string
-  ): Promise<{ cars: ICar[]; total: number }> {
+  ): Promise<{ cars: ICarPopulated[]; total: number }> {
     try {
       const filter = {
         verifyStatus: 0,
@@ -86,11 +87,12 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
       const cars = await Car.find(filter)
         .populate('owner', 'fullName email phoneNumber')
         .skip((page - 1) * limit)
-        .limit(limit);
+        .limit(limit)
+        .lean<ICarPopulated[]>();
 
       const total = await Car.countDocuments(filter);
 
-      return { cars, total };
+      return { cars: cars as ICarPopulated[], total };
     } catch (error) {
       logger.error('Error in getAllCarsVerify:', error);
       throw new Error('Database query failed');
@@ -111,7 +113,7 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
     page: number,
     limit: number,
     search: string
-  ): Promise<{ cars: ICar[]; total: number }> {
+  ): Promise<{ cars: ICarPopulated[]; total: number }> {
     try {
       const filter = {
         verifyStatus: 1,
@@ -123,11 +125,12 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
       const cars = await Car.find(filter)
         .populate('owner', 'fullName email phoneNumber')
         .skip((page - 1) * limit)
-        .limit(limit);
+        .limit(limit)
+        .lean<ICarPopulated[]>();
 
       const total = await Car.countDocuments(filter);
 
-      return { cars, total };
+      return { cars:cars as ICarPopulated[], total };
     } catch (error) {
       logger.error('Error in getAllVerifiedCars:', error);
       throw new Error('Database query failed');

@@ -23,6 +23,7 @@ import { BookingListResponseDTO } from '../../../dtos/adminOwner/bookingList.res
 import { AdminOwnerMapper } from '../../../mappers/adminOwner.mapper';
 import logger from '../../../utils/logger';
 import { IBooking } from '../../../models/booking/bookingModel';
+import { ICarPopulated } from '@models/car/carTypesModel';
 
 class AdminOwnerService implements IAdminOwnerService {
   private _adminOwnerRepository: IAdminOwnerRepository;
@@ -49,7 +50,7 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ): Promise<{ cars: ICar[]; total: number }> {
+  ): Promise<{ cars: ICarPopulated[]; total: number }> {
     try {
       logger.info('reached222')
     
@@ -65,7 +66,7 @@ class AdminOwnerService implements IAdminOwnerService {
     page: number,
     limit: number,
     search: string
-  ):  Promise<{ cars: ICar[]; total: number }>{
+  ):  Promise<{ cars: ICarPopulated[]; total: number }>{
     try {
     
        return await this._adminOwnerRepository.getAllCarsforVerify(page, limit, search);

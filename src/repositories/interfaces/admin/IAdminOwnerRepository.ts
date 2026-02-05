@@ -1,6 +1,7 @@
 import { ICar } from '@models/car/carModel';
 import { ICarOwner } from '@models/carowner/carOwnerModel';
 import { IBooking } from '@models/booking/bookingModel';
+import { ICarPopulated } from '@models/car/carTypesModel';
 
 interface IAdminOwnerRepository {
   getAllOwnerforVerify(
@@ -12,7 +13,7 @@ interface IAdminOwnerRepository {
     page: number,
     limit: number,
     search: string
-  ): Promise<{ cars: ICar[]; total: number }>;
+  ): Promise<{ cars: ICarPopulated[]; total: number }>;
   findCarOwnerById(ownerId: string): Promise<ICarOwner | null>;
   updateOwnerStatus(ownerId: string, updateData: Partial<ICarOwner>): Promise<ICarOwner | null>;
   findCarById(carId: string): Promise<ICar | null>;
@@ -21,7 +22,7 @@ interface IAdminOwnerRepository {
     page: number,
     limit: number,
     search: string
-  ): Promise<{ cars: ICar[]; total: number }>;
+  ): Promise<{ cars: ICarPopulated[]; total: number }>;
   getAllBookings(
     page: number,
     limit: number,
