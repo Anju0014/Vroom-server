@@ -19,7 +19,7 @@ interface ICarOwner extends Document {
   processStatus: number;
   verifyStatus: number;
   blockStatus: number;
-  status: number;
+  // status: number;
   previousStatus: number | null;
   otp?: string | null;
   otpExpires?: Date | null;
@@ -86,11 +86,11 @@ const CarOwnerSchema = new Schema<ICarOwner>(
     rejectionReason: {
       type: String,
     },
-    status: {
-      type: Number,
-      enum: [-2, -1, 0, 1, 2], // -2: Blocked, -1: Doc Not Verified, 0: Not Verified, 1: Doc Verified, 2: Verified
-      default: 0,
-    },
+    // status: {
+    //   type: Number,
+    //   enum: [-2, -1, 0, 1, 2], // -2: Blocked, -1: Doc Not Verified, 0: Not Verified, 1: Doc Verified, 2: Verified
+    //   default: 0,
+    // },
 
     // ✅ To store previous status before blocking
     previousStatus: { type: Number, enum: [-1, 0, 1, 2], default: 0 },
@@ -131,4 +131,4 @@ const CarOwnerSchema = new Schema<ICarOwner>(
 
 const CarOwner = mongoose.model<ICarOwner>('CarOwner', CarOwnerSchema);
 
-export { ICarOwner, CarOwner };
+export { ICarOwner, CarOwner,IAddress };

@@ -1,11 +1,34 @@
 import { ICarOwner } from '@models/carowner/carOwnerModel';
-
+import { RegisterBasicDTO} from '@dtos/common/registerBasic.dto';
 import { CarOwnerDTO } from '@dtos/carOwner/carOwner.dto';
 import { CarOwnerVerifyListDTO } from '@dtos/carOwner/carOwnerVerify.dto';
 import { CarOwnerPublicDTO } from '@dtos/carOwner/carOwnerPublic.dto';
 import { LoginCarOwnerResponseDTO, OtpVerifyResponseDTO } from '@dtos/carOwner/carOwnerAuth.dto';
+import { LoginResponseDTO } from '@dtos/common/loginResponse.dto';
+import { OwnerProfileDTO } from '@dtos/carOwner/carOwnerProfile.dto';
+
 
 export class CarOwnerMapper {
+
+  static toBasicRegisterDTO(customer: ICarOwner): RegisterBasicDTO {
+      return {
+        email: customer.email,
+      };
+  }
+
+  static toLoginDTO(owner: ICarOwner, accessToken: string): LoginResponseDTO{
+    return {
+      accessToken,
+      user: {
+        id: owner._id.toString(),
+        fullName: owner.fullName,
+        email: owner.email,
+        role: owner.role,
+        profileImage: owner.profileImage,
+      },
+    };
+  }
+
   static toDTO(owner: ICarOwner): CarOwnerDTO {
     return {
       id: owner._id.toString(),
@@ -17,11 +40,35 @@ export class CarOwnerMapper {
       processStatus: owner.processStatus,
       verifyStatus: owner.verifyStatus,
       blockStatus: owner.blockStatus,
-      status: owner.status,
       idVerified: owner.idVerified,
       rejectionReason: owner.rejectionReason,
       profileImage: owner.profileImage,
       createdAt: owner.createdAt,
+    };
+  }
+
+    static toDTOProfile(owner: ICarOwner): OwnerProfileDTO {
+    return {
+      id: owner._id.toString(),
+      fullName: owner.fullName,
+      email: owner.email,
+      phoneNumber: owner.phoneNumber,
+      altPhoneNumber: owner.altPhoneNumber,
+      isVerified: owner.isVerified,
+      processStatus: owner.processStatus,
+      verifyStatus: owner.verifyStatus,
+      blockStatus: owner.blockStatus,
+      role:owner.role,
+      // status: owner.status,
+      idVerified: owner.idVerified,
+      idProof:owner.idProof,
+      rejectionReason: owner.rejectionReason,
+      profileImage: owner.profileImage,
+      createdAt: owner.createdAt,
+      address:
+        owner.address && Object.values(owner.address).some(Boolean)
+          ? owner.address
+          : undefined,
     };
   }
 
@@ -43,6 +90,8 @@ export class CarOwnerMapper {
     };
   }
 
+
+
   static toVerifyDTOList(owners: ICarOwner[]): CarOwnerVerifyListDTO[] {
     return owners.map((owner) => this.toVerifyDTO(owner));
   }
@@ -61,24 +110,8 @@ export class CarOwnerMapper {
     };
   }
 
-  static toOtpVerifyDTO(owner: ICarOwner): OtpVerifyResponseDTO {
-    return {
-      id: owner._id.toString(),
-      fullName: owner.fullName,
-      email: owner.email,
-      role: owner.role,
-    };
-  }
-  static toLoginDTO(owner: ICarOwner, accessToken: string): LoginCarOwnerResponseDTO {
-    return {
-      accessToken,
-      user: {
-        id: owner._id.toString(),
-        fullName: owner.fullName,
-        email: owner.email,
-        role: owner.role,
-        profileImage: owner.profileImage,
-      },
-    };
-  }
+  
+
+  
+
 }

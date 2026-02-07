@@ -46,11 +46,11 @@ class AdminController implements IAdminController {
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
 
-      const adminLoginResponseDTO = AdminMapper.toLoginResponse(admin, accessToken);
+    
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
-        data: adminLoginResponseDTO,
+        ...AdminMapper.toLoginResponse(admin, accessToken),
       });
     } catch (error) {
       logger.error('LoginError from Admin:', error);

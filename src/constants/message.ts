@@ -8,6 +8,8 @@ export const MESSAGES = {
     LOGOUT_SUCCESS: 'Logout successful',
     PASSWORD_RESET_SENT: 'Password reset email sent',
     PASSWORD_RESET_SUCCESS: 'Password reset successfully',
+    PASSWORD_UPDATE_SUCCESS: 'Password updated successfully',
+    PASSWORD_RESET_SUCCESSFULLY: 'Password reset successfully; Please Log in',
     PROFILE_UPDATED: 'Profile updated successfully',
     CAR_UPLOADED: 'Car uploaded successfully',
     CARS_FETCHED: 'Cars fetched successfully',

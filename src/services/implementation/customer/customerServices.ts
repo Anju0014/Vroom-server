@@ -205,7 +205,7 @@ class CustomerService implements ICustomerService {
     token: string,
     newPassword: string,
     role: 'customer' | 'carOwner'
-  ): Promise<string> {
+  ): Promise<void> {
     const decoded = JwtUtils.verifyResetToken(token);
 
     if (!decoded || typeof decoded !== 'object' || !decoded.userId) {
@@ -215,13 +215,13 @@ class CustomerService implements ICustomerService {
     if (role === 'customer') {
       await this._customerRepository.updatePassword(decoded.userId, hashedPassword);
     }
-    return 'Password reset successful. Please log in.';
+    // return 'Password reset successful. Please log in.';
   }
 
   async changePassword(
     customerId: string,
     passwordDetails: { oldPassword: string; newPassword: string }
-  ): Promise<string> {
+  ): Promise<void> {
     const { oldPassword, newPassword } = passwordDetails;
 
     const customer = await this._customerRepository.findById(customerId);
@@ -240,7 +240,6 @@ class CustomerService implements ICustomerService {
 
     await this._customerRepository.updatePassword(customerId, hashedPassword);
 
-    return 'Password updated successfully';
   }
 
   async logoutCustomer(refreshToken: string): Promise<void> {

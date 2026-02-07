@@ -1,10 +1,32 @@
 import { ICustomer } from '@models/customer/customerModel';
 import { CustomerDTO } from '@dtos/customer/customer.dto';
 import { CustomerAuthDTO } from '@dtos/customer/customerAuth.dto';
-import { CustomerBasicDTO } from '@dtos/customer/customerBasic.dto';
+import { RegisterBasicDTO} from '@dtos/common/registerBasic.dto';
 import { CustomerUpdateDTO } from '@dtos/customer/customerUpdate.dto';
+import { LoginResponseDTO } from '@dtos/common/loginResponse.dto';
 
 export class CustomerMapper {
+  static toBasicRegisterDTO(customer: ICustomer): RegisterBasicDTO {
+    return {
+      email: customer.email,
+    };
+  }
+
+
+  static toLoginDTO(customer: ICustomer, accessToken: string): LoginResponseDTO {
+  return {
+    accessToken,
+    user: {
+      id: customer._id.toString(),
+      fullName: customer.fullName,
+      email: customer.email,
+      role: customer.role,
+      profileImage: customer.profileImage,
+    },
+  };
+}
+
+
   static toDTO(customer: ICustomer): CustomerDTO {
     return {
       id: customer._id.toString(),
@@ -12,10 +34,12 @@ export class CustomerMapper {
       email: customer.email,
       phoneNumber: customer.phoneNumber,
       isVerified: customer.isVerified,
+      role:customer.role,
       processStatus: customer.processStatus,
       verifyStatus: customer.verifyStatus,
       blockStatus: customer.blockStatus,
       idVerified: customer.idVerified,
+      idProof:customer.idProof,
       profileImage: customer.profileImage,
       createdAt: customer.createdAt,
       address:
@@ -39,11 +63,7 @@ export class CustomerMapper {
     };
   }
 
-  static toBasicDTO(customer: ICustomer): CustomerBasicDTO {
-    return {
-      email: customer.email,
-    };
-  }
+  
 
   static toUpdateDTO(customer: ICustomer): CustomerUpdateDTO {
     return {

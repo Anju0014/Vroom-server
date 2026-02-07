@@ -22,7 +22,7 @@ class CarOwnerController implements ICarOwnerController {
       res.status(StatusCode.CREATED).json({
         success: true,
         message: MESSAGES.SUCCESS.OTP_SENT,
-        email: carOwner.email,
+        data: CarOwnerMapper.toBasicRegisterDTO(carOwner),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -33,11 +33,10 @@ class CarOwnerController implements ICarOwnerController {
     try {
       const { email, otp } = req.body;
 
-      const { carOwner } = await this._carOwnerService.otpVerify(email, otp);
+      await this._carOwnerService.otpVerify(email, otp);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.OTP_VERIFIED,
-        carOwner: CarOwnerMapper.toOtpVerifyDTO(carOwner),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -182,11 +181,11 @@ class CarOwnerController implements ICarOwnerController {
         return;
       }
       let role = 'carOwner';
-      const message = await this._carOwnerService.resetPassword(token, newPassword, role);
+      await this._carOwnerService.resetPassword(token, newPassword, role);
 
       res.status(StatusCode.OK).json({
         success: true,
-        message,
+        message: MESSAGES.SUCCESS.PASSWORD_RESET_SUCCESSFULLY
       });
     } catch (error) {
       logger.error('Reset Password Error:', error);
@@ -217,7 +216,7 @@ class CarOwnerController implements ICarOwnerController {
 
   async logout(req: Request, res: Response): Promise<void> {
     try {
-      const refreshToken = req.cookies.carOwnerRefreshToken;
+      const refreshToken = req.cookies.refreshToken;
       if (!refreshToken) {
         res.status(StatusCode.BAD_REQUEST).json({
           success: false,
@@ -230,7 +229,7 @@ class CarOwnerController implements ICarOwnerController {
       // res.clearCookie("carOwnerRefreshToken", {
       //   ...getCookieOptions(true),
       // });
-      res.clearCookie('carOwnerRefreshToken', {
+      res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
@@ -266,12 +265,14 @@ class CarOwnerController implements ICarOwnerController {
         role
       );
 
-      res.cookie('refreshToken', refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      });
+      // res.cookie('refreshToken', refreshToken, {
+      //   httpOnly: true,
+      //   secure: process.env.NODE_ENV === 'production',
+      //   sameSite: 'strict',
+      //   maxAge: 7 * 24 * 60 * 60 * 1000,
+      // });
+        res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+        res.cookie('accessToken', accessToken, getCookieOptions(false));
 
       if (!carOwner) {
         res.status(StatusCode.NOT_FOUND).json({
@@ -314,7 +315,7 @@ class CarOwnerController implements ICarOwnerController {
       }
       res.status(StatusCode.OK).json({
         success: true,
-        owner: CarOwnerMapper.toPublicDTO(ownerProfile),
+        owner: CarOwnerMapper.toDTOProfile(ownerProfile),
       });
     } catch (error) {
       logger.error('Error fetching profile:', error);

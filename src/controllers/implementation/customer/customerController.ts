@@ -18,10 +18,11 @@ class CustomerContoller implements ICustomerController {
   async registerBasicDetails(req: Request, res: Response): Promise<void> {
     try {
       const { customer } = await this._customerService.registerBasicDetails(req.body);
+      console.log(customer)
       res.status(StatusCode.CREATED).json({
         success: true,
         message: MESSAGES.SUCCESS.OTP_SENT,
-        email: CustomerMapper.toBasicDTO(customer),
+        data: CustomerMapper.toBasicRegisterDTO(customer),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -31,11 +32,11 @@ class CustomerContoller implements ICustomerController {
   async verifyOtp(req: Request, res: Response): Promise<void> {
     try {
       const { email, otp } = req.body;
-      const { customer } = await this._customerService.otpVerify(email, otp);
+      console.log(email,otp)
+      await this._customerService.otpVerify(email, otp);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.OTP_VERIFIED,
-        customer: CustomerMapper.toDTO(customer),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -57,6 +58,7 @@ class CustomerContoller implements ICustomerController {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
   }
+
 
   async login(req: Request, res: Response): Promise<void> {
     try {
@@ -83,20 +85,15 @@ class CustomerContoller implements ICustomerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
-        accessToken,
-        user: CustomerMapper.toAuthDTO(customer),
-        // user: {
-        //   id: customer._id,
-        //   fullName: customer.fullName,
-        //   email: customer.email,
-        //   role: customer.role,
-        //   profileImage: customer.profileImage,
-        // },
+        ...CustomerMapper.toLoginDTO(customer,accessToken),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
   }
+
+
+
 
   async renewRefreshAccessToken(req: Request, res: Response): Promise<void> {
     try {
@@ -149,10 +146,10 @@ class CustomerContoller implements ICustomerController {
         return;
       }
       let role = 'customer';
-      const message = await this._customerService.resetPassword(token, newPassword, role);
+      await this._customerService.resetPassword(token, newPassword, role);
       res.status(StatusCode.OK).json({
         success: true,
-        message,
+        message: MESSAGES.SUCCESS.PASSWORD_RESET_SUCCESSFULLY,
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -171,20 +168,20 @@ class CustomerContoller implements ICustomerController {
         });
         return;
       }
-      const message = await this._customerService.changePassword(customerId, req.body);
+      await this._customerService.changePassword(customerId, req.body);
 
       res.status(StatusCode.OK).json({
         success: true,
-        message,
+        message:MESSAGES.SUCCESS.PASSWORD_UPDATE_SUCCESS,
       });
-    } catch (error: unknown) {
+    } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
 
   async logout(req: Request, res: Response): Promise<void> {
     try {
-      const refreshToken = req.cookies.customerRefreshToken;
+      const refreshToken = req.cookies.refreshToken;
 
       if (!refreshToken) {
         res.status(StatusCode.BAD_REQUEST).json({
@@ -233,20 +230,22 @@ class CustomerContoller implements ICustomerController {
           provider,
           role
         );
-      res.cookie('refreshToken', refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      });
+      // res.cookie('refreshToken', refreshToken, {
+      //   httpOnly: true,
+      //   secure: process.env.NODE_ENV === 'production',
+      //   sameSite: 'strict',
+      //   maxAge: 7 * 24 * 60 * 60 * 1000,
+      // });
 
-      res.cookie('accessToken', accessToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        maxAge: 60 * 60 * 1000,
-      });
+      // res.cookie('accessToken', accessToken, {
+      //   httpOnly: true,
+      //   secure: process.env.NODE_ENV === 'production',
+      //   sameSite: 'strict',
+      //   maxAge: 60 * 60 * 1000,
+      // });
 
+      res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+      res.cookie('accessToken', accessToken, getCookieOptions(false));
       if (!customer) {
         res.status(StatusCode.BAD_REQUEST).json({ error: 'Customer not found' });
         return;
@@ -255,13 +254,17 @@ class CustomerContoller implements ICustomerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: 'Login successful',
-        accessToken,
-        user: customer ? CustomerMapper.toAuthDTO(customer) : null,
+         ...CustomerMapper.toLoginDTO(customer,accessToken),
+        // accessToken,
+        // user: customer ? CustomerMapper.toAuthDTO(customer) : null,
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
+
+
+
 
   async getCustomerProfile(req: CustomRequest, res: Response): Promise<void> {
     try {
@@ -275,22 +278,6 @@ class CustomerContoller implements ICustomerController {
         return;
       }
       const { customer } = await this._customerService.getCustomerProfile(customerId);
-      // const mappedCustomer = {
-      //   id: customer._id,
-      //   fullName: customer.fullName,
-      //   email: customer.email,
-      //   phoneNumber: customer.phoneNumber,
-      //   isVerified: customer.isVerified,
-      //   role: customer.role,
-      //   processStatus: customer.processStatus,
-      //   blockStatus: customer.blockStatus,
-      //   verifyStatus: customer.verifyStatus,
-      //   status: customer.status,
-      //   idVerified: customer.idVerified,
-      //   idProof: customer.idProof,
-      //   createdAt: customer.createdAt,
-      //   updatedAt: customer.updatedAt,
-      // };
       res.status(StatusCode.OK).json({
         success: true,
         customer: CustomerMapper.toDTO(customer),

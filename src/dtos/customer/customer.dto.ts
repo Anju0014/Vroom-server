@@ -10,7 +10,9 @@ export interface CustomerDTO {
   verifyStatus: number;
   blockStatus: number;
   idVerified: boolean;
+  idProof:string;
   profileImage?: string;
+  role:string;
   createdAt?: Date;
   address?: IAddress;
 }

@@ -10,11 +10,11 @@ export interface ICustomerService {
   ): Promise<{ customer: ICustomer | null; refreshToken: string; accessToken: string }>;
   renewAuthToken(oldRefreshToken: string): Promise<{ accessToken: string; refreshToken: string }>;
   forgotPassword(email: string): Promise<void>;
-  resetPassword(token: string, newPassword: string, role: string): Promise<string>;
+  resetPassword(token: string, newPassword: string, role: string): Promise<void>;
   changePassword(
     customerId: string,
     passwordDetails: { oldPassword: string; newPassword: string }
-  ): Promise<string>;
+  ): Promise<void>;
 
   logoutCustomer(refreshToken: string): Promise<void>;
   loginCustomerGoogle(

@@ -258,7 +258,7 @@ class CarOwnerService implements ICarOwnerService {
     token: string,
     newPassword: string,
     role: 'customer' | 'carOwner'
-  ): Promise<string> {
+  ): Promise<void> {
     const decoded = JwtUtils.verifyResetToken(token);
 
     if (!decoded || typeof decoded !== 'object' || !decoded.userId) {
@@ -268,7 +268,6 @@ class CarOwnerService implements ICarOwnerService {
     if (role === 'carOwner') {
       await this._carOwnerRepository.updatePassword(decoded.userId, hashedPassword);
     }
-    return 'Password reset successful. Please log in.';
   }
 
   async changePassword(

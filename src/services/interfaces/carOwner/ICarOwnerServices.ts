@@ -10,7 +10,7 @@ export interface ICarOwnerService {
   ): Promise<{ carOwner: ICarOwner | null; refreshToken: string; accessToken: string }>;
   renewAuthToken(oldRefreshToken: string): Promise<{ accessToken: string; refreshToken: string }>;
   forgotPassword(email: string): Promise<void>;
-  resetPassword(token: string, newPassword: string, role: string): Promise<string>;
+  resetPassword(token: string, newPassword: string, role: string): Promise<void>;
   changePassword(
     ownerId: string,
     passwordDetails: { oldPassword: string; newPassword: string }
