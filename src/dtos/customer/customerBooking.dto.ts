@@ -10,6 +10,7 @@ export interface CustomerBookingDTO {
   brand: string;
   carNumber: string;
   pickupLocation: string;
+  pickupCoordinates:[number,number],
 
   ownerName: string;
   ownerContact: string;

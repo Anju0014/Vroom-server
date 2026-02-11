@@ -21,6 +21,7 @@ export class CustomerBookingMapper {
       carName: booking.carName,
       brand: booking.brand,
       pickupLocation: booking.pickupLocation,
+      pickupCoordinates:booking.pickupCoordinates,
       carNumber: booking.carNumber,
 
       ownerName: booking.ownerName,
