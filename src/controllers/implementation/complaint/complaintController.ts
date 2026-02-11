@@ -2,7 +2,7 @@ import { Response, Request } from 'express';
 import { CustomRequest } from '@middlewares/authMiddleWare';
 import { StatusCode } from '@constants/statusCode';
 
-import IComplaintController from '@controllers/interfaces/complaints/IComplaintController';
+import IComplaintController from '@controllers/interfaces/complaint/IComplaintController';
 import IComplaintService from '@services/interfaces/complaint/IComplaintServices';
 import { MESSAGES } from '@constants/message';
 import logger from '@utils/logger';
@@ -31,8 +31,9 @@ class ComplaintController implements IComplaintController {
       });
       return;
     }
-
+    console.log('sending data');
     const complaint = await this._complaintService.createComplaint(req.body, userId, role);
+    console.log('complaint', complaint);
 
     res.status(StatusCode.CREATED).json({
       message: 'Complaint created successfully',
@@ -62,11 +63,27 @@ class ComplaintController implements IComplaintController {
     return;
   }
 
+  // async getAllComplaints(req: Request, res: Response) {
+  //   const complaints =
+  //     await this._complaintService.getAllComplaints();
+
+  //  res.status(StatusCode.OK).json(complaints);
+  //   return
+  // }
   async getAllComplaints(req: Request, res: Response) {
-    const complaints = await this._complaintService.getAllComplaints();
+    const page = Number(req.query.page) || 1;
+    const itemsPerPage = Number(req.query.itemsPerPage) || 10;
+    const search = (req.query.search as string)?.trim() || '';
+    console.log('reached at complaints');
+
+    const complaints = await this._complaintService
+      .getAllComplaints
+      // page,
+      // itemsPerPage,
+      // { search }
+      ();
 
     res.status(StatusCode.OK).json(complaints);
-    return;
   }
 
   async updateComplaintByAdmin(req: Request, res: Response) {

@@ -6,9 +6,10 @@ export type ComplaintCategory = 'car' | 'payment' | 'app' | 'behavior' | 'other'
 
 export type ComplaintPriority = 'low' | 'medium' | 'high';
 
-export interface IComplaint extends Document {
-  bookingId: Types.ObjectId;
-  carId: Types.ObjectId;
+export interface IComplaint extends Document<Types.ObjectId> {
+  _id: Types.ObjectId;
+  bookingId: string;
+  //   carId: Types.ObjectId;
   raisedBy: Types.ObjectId;
   raisedByRole: 'customer' | 'carOwner';
   title: string;
@@ -16,9 +17,9 @@ export interface IComplaint extends Document {
   category: ComplaintCategory;
   status: ComplaintStatus;
   priority: ComplaintPriority;
-  complaintProof?:string;
   adminResponse?: string;
   resolvedAt?: Date;
+  complaintProof?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,16 +27,16 @@ export interface IComplaint extends Document {
 const complaintSchema = new Schema<IComplaint>(
   {
     bookingId: {
-      type: Schema.Types.ObjectId,
+      type: String,
       ref: 'Booking',
       required: true,
     },
 
-    carId: {
-      type: Schema.Types.ObjectId,
-      ref: 'Car',
-      required: true,
-    },
+    // carId: {
+    //   type: Schema.Types.ObjectId,
+    //   ref: "Car",
+    //   required: true,
+    // },
 
     raisedBy: {
       type: Schema.Types.ObjectId,
@@ -57,6 +58,10 @@ const complaintSchema = new Schema<IComplaint>(
     description: {
       type: String,
       required: true,
+    },
+
+    complaintProof: {
+      type: String,
     },
 
     category: {
@@ -81,9 +86,6 @@ const complaintSchema = new Schema<IComplaint>(
       type: String,
     },
 
-    complaintProof:{
-      type:String,
-    },
     resolvedAt: {
       type: Date,
     },

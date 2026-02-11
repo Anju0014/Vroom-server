@@ -2,7 +2,7 @@
 
 import { IComplaint } from '@models/complaint/complaintModel';
 
-export const mapComplaintToResponse = (complaint: IComplaint) => ({
+export const mapComplaintToResponse = (complaint: any) => ({
   id: complaint._id,
   bookingId: complaint.bookingId,
   carId: complaint.carId,

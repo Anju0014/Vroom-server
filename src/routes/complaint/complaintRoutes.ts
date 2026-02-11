@@ -3,7 +3,7 @@ import { Router } from 'express';
 import ComplaintController from '@controllers/implementation/complaint/complaintController';
 import ComplaintService from '@services/implementation/complaint/complaintService';
 import ComplaintRepository from '@repositories/implementation/complaint/complaintRepository';
-import authMiddleware, { checkBlocked, verifyRole } from '@middlewares/authMiddleWare';
+import authMiddleware, { checkBlocked, verifyRole } from '../../middlewares/authMiddleWare';
 
 const complaintRouter = Router();
 
@@ -15,20 +15,16 @@ complaintRouter.post('/', authMiddleware, (req, res) =>
   complaintController.createComplaint(req, res)
 );
 
-complaintRouter.get('/', authMiddleware, checkBlocked, (req, res) =>
+complaintRouter.get('/', authMiddleware, (req, res) =>
   complaintController.getMyComplaints(req, res)
 );
 
-complaintRouter.get('/admin', authMiddleware, checkBlocked, verifyRole(['admin']), (req, res) =>
+complaintRouter.get('/admin', authMiddleware,  (req, res) =>
   complaintController.getAllComplaints(req, res)
 );
 
-complaintRouter.patch(
-  '/admin/:id',
-  authMiddleware,
-  checkBlocked,
-  verifyRole(['admin']),
-  (req, res) => complaintController.updateComplaintByAdmin(req, res)
+complaintRouter.patch('/admin/:id', authMiddleware, verifyRole(['admin']), (req, res) =>
+  complaintController.updateComplaintByAdmin(req, res)
 );
 
 export default complaintRouter;

@@ -1,3 +1,4 @@
+
 import { Complaint, IComplaint } from '@models/complaint/complaintModel';
 import IComplaintRepository from '@repositories/interfaces/complaint/IComplaintRepository';
 
@@ -11,7 +12,11 @@ class ComplaintRepository implements IComplaintRepository {
   }
 
   async findAll(): Promise<IComplaint[]> {
-    return await Complaint.find().sort({ createdAt: -1 });
+    // return await Complaint.find()
+    //   .sort({ createdAt: -1 });
+    return await Complaint.find()
+      .populate('raisedBy', 'fullName email phoneNumber')
+      .sort({ createdAt: -1 });
   }
 
   async findById(id: string): Promise<IComplaint | null> {
