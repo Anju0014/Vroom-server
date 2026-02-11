@@ -29,6 +29,7 @@ export const MESSAGES = {
     INVALID_CREDENTIALS: 'Invalid email or password',
     UNAUTHORIZED: 'Unauthorized access',
     CUSTOMER_NOT_FOUND: 'Customer not found',
+    OWNER_NOT_FOUND: 'Car Owner not found',
     FORBIDDEN: 'Access forbidden',
     PROFILE_NOT_FOUND: 'Owner profile not found',
     NO_OWNER_ID_FOUND: 'Forbidden: No car owner ID found',

@@ -5,7 +5,7 @@ import { CarOwnerVerifyListDTO } from '@dtos/carOwner/carOwnerVerify.dto';
 import { CarOwnerPublicDTO } from '@dtos/carOwner/carOwnerPublic.dto';
 import { LoginCarOwnerResponseDTO, OtpVerifyResponseDTO } from '@dtos/carOwner/carOwnerAuth.dto';
 import { LoginResponseDTO } from '@dtos/common/loginResponse.dto';
-import { OwnerProfileDTO } from '@dtos/carOwner/carOwnerProfile.dto';
+import { OwnerProfileDTO, OwnerProfileUpdateDTO } from '@dtos/carOwner/carOwnerProfile.dto';
 
 
 export class CarOwnerMapper {
@@ -72,6 +72,22 @@ export class CarOwnerMapper {
     };
   }
 
+  static toDTOUpdateProfile(owner: ICarOwner): OwnerProfileUpdateDTO {
+    return{
+      id: owner._id.toString(),
+      fullName: owner.fullName,
+      email: owner.email,
+      phoneNumber: owner.phoneNumber,
+      isVerified: owner.isVerified,
+      profileImage: owner.profileImage,
+      role:owner.role,
+      address:
+        owner.address && Object.values(owner.address).some(Boolean)
+          ? owner.address
+          : undefined,
+  }
+  }
+  
   static toDTOList(owners: ICarOwner[]): CarOwnerDTO[] {
     return owners.map((owner) => this.toDTO(owner));
   }
@@ -108,6 +124,7 @@ export class CarOwnerMapper {
       processStatus: owner.processStatus,
       createdAt: owner.createdAt,
     };
+   
   }
 
   

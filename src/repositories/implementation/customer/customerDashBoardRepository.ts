@@ -23,7 +23,7 @@ class CustomerDashBoardRepository
       })
       .populate({
         path: 'carOwnerId',
-        select: 'fullName phone',
+        select: 'fullName phoneNumber',
       })
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
@@ -46,7 +46,7 @@ class CustomerDashBoardRepository
       pickupLocation: booking.carId.location.address,
       carNumber: booking.carId.rcBookNo,
       ownerName: booking.carOwnerId.fullName,
-      ownerContact: booking.carOwnerId.phone,
+      ownerContact: booking.carOwnerId.phoneNumber,
       receiptUrl: booking.receiptUrl,
     }));
   }

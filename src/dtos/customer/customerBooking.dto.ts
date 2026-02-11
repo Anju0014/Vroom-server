@@ -1,15 +1,25 @@
 export interface CustomerBookingDTO {
-  id: string;
+  _id: string;
+  bookingId: string;
 
   carId: string;
-  carName?: string;
-  carImage?: string;
+  userId: string;
+  carOwnerId: string;
+
+  carName: string;
+  brand: string;
+  carNumber: string;
+  pickupLocation: string;
+
+  ownerName: string;
+  ownerContact: string;
 
   startDate: Date;
   endDate: Date;
   totalPrice: number;
-
   status: string;
+
+  receiptUrl?: string;
 
   refundedAmount?: number;
   cancellationFee?: number;

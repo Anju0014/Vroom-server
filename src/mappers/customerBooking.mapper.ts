@@ -2,25 +2,31 @@ import { CustomerBookingDTO } from '@dtos/customer/customerBooking.dto';
 import { IBooking } from '@models/booking/bookingModel';
 
 export class CustomerBookingMapper {
-  static toDTO(booking: IBooking): CustomerBookingDTO {
+  // static toDTO(booking: IBooking): CustomerBookingDTO {
+  static toDTO(booking: any): CustomerBookingDTO {
     return {
-      id: booking._id.toString(),
+      _id: booking._id.toString(),
+      bookingId: booking.bookingId,
 
       carId: booking.carId.toString(),
-      //   carName: booking.carId.name,     // optional snapshot
-      //   carImage: booking.carId?.image,
+      userId: booking.userId.toString(),
+      carOwnerId: booking.carOwnerId.toString(),
 
       startDate: booking.startDate,
       endDate: booking.endDate,
       totalPrice: booking.totalPrice,
-
       status: booking.status,
-
-      refundedAmount: booking.refundedAmount,
-      cancellationFee: booking.cancellationFee,
-      cancelledAt: booking.cancelledAt,
-
       createdAt: booking.createdAt,
+
+      carName: booking.carName,
+      brand: booking.brand,
+      pickupLocation: booking.pickupLocation,
+      carNumber: booking.carNumber,
+
+      ownerName: booking.ownerName,
+      ownerContact: booking.ownerContact,
+
+      receiptUrl: booking.receiptUrl,
     };
   }
 
@@ -28,3 +34,8 @@ export class CustomerBookingMapper {
     return bookings.map(this.toDTO);
   }
 }
+
+
+ 
+
+  

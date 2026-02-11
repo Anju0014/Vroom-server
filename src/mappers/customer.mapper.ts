@@ -1,9 +1,10 @@
 import { ICustomer } from '@models/customer/customerModel';
-import { CustomerDTO } from '@dtos/customer/customer.dto';
+import { CustomerDTO,  CustomerProfileUpdateDTO } from '@dtos/customer/customer.dto';
 import { CustomerAuthDTO } from '@dtos/customer/customerAuth.dto';
 import { RegisterBasicDTO} from '@dtos/common/registerBasic.dto';
 import { CustomerUpdateDTO } from '@dtos/customer/customerUpdate.dto';
 import { LoginResponseDTO } from '@dtos/common/loginResponse.dto';
+import { BlockStatusResponseDTO } from '@dtos/common/blockStatusResponse.dto';
 
 export class CustomerMapper {
   static toBasicRegisterDTO(customer: ICustomer): RegisterBasicDTO {
@@ -48,6 +49,29 @@ export class CustomerMapper {
           : undefined,
     };
   }
+
+  
+    static toDTOUpdateProfile(customer: ICustomer): CustomerProfileUpdateDTO {
+      return{
+        id: customer._id.toString(),
+        fullName: customer.fullName,
+        email: customer.email,
+        phoneNumber: customer.phoneNumber,
+        isVerified: customer.isVerified,
+        profileImage: customer.profileImage,
+        role:customer.role,
+        address:
+          customer.address && Object.values(customer.address).some(Boolean)
+            ? customer.address
+            : undefined,
+    }
+    }
+    
+  // static toIdProofDTO(customer: ICustomer): CustomerIdProofDTO {
+  //   return {
+  //     idProof:customer.idProof,
+  // }
+  // }
 
   static toDTOList(customers: ICustomer[]): CustomerDTO[] {
     return customers.map((c) => this.toDTO(c));

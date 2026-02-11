@@ -47,13 +47,17 @@ class CustomerContoller implements ICustomerController {
     try {
       const { email } = req.body;
       if (!email) {
-        res
-          .status(StatusCode.BAD_REQUEST)
-          .json({ success: false, message: MESSAGES.ERROR.EMAIL_REQUIRED });
+        res.status(StatusCode.BAD_REQUEST).json({ 
+            success: false, 
+            message: MESSAGES.ERROR.EMAIL_REQUIRED 
+        });
         return;
       }
       await this._customerService.resendOtp(email);
-      res.status(StatusCode.OK).json({ success: true, message: MESSAGES.SUCCESS.OTP_RESENT });
+      res.status(StatusCode.OK).json({ 
+        success: true, 
+        message: MESSAGES.SUCCESS.OTP_RESENT 
+      });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
@@ -64,21 +68,22 @@ class CustomerContoller implements ICustomerController {
     try {
       const { email, password } = req.body;
       if (!email || !password) {
-        res
-          .status(StatusCode.BAD_REQUEST)
-          .json({ success: false, message: MESSAGES.ERROR.MISSING_FIELDS });
+        res.status(StatusCode.BAD_REQUEST).json({
+          success: false, 
+          message: MESSAGES.ERROR.MISSING_FIELDS 
+        });
         return;
       }
 
-      const { accessToken, refreshToken, customer } = await this._customerService.loginCustomer(
-        email,
-        password
-      );
+      const { accessToken, refreshToken, customer } = await this._customerService.loginCustomer(email,password);
 
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
       if (!customer) {
-        res.status(StatusCode.NOT_FOUND).json({ error: 'Customer not found' });
+        res.status(StatusCode.NOT_FOUND).json({
+          success: false,
+          message: MESSAGES.ERROR.CUSTOMER_NOT_FOUND
+        });
         return;
       }
       console.log(accessToken);
@@ -100,13 +105,13 @@ class CustomerContoller implements ICustomerController {
       logger.info('reached here at renewal');
       const oldRefreshToken = req.cookies.refreshToken;
       if (!oldRefreshToken) {
-        res
-          .status(StatusCode.UNAUTHORIZED)
-          .json({ success: false, message: MESSAGES.ERROR.UNAUTHORIZED });
+        res.status(StatusCode.UNAUTHORIZED).json({ 
+          success: false, 
+          message: MESSAGES.ERROR.UNAUTHORIZED 
+        });
         return;
       }
-      const { accessToken, refreshToken } =
-        await this._customerService.renewAuthToken(oldRefreshToken);
+      const { accessToken, refreshToken } =await this._customerService.renewAuthToken(oldRefreshToken);
 
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
@@ -121,15 +126,17 @@ class CustomerContoller implements ICustomerController {
     try {
       const { email } = req.body;
       if (!email) {
-        res
-          .status(StatusCode.BAD_REQUEST)
-          .json({ success: false, message: MESSAGES.ERROR.EMAIL_REQUIRED });
+        res.status(StatusCode.BAD_REQUEST).json({ 
+          success: false, 
+          message: MESSAGES.ERROR.EMAIL_REQUIRED 
+        });
         return;
       }
       await this._customerService.forgotPassword(email);
-      res
-        .status(StatusCode.OK)
-        .json({ success: true, message: MESSAGES.SUCCESS.PASSWORD_RESET_SENT });
+      res.status(StatusCode.OK).json({ 
+        success: true, 
+        message: MESSAGES.SUCCESS.PASSWORD_RESET_SENT 
+      });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
@@ -247,13 +254,16 @@ class CustomerContoller implements ICustomerController {
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
       if (!customer) {
-        res.status(StatusCode.BAD_REQUEST).json({ error: 'Customer not found' });
+        res.status(StatusCode.BAD_REQUEST).json({ 
+          success: false,
+          message: MESSAGES.ERROR.CUSTOMER_NOT_FOUND
+        });
         return;
       }
 
       res.status(StatusCode.OK).json({
         success: true,
-        message: 'Login successful',
+        message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
          ...CustomerMapper.toLoginDTO(customer,accessToken),
         // accessToken,
         // user: customer ? CustomerMapper.toAuthDTO(customer) : null,
@@ -314,7 +324,7 @@ class CustomerContoller implements ICustomerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.PROFILE_UPDATED,
-        updatedCustomer: CustomerMapper.toUpdateDTO(updatedCustomer),
+        updatedCustomer: CustomerMapper.toDTOUpdateProfile(updatedCustomer),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
@@ -344,14 +354,13 @@ class CustomerContoller implements ICustomerController {
         return;
       }
 
-      const updatedCustomer = await this._customerService.updateCustomerProfileId(customerId, {
-        idProof,
-      });
+      // const updatedCustomer = 
+      await this._customerService.updateCustomerProfileId(customerId, {idProof,});
 
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.ID_PROOF_UPDATED,
-        customer: CustomerMapper.toDTO(updatedCustomer),
+        // customer: CustomerMapper.toDTO(updatedCustomer),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
@@ -363,7 +372,6 @@ class CustomerContoller implements ICustomerController {
       logger.info('block status checking..................');
       const { userId } = req.params;
       const status = await this._customerService.checkBlockStatus(userId);
-
       res.status(StatusCode.OK).json({ blockStatus: status });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);

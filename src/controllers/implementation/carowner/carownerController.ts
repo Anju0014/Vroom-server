@@ -80,7 +80,9 @@ class CarOwnerController implements ICarOwnerController {
       res.cookie('accessToken', accessToken, getCookieOptions(false));
 
       if (!carOwner) {
-        res.status(StatusCode.NOT_FOUND).json({ error: 'carOwner not found' });
+        res.status(StatusCode.NOT_FOUND).json({
+          success: false,
+        message: MESSAGES.ERROR.OWNER_NOT_FOUND});
         return;
       }
       res.status(StatusCode.OK).json({
@@ -112,19 +114,8 @@ class CarOwnerController implements ICarOwnerController {
       res.cookie('accessToken', accessToken, getCookieOptions(false));
       res.status(StatusCode.OK).json({ success: true, accessToken });
     } catch (error) {
-      if (error instanceof Error) {
-        logger.error('Error renewing token:', error.message);
-        if (
-          error.message === 'Refresh token expired' ||
-          error.message === 'Invalid refresh token'
-        ) {
-          res
-            .status(StatusCode.UNAUTHORIZED)
-            .json({ success: false, message: 'Invalid or expired refresh token' });
-        } else {
-          this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
-        }
-      }
+
+      this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
   }
 
@@ -141,10 +132,11 @@ class CarOwnerController implements ICarOwnerController {
       }
 
       const completeOwner = await this._carOwnerService.completeRegister(carOwnerId, req.body);
+      
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.COMPLETED_REGISTRATION_FORM,
-        completeOwner,
+        completeOwner,//carOwnerMapper.ToDtoProfile
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -313,9 +305,10 @@ class CarOwnerController implements ICarOwnerController {
         });
         return;
       }
+      console.log(ownerProfile)
       res.status(StatusCode.OK).json({
         success: true,
-        owner: CarOwnerMapper.toDTOProfile(ownerProfile),
+        carOwner: CarOwnerMapper.toDTOProfile(ownerProfile),
       });
     } catch (error) {
       logger.error('Error fetching profile:', error);
@@ -353,13 +346,15 @@ class CarOwnerController implements ICarOwnerController {
         success: true,
         message: MESSAGES.SUCCESS.PROFILE_UPDATED,
         // updatedOwner,
-        owner: CarOwnerMapper.toPublicDTO(updatedOwner),
+        updatedOwner: CarOwnerMapper.toDTOUpdateProfile(updatedOwner),
       });
     } catch (error) {
       logger.error('Error updating profile:', error);
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
+
+  
 
   async getBlockStatus(req: Request, res: Response): Promise<void> {
     try {

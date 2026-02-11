@@ -16,3 +16,19 @@ export interface CustomerDTO {
   createdAt?: Date;
   address?: IAddress;
 }
+
+export interface CustomerProfileUpdateDTO {
+  id: string
+  fullName: string,
+  email: string,
+  phoneNumber?: string,
+  isVerified: boolean,
+  profileImage: string,
+  role:string,
+  address?:IAddress
+       
+}
+
+// export interface CustomerIdProofDTO{
+//   idProof:string
+// }

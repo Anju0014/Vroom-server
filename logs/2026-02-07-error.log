@@ -254,3 +254,229 @@
 {"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 13:23:40"}
 {"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 13:23:40"}
 {"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 13:23:41"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 17:17:14"}
+{"level":"info","message":{"__v":0,"_id":"67efa7f88f8f9c36bac62c5c","address":{"addressLine1":"Sun","city":"Kotla","country":"India","postalCode":"097774","state":"Thiruvananthapuram"},"altPhoneNumber":"","blockStatus":0,"createdAt":"2025-04-04T09:35:52.156Z","email":"oeaknlwdfabpdrlqxx@poplk.com","fullName":"kaju","idProof":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1743759449981-idcard2.jpg","idVerified":false,"isVerified":false,"otp":null,"otpExpires":null,"password":"$2b$10$CT5Uem70Y2l5MjLVdzQDJOrEdcdTngi7Hs4rdTpyeF3Q8U0l3CRCW","phoneNumber":"9090909090","previousStatus":0,"processStatus":2,"profileImage":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1744447114426-Untitled design.png","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3ZWZhN2Y4OGY4ZjljMzZiYWM2MmM1YyIsInJvbGUiOiJjYXJPd25lciIsImlhdCI6MTc3MDQ1Mjg2NSwiZXhwIjoxNzcxMDU3NjY1fQ.gpoh5Pm3U7DeaFiqSVCR5K1dK4zY0cmfr0JURNWOXNA","rejectionReason":"fought","role":"carOwner","status":0,"updatedAt":"2026-02-07T08:27:45.507Z","verifyStatus":1},"service":"vroom-backend","timestamp":"2026-02-07 17:17:15"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:17:21"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:17:21"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:17:29"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:17:30"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:17:30"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 17:19:40"}
+{"level":"info","message":{"__v":0,"_id":"67efa7f88f8f9c36bac62c5c","address":{"addressLine1":"Sun","city":"Kotla","country":"India","postalCode":"097774","state":"Thiruvananthapuram"},"altPhoneNumber":"","blockStatus":0,"createdAt":"2025-04-04T09:35:52.156Z","email":"oeaknlwdfabpdrlqxx@poplk.com","fullName":"kaju","idProof":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1743759449981-idcard2.jpg","idVerified":false,"isVerified":false,"otp":null,"otpExpires":null,"password":"$2b$10$CT5Uem70Y2l5MjLVdzQDJOrEdcdTngi7Hs4rdTpyeF3Q8U0l3CRCW","phoneNumber":"9090909090","previousStatus":0,"processStatus":2,"profileImage":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1744447114426-Untitled design.png","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3ZWZhN2Y4OGY4ZjljMzZiYWM2MmM1YyIsInJvbGUiOiJjYXJPd25lciIsImlhdCI6MTc3MDQ2NDgzNiwiZXhwIjoxNzcxMDY5NjM2fQ.kD5LaWUdRqQV2fPPT0YiRelgEP68dSS4g9yCZ-NqSow","rejectionReason":"fought","role":"carOwner","status":0,"updatedAt":"2026-02-07T11:47:16.413Z","verifyStatus":1},"service":"vroom-backend","timestamp":"2026-02-07 17:19:42"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:19:42"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:19:43"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:19:45"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:19:45"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:19:45"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:20:17"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:20:24"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:20:24"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:20:24"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:21:08"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:21:08"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:21:09"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:21:29"}
+{"0":"6","1":"8","10":"f","11":"7","12":"2","13":"f","14":"8","15":"d","16":"1","17":"8","18":"6","19":"3","2":"1","20":"2","21":"9","22":"8","23":"2","3":"0","4":"3","5":"a","6":"4","7":"c","8":"8","9":"b","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"4","23":"c","3":"4","4":"7","5":"0","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"9","23":"5","3":"4","4":"7","5":"8","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"2","11":"1","12":"6","13":"9","14":"4","15":"9","16":"4","17":"5","18":"c","19":"9","2":"a","20":"f","21":"f","22":"8","23":"8","3":"5","4":"5","5":"c","6":"4","7":"0","8":"3","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"f","11":"a","12":"a","13":"3","14":"7","15":"9","16":"9","17":"8","18":"7","19":"3","2":"c","20":"5","21":"6","22":"a","23":"5","3":"a","4":"6","5":"1","6":"b","7":"f","8":"5","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"f","11":"7","12":"2","13":"f","14":"8","15":"d","16":"1","17":"8","18":"6","19":"3","2":"1","20":"2","21":"9","22":"8","23":"2","3":"0","4":"3","5":"a","6":"4","7":"c","8":"8","9":"b","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"4","23":"c","3":"4","4":"7","5":"0","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"9","23":"5","3":"4","4":"7","5":"8","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"0":"6","1":"8","10":"2","11":"1","12":"6","13":"9","14":"4","15":"9","16":"4","17":"5","18":"c","19":"9","2":"a","20":"f","21":"f","22":"8","23":"8","3":"5","4":"5","5":"c","6":"4","7":"0","8":"3","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:47"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:48"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:48"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:48"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:48"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:48"}
+{"0":"6","1":"8","10":"f","11":"a","12":"a","13":"3","14":"7","15":"9","16":"9","17":"8","18":"7","19":"3","2":"c","20":"5","21":"6","22":"a","23":"5","3":"a","4":"6","5":"1","6":"b","7":"f","8":"5","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:21:48"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:21:48"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:21:56"}
+{"0":"6","1":"8","10":"f","11":"7","12":"2","13":"f","14":"8","15":"d","16":"1","17":"8","18":"6","19":"3","2":"1","20":"2","21":"9","22":"8","23":"2","3":"0","4":"3","5":"a","6":"4","7":"c","8":"8","9":"b","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"4","23":"c","3":"4","4":"7","5":"0","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"9","23":"5","3":"4","4":"7","5":"8","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"2","11":"1","12":"6","13":"9","14":"4","15":"9","16":"4","17":"5","18":"c","19":"9","2":"a","20":"f","21":"f","22":"8","23":"8","3":"5","4":"5","5":"c","6":"4","7":"0","8":"3","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"f","11":"a","12":"a","13":"3","14":"7","15":"9","16":"9","17":"8","18":"7","19":"3","2":"c","20":"5","21":"6","22":"a","23":"5","3":"a","4":"6","5":"1","6":"b","7":"f","8":"5","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"f","11":"7","12":"2","13":"f","14":"8","15":"d","16":"1","17":"8","18":"6","19":"3","2":"1","20":"2","21":"9","22":"8","23":"2","3":"0","4":"3","5":"a","6":"4","7":"c","8":"8","9":"b","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"4","23":"c","3":"4","4":"7","5":"0","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"9","23":"5","3":"4","4":"7","5":"8","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"2","11":"1","12":"6","13":"9","14":"4","15":"9","16":"4","17":"5","18":"c","19":"9","2":"a","20":"f","21":"f","22":"8","23":"8","3":"5","4":"5","5":"c","6":"4","7":"0","8":"3","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"0":"6","1":"8","10":"f","11":"a","12":"a","13":"3","14":"7","15":"9","16":"9","17":"8","18":"7","19":"3","2":"c","20":"5","21":"6","22":"a","23":"5","3":"a","4":"6","5":"1","6":"b","7":"f","8":"5","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:23:20"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:23:31"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:23:31"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:23:32"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:24:03"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 17:24:59"}
+{"level":"info","message":{"__v":0,"_id":"67efa7f88f8f9c36bac62c5c","address":{"addressLine1":"Sun","city":"Kotla","country":"India","postalCode":"097774","state":"Thiruvananthapuram"},"altPhoneNumber":"","blockStatus":0,"createdAt":"2025-04-04T09:35:52.156Z","email":"oeaknlwdfabpdrlqxx@poplk.com","fullName":"kaju","idProof":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1743759449981-idcard2.jpg","idVerified":false,"isVerified":false,"otp":null,"otpExpires":null,"password":"$2b$10$CT5Uem70Y2l5MjLVdzQDJOrEdcdTngi7Hs4rdTpyeF3Q8U0l3CRCW","phoneNumber":"9090909090","previousStatus":0,"processStatus":2,"profileImage":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1744447114426-Untitled design.png","refreshToken":null,"rejectionReason":"fought","role":"carOwner","status":0,"updatedAt":"2026-02-07T11:54:39.204Z","verifyStatus":1},"service":"vroom-backend","timestamp":"2026-02-07 17:25:00"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:25:00"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:25:03"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:25:08"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:25:08"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:25:08"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:25:55"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:26:06"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:26:06"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:26:06"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:27:29"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:27:44"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:27:53"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:27:56"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:01"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:03"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:04"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:04"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:05"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:08"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:08"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:10"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 17:28:33"}
+{"level":"info","message":{"__v":0,"_id":"67efa7f88f8f9c36bac62c5c","address":{"addressLine1":"Sun","city":"Kotla","country":"India","postalCode":"097774","state":"Thiruvananthapuram"},"altPhoneNumber":"","blockStatus":0,"createdAt":"2025-04-04T09:35:52.156Z","email":"oeaknlwdfabpdrlqxx@poplk.com","fullName":"kaju","idProof":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1743759449981-idcard2.jpg","idVerified":false,"isVerified":false,"otp":null,"otpExpires":null,"password":"$2b$10$CT5Uem70Y2l5MjLVdzQDJOrEdcdTngi7Hs4rdTpyeF3Q8U0l3CRCW","phoneNumber":"9090909090","previousStatus":0,"processStatus":2,"profileImage":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1744447114426-Untitled design.png","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3ZWZhN2Y4OGY4ZjljMzZiYWM2MmM1YyIsInJvbGUiOiJjYXJPd25lciIsImlhdCI6MTc3MDQ2NTMwMCwiZXhwIjoxNzcxMDcwMTAwfQ.Q7FQxFvjiXcrgAxIGDWkO_UpTXs2mPErCXysGC2HFzM","rejectionReason":"fought","role":"carOwner","status":0,"updatedAt":"2026-02-07T11:55:00.369Z","verifyStatus":1},"service":"vroom-backend","timestamp":"2026-02-07 17:28:33"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:34"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:34"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:38"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:44"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:28:45"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 17:33:25"}
+{"level":"warn","message":"not correct","service":"vroom-backend","timestamp":"2026-02-07 17:33:26"}
+{"level":"error","message":"Error: Invalid Credentials","service":"vroom-backend","stack":"Error: Invalid Credentials\n    at CustomerService.<anonymous> (D:\\BROTOTYPE\\week23\\vroom-backend\\src\\services\\implementation\\customer\\customerServices.ts:139:13)\n    at Generator.next (<anonymous>)\n    at fulfilled (D:\\BROTOTYPE\\week23\\vroom-backend\\src\\services\\implementation\\customer\\customerServices.ts:5:58)","timestamp":"2026-02-07 17:33:26"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 17:33:31"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:33:32"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:33:38"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:33:39"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:33:40"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:36:49"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:40:58"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:40:58"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:40:58"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:40:58"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:01"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:41:01"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:01"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:41:01"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:03"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:41:03"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:03"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:41:03"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:04"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:41:04"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:04"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:41:04"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:08"}
+{"level":"info","message":"featuredcars","service":"vroom-backend","timestamp":"2026-02-07 17:41:21"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:41:24"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 17:43:17"}
+{"level":"info","message":{"__v":0,"_id":"67efa7f88f8f9c36bac62c5c","address":{"addressLine1":"Sun Yard","city":"Kotla","country":"India","postalCode":"097774","state":"Thiruvananthapuram"},"altPhoneNumber":"","blockStatus":0,"createdAt":"2025-04-04T09:35:52.156Z","email":"oeaknlwdfabpdrlqxx@poplk.com","fullName":"kaju","idProof":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1743759449981-idcard2.jpg","idVerified":false,"isVerified":false,"otp":null,"otpExpires":null,"password":"$2b$10$CT5Uem70Y2l5MjLVdzQDJOrEdcdTngi7Hs4rdTpyeF3Q8U0l3CRCW","phoneNumber":"9090909090","previousStatus":0,"processStatus":2,"profileImage":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1744447114426-Untitled design.png","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3ZWZhN2Y4OGY4ZjljMzZiYWM2MmM1YyIsInJvbGUiOiJjYXJPd25lciIsImlhdCI6MTc3MDQ2NTUxMywiZXhwIjoxNzcxMDcwMzEzfQ.zJ2uETcY2oUSJql5TA3qZe0aNzaZ3urpPXGRFNDii_8","rejectionReason":"fought","role":"carOwner","status":0,"updatedAt":"2026-02-07T12:06:49.062Z","verifyStatus":1},"service":"vroom-backend","timestamp":"2026-02-07 17:43:18"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:43:19"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:43:23"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:43:25"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:43:29"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:43:29"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:43:46"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:41"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:42"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:46"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:47"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:48"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:49"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:49"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:50"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:51"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:45:51"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:57:00"}
+{"0":"6","1":"8","10":"f","11":"7","12":"2","13":"f","14":"8","15":"d","16":"1","17":"8","18":"6","19":"3","2":"1","20":"2","21":"9","22":"8","23":"2","3":"0","4":"3","5":"a","6":"4","7":"c","8":"8","9":"b","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"4","23":"c","3":"4","4":"7","5":"0","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"9","23":"5","3":"4","4":"7","5":"8","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"0":"6","1":"8","10":"2","11":"1","12":"6","13":"9","14":"4","15":"9","16":"4","17":"5","18":"c","19":"9","2":"a","20":"f","21":"f","22":"8","23":"8","3":"5","4":"5","5":"c","6":"4","7":"0","8":"3","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"0":"6","1":"8","10":"f","11":"a","12":"a","13":"3","14":"7","15":"9","16":"9","17":"8","18":"7","19":"3","2":"c","20":"5","21":"6","22":"a","23":"5","3":"a","4":"6","5":"1","6":"b","7":"f","8":"5","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:15"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"9","23":"5","3":"4","4":"7","5":"8","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"0":"6","1":"8","10":"2","11":"1","12":"6","13":"9","14":"4","15":"9","16":"4","17":"5","18":"c","19":"9","2":"a","20":"f","21":"f","22":"8","23":"8","3":"5","4":"5","5":"c","6":"4","7":"0","8":"3","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"0":"6","1":"8","10":"f","11":"a","12":"a","13":"3","14":"7","15":"9","16":"9","17":"8","18":"7","19":"3","2":"c","20":"5","21":"6","22":"a","23":"5","3":"a","4":"6","5":"1","6":"b","7":"f","8":"5","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"0":"6","1":"8","10":"f","11":"7","12":"2","13":"f","14":"8","15":"d","16":"1","17":"8","18":"6","19":"3","2":"1","20":"2","21":"9","22":"8","23":"2","3":"0","4":"3","5":"a","6":"4","7":"c","8":"8","9":"b","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"4","23":"c","3":"4","4":"7","5":"0","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:16"}
+{"0":"6","1":"8","10":"2","11":"9","12":"4","13":"e","14":"8","15":"4","16":"d","17":"0","18":"9","19":"d","2":"1","20":"b","21":"7","22":"c","23":"6","3":"0","4":"4","5":"c","6":"b","7":"f","8":"2","9":"1","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"1","23":"3","3":"4","4":"6","5":"a","6":"2","7":"3","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"0":"6","1":"8","10":"5","11":"3","12":"a","13":"f","14":"0","15":"a","16":"a","17":"1","18":"5","19":"2","2":"0","20":"8","21":"4","22":"f","23":"3","3":"7","4":"2","5":"7","6":"7","7":"0","8":"4","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"0":"6","1":"7","10":"9","11":"e","12":"8","13":"3","14":"5","15":"d","16":"4","17":"a","18":"0","19":"c","2":"f","20":"e","21":"1","22":"d","23":"7","3":"d","4":"f","5":"a","6":"5","7":"d","8":"a","9":"0","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"d","23":"8","3":"4","4":"7","5":"b","6":"5","7":"4","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:22"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:23"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:23"}
+{"0":"6","1":"9","10":"1","11":"6","12":"1","13":"f","14":"d","15":"6","16":"e","17":"4","18":"d","19":"2","2":"3","20":"4","21":"9","22":"a","23":"c","3":"d","4":"1","5":"5","6":"d","7":"5","8":"3","9":"3","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:26"}
+{"0":"6","1":"9","10":"9","11":"9","12":"7","13":"2","14":"9","15":"2","16":"a","17":"3","18":"2","19":"9","2":"4","20":"0","21":"d","22":"6","23":"6","3":"1","4":"5","5":"2","6":"b","7":"e","8":"d","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:26"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:26"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:26"}
+{"0":"6","1":"8","10":"f","11":"7","12":"2","13":"f","14":"8","15":"d","16":"1","17":"8","18":"6","19":"3","2":"1","20":"2","21":"9","22":"8","23":"2","3":"0","4":"3","5":"a","6":"4","7":"c","8":"8","9":"b","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"4","23":"c","3":"4","4":"7","5":"0","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"0":"6","1":"8","10":"2","11":"f","12":"b","13":"b","14":"7","15":"2","16":"b","17":"4","18":"c","19":"1","2":"a","20":"f","21":"7","22":"9","23":"5","3":"4","4":"7","5":"8","6":"6","7":"c","8":"5","9":"d","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"0":"6","1":"8","10":"2","11":"1","12":"6","13":"9","14":"4","15":"9","16":"4","17":"5","18":"c","19":"9","2":"a","20":"f","21":"f","22":"8","23":"8","3":"5","4":"5","5":"c","6":"4","7":"0","8":"3","9":"a","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"0":"6","1":"8","10":"f","11":"a","12":"a","13":"3","14":"7","15":"9","16":"9","17":"8","18":"7","19":"3","2":"c","20":"5","21":"6","22":"a","23":"5","3":"a","4":"6","5":"1","6":"b","7":"f","8":"5","9":"8","level":"info","message":"booking for car with id","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"level":"info","message":"active booking?:","service":"vroom-backend","timestamp":"2026-02-07 17:57:29"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:57:36"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:57:38"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 17:59:52"}
+{"level":"info","message":"checking login things","service":"vroom-backend","timestamp":"2026-02-07 18:00:19"}
+{"level":"info","message":{"__v":0,"_id":"67efa7f88f8f9c36bac62c5c","address":{"addressLine1":"Sun","city":"Kotla","country":"India","postalCode":"097774","state":"Thiruvananthapuram"},"altPhoneNumber":"","blockStatus":0,"createdAt":"2025-04-04T09:35:52.156Z","email":"oeaknlwdfabpdrlqxx@poplk.com","fullName":"kaju","idProof":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1743759449981-idcard2.jpg","idVerified":false,"isVerified":false,"otp":null,"otpExpires":null,"password":"$2b$10$CT5Uem70Y2l5MjLVdzQDJOrEdcdTngi7Hs4rdTpyeF3Q8U0l3CRCW","phoneNumber":"9090909090","previousStatus":0,"processStatus":2,"profileImage":"https://vroom-car-images.s3.eu-north-1.amazonaws.com/car-images/1744447114426-Untitled design.png","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3ZWZhN2Y4OGY4ZjljMzZiYWM2MmM1YyIsInJvbGUiOiJjYXJPd25lciIsImlhdCI6MTc3MDQ2NjM5OCwiZXhwIjoxNzcxMDcxMTk4fQ.0n3PqcdOoz4i9fi9WhbzRsFVQAbMZ0GEoAE7YDHxXKM","rejectionReason":"fought","role":"carOwner","status":0,"updatedAt":"2026-02-07T12:13:46.560Z","verifyStatus":1},"service":"vroom-backend","timestamp":"2026-02-07 18:00:19"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:00:19"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:00:21"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:00:23"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:00:24"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:00:24"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:00:38"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:07"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:09"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:10"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:11"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:12"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:15"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:15"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:15"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:15"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:16"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:16"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:20"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:21"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:22"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:23"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:23"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:23"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:25"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:26"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:27"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:06:28"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:07:32"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:07:35"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:07:37"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:07:40"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:08:00"}
+{"level":"info","message":"block status checking..................","service":"vroom-backend","timestamp":"2026-02-07 18:08:22"}

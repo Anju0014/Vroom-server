@@ -48,3 +48,15 @@ export interface OwnerProfileDTO {
   createdAt?: Date;
   address?: IAddress;
 }
+
+export interface OwnerProfileUpdateDTO {
+  id: string
+  fullName: string,
+  email: string,
+  phoneNumber?: string,
+  isVerified: boolean,
+  profileImage: string,
+  role:string,
+  address?:IAddress
+       
+}
