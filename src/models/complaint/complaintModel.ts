@@ -16,6 +16,7 @@ export interface IComplaint extends Document {
   category: ComplaintCategory;
   status: ComplaintStatus;
   priority: ComplaintPriority;
+  complaintProof?:string;
   adminResponse?: string;
   resolvedAt?: Date;
   createdAt: Date;
@@ -80,6 +81,9 @@ const complaintSchema = new Schema<IComplaint>(
       type: String,
     },
 
+    complaintProof:{
+      type:String,
+    },
     resolvedAt: {
       type: Date,
     },

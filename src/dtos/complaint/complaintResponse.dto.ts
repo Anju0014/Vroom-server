@@ -1,6 +1,6 @@
 // dtos/complaints/complaintResponse.dto.ts
 
-import { IComplaint } from '@models/complaints/complaintModel';
+import { IComplaint } from '@models/complaint/complaintModel';
 
 export const mapComplaintToResponse = (complaint: IComplaint) => ({
   id: complaint._id,
@@ -13,6 +13,7 @@ export const mapComplaintToResponse = (complaint: IComplaint) => ({
   category: complaint.category,
   status: complaint.status,
   priority: complaint.priority,
+  complaintProof: complaint.complaintProof,
   adminResponse: complaint.adminResponse || null,
   resolvedAt: complaint.resolvedAt || null,
   createdAt: complaint.createdAt,

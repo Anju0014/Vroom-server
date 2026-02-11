@@ -1,9 +1,10 @@
 export interface CreateComplaintDTO {
   bookingId: string;
-  carId: string;
+  // carId: string;
   title: string;
   description: string;
   category: 'car' | 'payment' | 'app' | 'behavior' | 'other';
+  complaintProof: string;
 }
 
 export interface UpdateComplaintByAdminDTO {
@@ -11,3 +12,4 @@ export interface UpdateComplaintByAdminDTO {
   priority: 'low' | 'medium' | 'high';
   adminResponse?: string;
 }
+

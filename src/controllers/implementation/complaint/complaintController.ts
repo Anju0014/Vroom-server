@@ -3,10 +3,10 @@ import { CustomRequest } from '@middlewares/authMiddleWare';
 import { StatusCode } from '@constants/statusCode';
 
 import IComplaintController from '@controllers/interfaces/complaints/IComplaintController';
-import IComplaintService from '@services/interfaces/complaints/IComplaintServices';
+import IComplaintService from '@services/interfaces/complaint/IComplaintServices';
 import { MESSAGES } from '@constants/message';
 import logger from '@utils/logger';
-import { mapComplaintToResponse } from '@dtos/complaints/complaintResponse.dto';
+import { mapComplaintToResponse } from '@dtos/complaint/complaintResponse.dto';
 
 class ComplaintController implements IComplaintController {
   private _complaintService: IComplaintService;

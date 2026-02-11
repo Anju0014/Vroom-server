@@ -1,5 +1,5 @@
-import { Complaint, IComplaint } from '@models/complaints/complaintModel';
-import IComplaintRepository from '@repositories/interfaces/complaints/IComplaintRepository';
+import { Complaint, IComplaint } from '@models/complaint/complaintModel';
+import IComplaintRepository from '@repositories/interfaces/complaint/IComplaintRepository';
 
 class ComplaintRepository implements IComplaintRepository {
   async create(data: Partial<IComplaint>): Promise<IComplaint> {

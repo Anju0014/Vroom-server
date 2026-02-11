@@ -1,4 +1,4 @@
-import { IComplaint } from '@models/complaints/complaintModel';
+import { IComplaint } from '@models/complaint/complaintModel';
 
 interface IComplaintRepository {
   create(data: Partial<IComplaint>): Promise<IComplaint>;

@@ -14,7 +14,7 @@ import stripeRoutes from '@routes/stripe/stripeRoutes';
 import { initSockets } from '@sockets/socket';
 import '@jobs/bookingTrackingJob';
 import notificationRouter from '@routes/notification/notificationRoutes';
-import complaintRouter from '@routes/complaints/complaintRoutes';
+import complaintRouter from '@routes/complaint/complaintRoutes';
 
 dotenv.config();
 connectDB();
