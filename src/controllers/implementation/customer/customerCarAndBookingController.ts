@@ -10,6 +10,7 @@ import { Booking } from '@models/booking/bookingModel';
 import { CustomerCarMapper } from '@mappers/customerCar.mapper';
 import logger from '@utils/logger';
 import { Wallet } from '@models/wallet/walletModel';
+import crypto from "crypto";
 
 class CustomerCarAndBookingController implements ICustomerCarAndBookingController {
   private _customerCarService: ICustomerCarAndBookingService;
