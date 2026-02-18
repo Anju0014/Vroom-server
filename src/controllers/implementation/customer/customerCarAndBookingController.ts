@@ -11,9 +11,11 @@ import { CustomerCarMapper } from '@mappers/customerCar.mapper';
 import logger from '@utils/logger';
 import { Wallet } from '@models/wallet/walletModel';
 import crypto from "crypto";
+import ICustomerCarAndBookingRepository from '@repositories/interfaces/customer/ICustomerCarAndBookingRepository';
 
 class CustomerCarAndBookingController implements ICustomerCarAndBookingController {
   private _customerCarService: ICustomerCarAndBookingService;
+  private _customerCarRepository:ICustomerCarAndBookingRepository;
 
   constructor(_customerCarService: ICustomerCarAndBookingService,_customerCarRepository:ICustomerCarAndBookingRepository) {
     this._customerCarService = _customerCarService;
@@ -222,24 +224,51 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     }
   }
 
+  
   async confirmBooking(req: Request, res: Response): Promise<void> {
     const { bookingId } = req.params;
-    const { paymentIntentId } = req.body;
-    if (!paymentIntentId) {
-      res.status(StatusCode.BAD_REQUEST).json({
-        success: false,
-        message: MESSAGES.ERROR.MISSING_PAYMENT_INTENT,
-      });
-      return;
-    }
+    // const { paymentIntentId } = req.body;
+    // if (!paymentIntentId) {
+    //   res.status(StatusCode.BAD_REQUEST).json({
+    //     success: false,
+    //     message: MESSAGES.ERROR.MISSING_PAYMENT_INTENT,
+    //   });
+    //   return;
+    // }
+    const { transactionId, paymentMethod } = req.body; // 'wallet' or 'stripe'
+
+  if (!transactionId || !paymentMethod) {
+   res.status(400).json({ success: false, message: 'Missing transactionId or paymentMethod' });
+   return
+  }
+
     try {
-      await this._customerCarService.confirmBooking(bookingId, paymentIntentId);
+      // await this._customerCarService.confirmBooking(bookingId, paymentIntentId);
+      await this._customerCarService.confirmBooking(bookingId, transactionId, paymentMethod);
       const receiptKey = await generateAndUploadReceipt(bookingId);
       res.status(StatusCode.OK).json({ success: true, bookingId, receiptKey });
     } catch (err) {
       this.handleError(res, err, StatusCode.BAD_REQUEST);
     }
   }
+  // async confirmBooking(req: Request, res: Response): Promise<void> {
+  //   const { bookingId } = req.params;
+  //   const { paymentIntentId } = req.body;
+  //   if (!paymentIntentId) {
+  //     res.status(StatusCode.BAD_REQUEST).json({
+  //       success: false,
+  //       message: MESSAGES.ERROR.MISSING_PAYMENT_INTENT,
+  //     });
+  //     return;
+  //   }
+  //   try {
+  //     await this._customerCarService.confirmBooking(bookingId, paymentIntentId);
+  //     const receiptKey = await generateAndUploadReceipt(bookingId);
+  //     res.status(StatusCode.OK).json({ success: true, bookingId, receiptKey });
+  //   } catch (err) {
+  //     this.handleError(res, err, StatusCode.BAD_REQUEST);
+  //   }
+  // }
 
   async failedBooking(req: Request, res: Response): Promise<void> {
     const { bookingId } = req.params;
