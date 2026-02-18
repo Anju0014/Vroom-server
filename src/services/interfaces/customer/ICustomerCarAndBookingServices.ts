@@ -9,7 +9,8 @@ export interface ICustomerCarAndBookingService {
   getBookedDateRanges(carId: string): Promise<{ start: Date; end: Date }[]>;
 
   createPendingBooking(bookingdata: BookingData): Promise<string>;
-  confirmBooking(bookingId: string, paymentIntentId: string): Promise<IBooking>;
+   confirmBooking(bookingId: string, transactionId: string, 
+  paymentMethod: 'wallet' | 'stripe'): Promise<IBooking>;
 
   failedBooking(bookingId: string): Promise<void>;
 

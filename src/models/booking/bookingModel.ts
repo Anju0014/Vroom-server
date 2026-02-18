@@ -4,8 +4,7 @@ interface ILocation {
   lat: number;
   lng: number;
 }
-interface IBooking extends Document<Types.ObjectId> {
-  _id: Types.ObjectId;
+interface IBooking extends Document {
   bookingId: string;
   carId: Types.ObjectId;
   userId: Types.ObjectId;
@@ -14,19 +13,24 @@ interface IBooking extends Document<Types.ObjectId> {
   endDate: Date;
   totalPrice: number;
   status: 'confirmed' | 'pending' | 'cancelled' | 'failed' | 'agreementAccepted';
-  paymentIntentId?: string;
+  transactionId?: string;
   paymentMethod?: 'stripe' | 'wallet';
   cancellationFee: number;
   refundedAmount: number;
   cancelledAt?: Date;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
   trackingToken: string;
   trackingUrl: string;
   currentLocation?: ILocation;
   receiptKey?: string;
   lockedUntil?: Date;
-}
+  pickupOtp?: string;
+  pickupOtpExpiresAt?: Date;
+  pickupOtpRequestedAt?: Date;
+  pickupVerified: boolean;
+  pickupOtpAttempts: number;
+  }
 
 const BookingSchema = new Schema<IBooking>(
   {
@@ -42,7 +46,7 @@ const BookingSchema = new Schema<IBooking>(
       enum: ['confirmed', 'pending', 'cancelled', 'failed', 'agreementAccepted'],
       default: 'pending',
     },
-    paymentIntentId: { type: String, default: null },
+    transactionId: { type: String, default: null },
     paymentMethod: {
       type: String,
       enum: ['stripe', 'wallet'],
@@ -58,6 +62,11 @@ const BookingSchema = new Schema<IBooking>(
       lng: { type: Number },
     },
     lockedUntil: { type: Date },
+    pickupOtp: {type:String},
+    pickupOtpExpiresAt: {type:Date},
+    pickupOtpRequestedAt: {type:Date},
+    pickupVerified: {type:Boolean,default:false},
+    pickupOtpAttempts: {type:Number},
   },
   {
     timestamps: true,
