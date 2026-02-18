@@ -28,3 +28,4 @@ complaintRouter.patch('/admin/:id', authMiddleware, verifyRole(['admin']), (req,
 );
 
 export default complaintRouter;
+

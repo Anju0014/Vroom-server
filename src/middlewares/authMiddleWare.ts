@@ -1,110 +1,111 @@
-import { Request, Response, NextFunction } from 'express';
-import JwtUtils from '@utils/jwtUtils';
-import { Customer } from '@models/customer/customerModel';
-import { CarOwner } from '@models/carowner/carOwnerModel';
-import { StatusCode } from '@constants/statusCode';
-import logger from '@utils/logger';
+// import { Request, Response, NextFunction } from 'express';
+// import JwtUtils from '@utils/jwtUtils';
+// import { Customer } from '@models/customer/customerModel';
+// import { CarOwner } from '@models/carowner/carOwnerModel';
+// import { StatusCode } from '@constants/statusCode';
+// import logger from '@utils/logger';
 
-export interface CustomRequest extends Request {
-  userId?: string;
-  email?: string;
-  role?: 'carOwner' | 'customer' | 'admin';
-}
+// export interface CustomRequest extends Request {
+//   userId?: string;
+//   email?: string;
+//   role?: 'carOwner' | 'customer' | 'admin';
+// }
 
-const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): void => {
-  try {
-    console.log('checking auth');
-    const token = req.header('Authorization')?.replace('Bearer ', '').trim();
-    if (!token) {
-      console.log('no token');
-      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized. No token provided.' });
-      return;
-    }
+// const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): void => {
+//   try {
+//     console.log('checking auth');
+//     const token = req.header('Authorization')?.replace('Bearer ', '').trim();
+//     if (!token) {
+//       console.log('no token');
+//       res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized. No token provided.' });
+//       return;
+//     }
 
-    const decoded = JwtUtils.verifyToken(token);
-    if (!decoded || typeof decoded !== 'object') {
-      res.status(StatusCode.FORBIDDEN).json({ message: 'Invalid token.' });
-      return;
-    }
+//     const decoded = JwtUtils.verifyToken(token);
+//     if (!decoded || typeof decoded !== 'object') {
+//       res.status(StatusCode.FORBIDDEN).json({ message: 'Invalid token.' });
+//       return;
+//     }
 
-    const { id, email, role } = decoded as {
-      id: string;
-      email: string;
-      role: 'carOwner' | 'customer' | 'admin';
-    };
+//     const { id, email, role } = decoded as {
+//       id: string;
+//       email: string;
+//       role: 'carOwner' | 'customer' | 'admin';
+//     };
 
-    if (!id) {
-      res.status(StatusCode.FORBIDDEN).json({ message: 'Invalid token: missing user ID.' });
-      return;
-    }
+//     if (!id) {
+//       res.status(StatusCode.FORBIDDEN).json({ message: 'Invalid token: missing user ID.' });
+//       return;
+//     }
 
-    req.userId = id;
-    req.email = email;
-    req.role = role;
-    next();
-  } catch (error) {
-    logger.error(error);
-    res.status(StatusCode.INTERNAL_SERVER_ERROR).json({ message: 'Internal server error.' });
-    return;
-  }
-};
+//     req.userId = id;
+//     req.email = email;
+//     req.role = role;
+//     next();
+//   } catch (error) {
+//     logger.error(error);
+//     res.status(StatusCode.INTERNAL_SERVER_ERROR).json({ message: 'Internal server error.' });
+//     return;
+//   }
+// };
 
-export const verifyRole = (allowedRoles: ('carOwner' | 'customer' | 'admin')[]) => {
-  return (req: CustomRequest, res: Response, next: NextFunction): void => {
-    if (!req.role || !allowedRoles.includes(req.role)) {
-      res.status(StatusCode.FORBIDDEN).json({ message: 'Forbidden: Access denied.' });
-      return;
-    }
-    next();
-  };
-};
+// export const verifyRole = (allowedRoles: ('carOwner' | 'customer' | 'admin')[]) => {
+//   return (req: CustomRequest, res: Response, next: NextFunction): void => {
+//     if (!req.role || !allowedRoles.includes(req.role)) {
+//       res.status(StatusCode.FORBIDDEN).json({ message: 'Forbidden: Access denied.' });
+//       return;
+//     }
+//     next();
+//   };
+// };
 
-export const checkBlocked = async (
-  req: CustomRequest,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  try {
-    const { userId, role } = req;
+// export const checkBlocked = async (
+//   req: CustomRequest,
+//   res: Response,
+//   next: NextFunction
+// ): Promise<void> => {
+//   try {
+//     const { userId, role } = req;
 
-    if (!userId || !role) {
-      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized: Missing user data.' });
-      return;
-    }
+//     if (!userId || !role) {
+//       res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized: Missing user data.' });
+//       return;
+//     }
 
-    // Admins are never blocked
-    if (role === 'admin') {
-      next();
-      return;
-    }
+//     // Admins are never blocked
+//     if (role === 'admin') {
+//       next();
+//       return;
+//     }
 
-    let user: any;
+//     let user: any;
 
-    if (role === 'customer') {
-      user = await Customer.findById(userId);
-    } else if (role === 'carOwner') {
-      user = await CarOwner.findById(userId);
-    }
+//     if (role === 'customer') {
+//       user = await Customer.findById(userId);
+//     } else if (role === 'carOwner') {
+//       user = await CarOwner.findById(userId);
+//     }
 
-    if (!user) {
-      res.status(StatusCode.NOT_FOUND).json({ message: 'User not found.' });
-      return;
-    }
+//     if (!user) {
+//       res.status(StatusCode.NOT_FOUND).json({ message: 'User not found.' });
+//       return;
+//     }
 
-    // 1 = blocked, 0 = active
-    if (user.blockStatus === 1) {
-      res.status(StatusCode.FORBIDDEN).json({
-        message: 'Your account is blocked. Contact support.',
-      });
-      return;
-    }
+//     // 1 = blocked, 0 = active
+//     if (user.blockStatus === 1) {
+//       res.status(StatusCode.FORBIDDEN).json({
+//         message: 'Your account is blocked. Contact support.',
+//       });
+//       return;
+//     }
 
-    next();
-  } catch (err) {
-    logger.error('Block check error:', err);
-    res.status(StatusCode.INTERNAL_SERVER_ERROR).json({ message: 'Internal server error.' });
-  }
-};
+//     next();
+//   } catch (err) {
+//     logger.error('Block check error:', err);
+//     res.status(StatusCode.INTERNAL_SERVER_ERROR).json({ message: 'Internal server error.' });
+//   }
+// };
+// export default authMiddleware;
 
 // export const checkBlocked = async (req: CustomRequest, res: Response, next: NextFunction) => {
 //   try {
@@ -143,5 +144,130 @@ export const checkBlocked = async (
 //     res.status(StatusCode.INTERNAL_SERVER_ERROR).json({ message: 'Internal server error.' });
 //   }
 // };
+
+
+
+
+
+import { Request, Response, NextFunction } from 'express';
+import JwtUtils from '../utils/jwtUtils';
+import { Customer } from '../models/customer/customerModel';
+import { CarOwner } from '../models/carowner/carOwnerModel';
+
+export interface CustomRequest extends Request {
+  userId?: string;
+  email?: string;
+  role?: 'carOwner' | 'customer' | 'admin';
+}
+
+/**
+ * JWT Authentication Middleware
+ */
+const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): void => {
+  try {
+    console.log('Auth Header:', req.header('Authorization'));
+
+    const authHeader = req.header('Authorization');
+
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      console.log("authheader",authHeader)
+      res.status(401).json({ message: 'Unauthorized. Token missing.' });
+      return;
+    }
+
+    const token = authHeader.replace('Bearer ', '').trim();
+
+    const decoded = JwtUtils.verifyToken(token);
+
+    if (!decoded || typeof decoded !== 'object') {
+      console.log("decoded error")
+      res.status(401).json({ message: 'Invalid token.' });
+      return;
+    }
+
+    const { id, email, role } = decoded as {
+      id: string;
+      email: string;
+      role: 'carOwner' | 'customer' | 'admin';
+    };
+
+    if (!id || !email || !role) {
+      res.status(401).json({ message: 'Invalid token payload.' });
+      return;
+    }
+
+    req.userId = id;
+    req.email = email;
+    req.role = role;
+
+    next();
+  } catch (error: any) {
+    if (error.name === 'TokenExpiredError') {
+      res.status(401).json({ message: 'Token expired. Please login again.' });
+      return;
+    }
+
+    res.status(401).json({ message: 'Authentication failed.' });
+  }
+};
+
+/**
+ * Role Authorization Middleware
+ */
+export const verifyRole = (allowedRoles: ('carOwner' | 'customer' | 'admin')[]) => {
+  return (req: CustomRequest, res: Response, next: NextFunction): void => {
+    if (!req.role || !allowedRoles.includes(req.role)) {
+      res.status(403).json({ message: 'Forbidden: Access denied.' });
+      return;
+    }
+    next();
+  };
+};
+
+/**
+ * Blocked User Check Middleware
+ */
+export const checkBlocked = async (
+  req: CustomRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { userId, role } = req;
+
+    if (!userId || !role) {
+      res.status(401).json({ message: 'Unauthorized request.' });
+      return;
+    }
+
+    // Admins are never blocked
+    if (role === 'admin') {
+      next();
+      return;
+    }
+
+    const user =
+      role === 'customer'
+        ? await Customer.findById(userId).lean()
+        : await CarOwner.findById(userId).lean();
+
+    if (!user) {
+      res.status(404).json({ message: 'User not found.' });
+      return;
+    }
+
+    if (user.blockStatus === 1) {
+      res.status(403).json({
+        message: 'Your account is blocked. Please contact support.',
+      });
+      return;
+    }
+
+    next();
+  } catch (error) {
+    console.error('Blocked user check failed:', error);
+    res.status(500).json({ message: 'Internal server error.' });
+  }
+};
 
 export default authMiddleware;
