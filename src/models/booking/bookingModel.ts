@@ -4,7 +4,9 @@ interface ILocation {
   lat: number;
   lng: number;
 }
-interface IBooking extends Document {
+
+interface IBooking extends Document<Types.ObjectId> {
+  _id: Types.ObjectId;
   bookingId: string;
   carId: Types.ObjectId;
   userId: Types.ObjectId;
@@ -18,8 +20,8 @@ interface IBooking extends Document {
   cancellationFee: number;
   refundedAmount: number;
   cancelledAt?: Date;
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
   trackingToken: string;
   trackingUrl: string;
   currentLocation?: ILocation;

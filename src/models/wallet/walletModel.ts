@@ -9,6 +9,7 @@ interface IWallet {
 }
 
 interface ITransaction {
+  transactionId: string;
   type: 'refund' | 'payment' | 'cancellation' | 'other';
   amount: number;
   date: Date;
@@ -30,6 +31,11 @@ const WalletSchema = new Schema<IWallet>(
     },
     transactions: [
       {
+        transactionId: {
+          type: String,
+    
+          
+        },
         type: {
           type: String, // 'refund', 'payment', 'cancellation', 'other'
           required: true,
