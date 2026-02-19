@@ -126,7 +126,10 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
       }
       res
         .status(StatusCode.OK)
-        .json({ success: true, data: CustomerCarMapper.toCarDetailDTO(car) });
+        .json({ success: true, 
+          // data: CustomerCarMapper.toCarDetailDTO(car)
+           data: car
+           });
     } catch (err) {
       this.handleError(res, err);
     }
@@ -147,7 +150,9 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
       logger.info('bookedRanges', bookedRanges);
       res
         .status(StatusCode.OK)
-        .json({ success: true, data: CustomerCarMapper.toBookedDateRangeDTO(bookedRanges) });
+        .json({ success: true, 
+          // data: CustomerCarMapper.toBookedDateRangeDTO(bookedRanges) 
+        data: bookedRanges });
     } catch (err) {
       this.handleError(res, err);
     }

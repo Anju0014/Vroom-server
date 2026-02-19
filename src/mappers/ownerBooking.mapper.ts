@@ -33,3 +33,4 @@ export async function toBookingDTO(booking: IBooking): Promise<BookingDTO> {
 export async function toBookingDTOs(bookings: IBooking[]): Promise<BookingDTO[]> {
   return Promise.all(bookings.map((b) => toBookingDTO(b)));
 }
+
