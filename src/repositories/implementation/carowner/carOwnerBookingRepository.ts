@@ -2,6 +2,9 @@ import ICarOwnerBookingRepository from '@repositories/interfaces/carOwner/ICarOw
 import { BaseRepository } from '@repositories/base/BaseRepository';
 import { Car, ICar } from '@models/car/carModel';
 import { Booking, IBooking } from '@models/booking/bookingModel';
+import { IWallet, Wallet } from '@models/wallet/walletModel';
+import logger from '@utils/logger';
+import { StdioNull } from 'node:child_process';
 
 class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwnerBookingRepository {
   constructor() {
@@ -48,19 +51,18 @@ class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwne
 
   const query: any = {
     carOwnerId,
+    status: { $in: ["confirmed", "cancelled"] },
   };
 
-  // ✅ Status filter
   if (status && status !== "all") {
     query.status = status;
   }
 
-  // ✅ Search filter
   if (search && search.trim() !== "") {
     const regex = new RegExp(search.trim(), "i");
 
     query.$or = [
-      { bookingId: regex }, // if you have bookingId field
+      { bookingId: regex }, 
       { "carId.carName": regex },
       { "carId.brand": regex },
       { "carId.model": regex },
@@ -86,6 +88,55 @@ class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwne
 
   return { bookings, total };
 }
+
+// async markCarReturned(bookingId: string,carOwnerId:string):Promise<IBooking|null> {
+//     return Booking.findByIdAndUpdate(
+//       bookingId,
+//       {
+//         isCarReturned: true,
+//       },
+//       { new: true }
+//     );
+//   }
+async markCarReturned(
+  bookingId: string,
+  // carOwnerId: string
+): Promise<IBooking | null> {
+
+  console.log(bookingId)
+  return Booking.findOneAndUpdate(
+    {
+      bookingId,               
+      // carOwnerId,              
+      // isCarReturned: false,    
+    },
+    {
+      $set: { isCarReturned: true },
+    },
+    { new: true }
+  );
+}
+
+
+async findWalletByUserId(userId: string): Promise<IWallet | null> {
+    return Wallet.findOne({ userId ,userType:'CarOwner'});
+  }
+
+  async createWallet(userId: string): Promise<IWallet> {
+    const wallet = new Wallet({
+      userId,
+      userType:'CarOwner',
+      balance: 0,
+      transactions: [],
+    });
+    await wallet.save();
+    logger.info('Wallet created for userId:', userId);
+    return wallet;
+  }
+
+  async saveWallet(wallet: IWallet): Promise<IWallet | null> {
+    return Wallet.findOneAndUpdate({ userId: wallet.userId }, wallet, { new: true });
+  }
 
 }
 export default CarOwnerBookingRepository;

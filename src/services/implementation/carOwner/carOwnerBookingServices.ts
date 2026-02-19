@@ -27,5 +27,62 @@ class CarOwnerBookingService implements ICarOwnerBookingService {
     );
     return { bookings, total };
   }
+  async markCarReceived(
+  bookingId: string,
+  // carOwnerId: string
+): Promise<IBooking> {
+
+  const booking =
+    await this._ownersBookingRepository.markCarReturned(
+      bookingId,
+      // carOwnerId
+    );
+
+  if (!booking) {
+    throw new Error("Booking not found");
+  }
+
+  if (booking.status !== "confirmed") {
+    throw new Error("Only confirmed bookings can be completed");
+  }
+  // if (booking.isPayoutCompleted) {
+  //   throw new Error("Payout already completed");
+  // }
+  const totalAmount = booking.totalPrice;
+  const platformFeeRate = 0.03; // 3%
+  const platformFee = Math.round(totalAmount * platformFeeRate);
+  const payoutAmount = totalAmount - platformFee;
+
+  let wallet =
+    await this._ownersBookingRepository.findWalletByUserId(
+      booking.carOwnerId.toString()
+    );
+
+  if (!wallet) {
+    wallet =
+      await this._ownersBookingRepository.createWallet(
+        booking.carOwnerId.toString()
+      );
+  }
+
+  if (!wallet) {
+    throw new Error("Failed to create wallet");
+  }
+
+  wallet.balance += payoutAmount;
+  wallet.transactions.push({
+    transactionId: `payout_${booking.bookingId}_${Date.now()}`,
+    type: "credit",
+    amount: payoutAmount,
+    description: `Payout for booking ${booking.bookingId}`,
+    date: new Date(),
+  });
+
+  await this._ownersBookingRepository.saveWallet(wallet);
+  await booking.save();
+
+  return booking;
+}
+
 }
 export default CarOwnerBookingService;

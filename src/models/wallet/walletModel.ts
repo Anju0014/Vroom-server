@@ -2,6 +2,7 @@ import { Schema, model, Types } from 'mongoose';
 
 interface IWallet {
   userId: Types.ObjectId;
+  userType: 'Customer' | 'CarOwner';
   balance: number;
   transactions: ITransaction[];
   createdAt?: Date;
@@ -10,7 +11,7 @@ interface IWallet {
 
 interface ITransaction {
   transactionId: string;
-  type: 'refund' | 'payment' | 'cancellation' | 'other';
+  type: 'refund' | 'payment' | 'cancellation' | 'other'|'credit';
   amount: number;
   date: Date;
   description?: string;
@@ -18,11 +19,21 @@ interface ITransaction {
 
 const WalletSchema = new Schema<IWallet>(
   {
-    userId: {
+    // userId: {
+    //   type: Schema.Types.ObjectId,
+    //   ref: 'Customer',
+    //   required: true,
+    //   // unique: true,
+    // },
+       userId: {
       type: Schema.Types.ObjectId,
-      ref: 'Customer',
       required: true,
-      unique: true,
+      refPath: 'userType',
+    },
+    userType: {
+      type: String,
+      required: true,
+      enum: ['Customer', 'CarOwner'],
     },
     balance: {
       type: Number,

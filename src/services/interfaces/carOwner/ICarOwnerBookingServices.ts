@@ -8,4 +8,9 @@ export interface ICarOwnerBookingService {
     search:string,
     status:string,
   ): Promise<{ bookings: IBooking[]; total: number }>;
+
+   markCarReceived(
+  bookingId: string,
+  // carOwnerId: string
+): Promise<IBooking>
 }

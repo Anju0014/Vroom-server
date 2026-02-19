@@ -68,6 +68,7 @@ export async function toBookingDTO(booking: any): Promise<BookingDTO> {
 
     createdAt: booking.createdAt,
     updatedAt: booking.updatedAt,
+    isCarReturned:booking.isCarReturned,
   };
 }
 

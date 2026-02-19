@@ -1,4 +1,4 @@
-import { Response } from 'express';
+import { Request,Response } from 'express';
 import { CustomRequest } from '@middlewares/authMiddleWare';
 import { MESSAGES } from '@constants/message';
 import { StatusCode } from '@constants/statusCode';
@@ -112,6 +112,45 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
       this.handleError(res, error);
     }
   }
+
+   async markCarReturned(req: Request, res: Response) {
+     try {
+      const{ bookingId } = req.params;
+      console.log(bookingId)
+      if(!bookingId){
+        console.log("error")
+        return
+      }
+      // const carOwnerId = req.userId; 
+      console.log("reached here*****")
+      // if(!carOwnerId){
+      //   console.log("owneidmissing")
+      //   res.status(StatusCode.NOT_FOUND).json({
+      //     success:false,
+      //     message:"not authenticated"
+      //   })
+      //   return
+      // }
+
+      const updatedBooking =
+        await this._ownerBookingService.markCarReceived(
+          bookingId,
+          // carOwnerId
+        );
+
+      res.status(StatusCode.OK).json({
+        success: true,
+        message: "Car marked as received successfully",
+      });
+    } catch (error) {
+      this.handleError(res, error);
+    }
+  
+    }
+
+
+   
+
 
   private handleError(
     res: Response,
