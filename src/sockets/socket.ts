@@ -3,6 +3,7 @@ import http from 'http';
 import bookingSocket from '@sockets/bookingSocket';
 import chatSocket from '@sockets/chatSocket';
 import notificationSocket from '@sockets/notificationSocket';
+import videoCallSocket from './videoCallSockets';
 
 let io: Server;
 
@@ -17,6 +18,7 @@ export const initSockets = (server: http.Server) => {
   bookingSocket(io);
   chatSocket(io);
   notificationSocket(io);
+  videoCallSocket(io);
 
   return io;
 };
