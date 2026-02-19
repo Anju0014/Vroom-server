@@ -54,32 +54,71 @@ export class CarMapper {
       createdAt: car.createdAt,
     };
   }
-
   static toCarDTO(car: ICar): CarDTO {
-    return {
-      id: car._id.toString(),
-      carName: car.carName,
-      brand: car.brand,
-      year: car.year ? Number(car.year) : undefined,
-      fuelType: car.fuelType,
-      carType: car.carType,
-      rcBookNo: car.rcBookNo,
-      expectedWage: car.expectedWage,
-      available: car.available ?? true,
-      location: {
-        address: car.location.address,
-        landmark: car.location.landmark,
-        coordinates: car.location.coordinates.coordinates as [number, number],
-      },
-      images: car.images || [],
-      videos: car.videos || [],
-      rcBookProof: car.rcBookProof || '',
-      insuranceProof: car.insuranceProof || '',
-      ownerId: car.owner.toString(),
-      createdAt: car.createdAt,
-      updatedAt: car.updatedAt,
-    };
-  }
+  return {
+    id: car._id.toString(),
+
+    carName: car.carName,
+    brand: car.brand,
+    year: car.year ? Number(car.year) : undefined,
+    fuelType: car.fuelType,
+    carType: car.carType,
+
+    rcBookNo: car.rcBookNo,
+    expectedWage: car.expectedWage,
+
+    verifyStatus: car.verifyStatus,
+    blockStatus: car.blockStatus,
+    available: car.available ?? true,
+    isDeleted: car.isDeleted ?? false,
+
+    location: {
+      address: car.location.address,
+      landmark: car.location.landmark,
+      coordinates: car.location.coordinates.coordinates as [number, number],
+    },
+
+    images: car.images ?? [],
+    videos: car.videos ?? [],
+
+    rcBookProof: car.rcBookProof ?? '',
+    insuranceProof: car.insuranceProof ?? '',
+
+    unavailableDates: car.unavailableDates ?? [],
+
+    ownerId: car.owner.toString(),
+
+    createdAt: car.createdAt,
+    updatedAt: car.updatedAt,
+  };
+}
+
+
+  // static toCarDTO(car: ICar): CarDTO {
+  //   return {
+  //     id: car._id.toString(),
+  //     carName: car.carName,
+  //     brand: car.brand,
+  //     year: car.year ? Number(car.year) : undefined,
+  //     fuelType: car.fuelType,
+  //     carType: car.carType,
+  //     rcBookNo: car.rcBookNo,
+  //     expectedWage: car.expectedWage,
+  //     available: car.available ?? true,
+  //     location: {
+  //       address: car.location.address,
+  //       landmark: car.location.landmark,
+  //       coordinates: car.location.coordinates.coordinates as [number, number],
+  //     },
+  //     images: car.images || [],
+  //     videos: car.videos || [],
+  //     rcBookProof: car.rcBookProof || '',
+  //     insuranceProof: car.insuranceProof || '',
+  //     ownerId: car.owner.toString(),
+  //     createdAt: car.createdAt,
+  //     updatedAt: car.updatedAt,
+  //   };
+  // }
 
   static toCarDTOs(cars: ICar[]): CarDTO[] {
     return cars.map(this.toCarDTO);

@@ -119,6 +119,7 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
       const cars = await this._ownerscarService.getCarsByOwner(ownerId, page, limit);
       const total = await this._ownerscarService.getCarsCount(ownerId);
 
+      console.log(cars)
       const carDTOs = CarMapper.toCarDTOs(cars);
       const response: CarListResponseDTO = { cars: carDTOs, total };
 
@@ -150,11 +151,12 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
       }
 
       const bookings = await this._ownerscarService.getBookingsByCarId(carId, ownerId);
-      const bookingDTOs = CarMapper.toCarBookingDTOs(bookings);
+      console.log("bookings....................",bookings)
+      // const bookingDTOs = CarMapper.toCarBookingDTOs(bookings);
       res.status(StatusCode.OK).json({
         success: true,
         message: 'Bookings fetched successfully',
-        data: bookingDTOs,
+        data: bookings,
       });
     } catch (error) {
       logger.error('Error fetching bookings:', error);
@@ -196,6 +198,7 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
         ownerId,
         unavailableDates
       );
+      console.log(car)
       const carResponse = CarMapper.toCarDTO(car);
       res.status(StatusCode.OK).json({
         success: true,
@@ -325,7 +328,8 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
         return;
       }
       const bookingDTOs = CarMapper.toCarBookingDTO(booking);
-      logger.info('booking/ ', booking);
+      console.log("bokking................", booking)
+      // logger.info('booking/ ', booking);
       res.status(StatusCode.OK).json({ success: true, booking: bookingDTOs });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);

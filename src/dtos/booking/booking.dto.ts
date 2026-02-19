@@ -1,15 +1,45 @@
+// export interface BookingDTO {
+//   id: string;
+//   carId: string;
+//   carName?: string;
+//   customerId: string;
+//   customerName?: string;
+//   carOwnerId: string;
+//   startDate: Date;
+//   endDate: Date;
+//   totalPrice: number;
+//   status: string;
+//   receiptUrl?: string;
+//   createdAt: Date;
+//   updatedAt: Date;
+// }
+
 export interface BookingDTO {
   id: string;
-  carId: string;
-  carName?: string;
-  customerId: string;
-  customerName?: string;
+  bookingId: string;
+
+  carId: {
+    id: string;
+    carName: string;
+    brand?: string;
+  };
+
+  userId: {
+    id: string;
+    fullName: string;
+    email?: string;
+  };
+
   carOwnerId: string;
+
   startDate: Date;
   endDate: Date;
   totalPrice: number;
   status: string;
+
   receiptUrl?: string;
+
   createdAt: Date;
   updatedAt: Date;
 }
+

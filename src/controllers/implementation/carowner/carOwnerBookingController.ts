@@ -39,6 +39,7 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
         page,
         limit
       );
+      console.log("bookings......",bookings)
       const bookingDTOs = await toBookingDTOs(bookings);
       const response: OwnerBookingListResponseDTO = {
         bookings: bookingDTOs,
