@@ -15,7 +15,12 @@ interface IComplaintService {
 
   getMyComplaints(userId: string, role: 'customer' | 'carOwner'): Promise<IComplaint[] | null>;
 
-  getAllComplaints(): Promise<ComplaintAdminResponseDTO[]>;
+  // getAllComplaints(): Promise<ComplaintAdminResponseDTO[]>;
+getAllComplaints(
+  page: number,
+  limit: number,
+  search: string
+): Promise<{ complaints: ComplaintAdminResponseDTO[]; total: number }>
 
   updateComplaintByAdmin(
     complaintId: string,

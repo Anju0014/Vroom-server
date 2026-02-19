@@ -5,7 +5,7 @@ interface IComplaintRepository {
 
   findByUser(userId: string): Promise<IComplaint[]>;
 
-  findAll(): Promise<IComplaint[]>;
+  findAll(page:number,limit:number,search:string): Promise<{complaints:IComplaint[],total:number}>;
 
   findById(id: string): Promise<IComplaint | null>;
 

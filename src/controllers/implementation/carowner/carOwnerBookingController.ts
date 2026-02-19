@@ -34,10 +34,14 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
           message: MESSAGES.ERROR.INVALID_PAGE_OR_LIMIT,
         });
       }
+       const search = req.query.search as string|| '';
+        const status = req.query.status as string ||'' ;
       const { bookings, total } = await this._ownerBookingService.getBookingsForCarOwner(
         carOwnerId,
         page,
-        limit
+        limit,
+        search,
+        status,
       );
       console.log("bookings......",bookings)
       const bookingDTOs = await toBookingDTOs(bookings);

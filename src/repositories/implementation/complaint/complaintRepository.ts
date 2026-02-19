@@ -11,13 +11,45 @@ class ComplaintRepository implements IComplaintRepository {
     return await Complaint.find({ raisedBy: userId }).sort({ createdAt: -1 });
   }
 
-  async findAll(): Promise<IComplaint[]> {
-    // return await Complaint.find()
-    //   .sort({ createdAt: -1 });
-    return await Complaint.find()
-      .populate('raisedBy', 'fullName email phoneNumber')
-      .sort({ createdAt: -1 });
+  // async findAll(page:number,limit:number,search:string): Promise<IComplaint[]> {
+  //   // return await Complaint.find()
+  //   //   .sort({ createdAt: -1 });
+  //   return await Complaint.find()
+  //     .populate('raisedBy', 'fullName email phoneNumber')
+  //     .sort({ createdAt: -1 });
+  // }
+
+  async findAll(
+  page: number,
+  limit: number,
+  search?: string
+): Promise<{ complaints: IComplaint[]; total: number }> {
+
+  const query: any = {};
+
+  if (search && search.trim()) {
+    const regex = new RegExp(search.trim(), "i");
+
+    query.$or = [
+      { title: regex },
+      { description: regex },
+      { raisedByName: regex },
+      { raisedByEmail: regex },
+      { raisedByPhone: regex },
+    ];
   }
+
+  const total = await Complaint.countDocuments(query);
+
+  const complaints = await Complaint.find(query)
+    .populate("raisedBy", "fullName email phoneNumber")
+    .sort({ createdAt: -1 })
+    .skip((page - 1) * limit)
+    .limit(limit);
+
+  return { complaints, total };
+}
+
 
   async findById(id: string): Promise<IComplaint | null> {
     return await Complaint.findById(id);

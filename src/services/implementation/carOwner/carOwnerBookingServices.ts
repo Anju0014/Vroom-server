@@ -14,12 +14,16 @@ class CarOwnerBookingService implements ICarOwnerBookingService {
   async getBookingsForCarOwner(
     carOwnerId: string,
     page: number,
-    limit: number
+    limit: number,
+    search:string,
+    status:string,
   ): Promise<{ bookings: IBooking[]; total: number }> {
     const { bookings, total } = await this._ownersBookingRepository.getBookingsForCarOwner(
       carOwnerId,
       page,
-      limit
+      limit,
+      search,
+      status,
     );
     return { bookings, total };
   }

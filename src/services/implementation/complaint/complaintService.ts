@@ -71,64 +71,150 @@ class ComplaintService implements IComplaintService {
   //   return await this._complaintRepository.findAll();
   // }
 
-  async getAllComplaints(): Promise<ComplaintAdminResponseDTO[]> {
-    const complaints = await this._complaintRepository.findAll();
+  async getAllComplaints(
+  page: number,
+  limit: number,
+  search: string
+): Promise<{ complaints: ComplaintAdminResponseDTO[]; total: number }> {
 
+  const { complaints, total } =
+    await this._complaintRepository.findAll(page, limit, search);
+
+  // 🔹 Collect IDs
+  const customerIds = complaints
+    .filter(c => c.raisedByRole === "customer")
+    .map(c => c.raisedBy);
+
+  const carOwnerIds = complaints
+    .filter(c => c.raisedByRole === "carOwner")
+    .map(c => c.raisedBy);
+
+  // 🔹 Fetch users in parallel
+  const [customers, carOwners] = await Promise.all([
+    Customer.find({ _id: { $in: customerIds } })
+      .select("fullName email phoneNumber")
+      .lean(),
+    CarOwner.find({ _id: { $in: carOwnerIds } })
+      .select("fullName email phoneNumber")
+      .lean(),
+  ]);
+
+  // 🔹 Create lookup maps
+  const customerMap = new Map(
+    customers.map(c => [c._id.toString(), c])
+  );
+
+  const carOwnerMap = new Map(
+    carOwners.map(o => [o._id.toString(), o])
+  );
+
+  // 🔹 Build response DTO
+  const response = complaints.map((c) => {
     let raisedByUser: RaisedByUserDTO | null = null;
 
-    return Promise.all(
-      complaints.map(async (c) => {
-        let raisedByUser: RaisedByUserDTO | null = null;
-
-        if (c.raisedByRole === 'customer') {
-          const customer = await Customer.findById(c.raisedBy)
-            .select('fullName email phoneNumber')
-            .lean();
-
-          if (customer) {
-            raisedByUser = {
-              _id: customer._id.toString(),
-              fullName: customer.fullName,
-              email: customer.email,
-              phoneNumber: customer.phoneNumber,
-              role: 'customer',
-            };
-          }
-        }
-
-        if (c.raisedByRole === 'carOwner') {
-          const carOwner = await CarOwner.findById(c.raisedBy)
-            .select('fullName email phoneNumber')
-            .lean();
-
-          if (carOwner) {
-            raisedByUser = {
-              _id: carOwner._id.toString(),
-              fullName: carOwner.fullName,
-              email: carOwner.email,
-              phoneNumber: carOwner.phoneNumber,
-              role: 'carOwner',
-            };
-          }
-        }
-
-        return {
-          _id: c._id.toString(),
-          bookingId: c.bookingId,
-          title: c.title,
-          description: c.description,
-          category: c.category,
-          status: c.status,
-          priority: c.priority,
-          adminResponse: c.adminResponse,
-          resolvedAt: c.resolvedAt,
-          createdAt: c.createdAt,
-          raisedByRole: c.raisedByRole,
-          raisedByUser,
+    if (c.raisedByRole === "customer") {
+      const customer = customerMap.get(c.raisedBy.toString());
+      if (customer) {
+        raisedByUser = {
+          _id: customer._id.toString(),
+          fullName: customer.fullName,
+          email: customer.email,
+          phoneNumber: customer.phoneNumber,
+          role: "customer",
         };
-      })
-    );
-  }
+      }
+    }
+
+    if (c.raisedByRole === "carOwner") {
+      const owner = carOwnerMap.get(c.raisedBy.toString());
+      if (owner) {
+        raisedByUser = {
+          _id: owner._id.toString(),
+          fullName: owner.fullName,
+          email: owner.email,
+          phoneNumber: owner.phoneNumber,
+          role: "carOwner",
+        };
+      }
+    }
+
+    return {
+      _id: c._id.toString(),
+      bookingId: c.bookingId,
+      title: c.title,
+      description: c.description,
+      category: c.category,
+      status: c.status,
+      priority: c.priority,
+      adminResponse: c.adminResponse,
+      resolvedAt: c.resolvedAt,
+      createdAt: c.createdAt,
+      raisedByRole: c.raisedByRole,
+      raisedByUser,
+    };
+  });
+
+  return { complaints: response, total };
+}
+
+  // async getAllComplaints(): Promise<ComplaintAdminResponseDTO[]> {
+  //   const complaints = await this._complaintRepository.findAll();
+
+  //   let raisedByUser: RaisedByUserDTO | null = null;
+
+  //   return Promise.all(
+  //     complaints.map(async (c) => {
+  //       let raisedByUser: RaisedByUserDTO | null = null;
+
+  //       if (c.raisedByRole === 'customer') {
+  //         const customer = await Customer.findById(c.raisedBy)
+  //           .select('fullName email phoneNumber')
+  //           .lean();
+
+  //         if (customer) {
+  //           raisedByUser = {
+  //             _id: customer._id.toString(),
+  //             fullName: customer.fullName,
+  //             email: customer.email,
+  //             phoneNumber: customer.phoneNumber,
+  //             role: 'customer',
+  //           };
+  //         }
+  //       }
+
+  //       if (c.raisedByRole === 'carOwner') {
+  //         const carOwner = await CarOwner.findById(c.raisedBy)
+  //           .select('fullName email phoneNumber')
+  //           .lean();
+
+  //         if (carOwner) {
+  //           raisedByUser = {
+  //             _id: carOwner._id.toString(),
+  //             fullName: carOwner.fullName,
+  //             email: carOwner.email,
+  //             phoneNumber: carOwner.phoneNumber,
+  //             role: 'carOwner',
+  //           };
+  //         }
+  //       }
+
+  //       return {
+  //         _id: c._id.toString(),
+  //         bookingId: c.bookingId,
+  //         title: c.title,
+  //         description: c.description,
+  //         category: c.category,
+  //         status: c.status,
+  //         priority: c.priority,
+  //         adminResponse: c.adminResponse,
+  //         resolvedAt: c.resolvedAt,
+  //         createdAt: c.createdAt,
+  //         raisedByRole: c.raisedByRole,
+  //         raisedByUser,
+  //       };
+  //     })
+  //   );
+  // }
 
   async updateComplaintByAdmin(complaintId: string, data: UpdateComplaintByAdminDTO) {
     const update: any = {

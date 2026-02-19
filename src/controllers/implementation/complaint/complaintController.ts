@@ -72,18 +72,19 @@ class ComplaintController implements IComplaintController {
   // }
   async getAllComplaints(req: Request, res: Response) {
     const page = Number(req.query.page) || 1;
-    const itemsPerPage = Number(req.query.itemsPerPage) || 10;
+    const limit = Number(req.query.limit) || 10;
     const search = (req.query.search as string)?.trim() || '';
     console.log('reached at complaints');
 
-    const complaints = await this._complaintService
-      .getAllComplaints
-      // page,
-      // itemsPerPage,
-      // { search }
-      ();
+    const{complaints,total} = await this._complaintService
+      .getAllComplaints(
+      page,
+      limit,
+      search,
+      )
+      // ();
 
-    res.status(StatusCode.OK).json(complaints);
+    res.status(StatusCode.OK).json({complaints,total});
   }
 
   async updateComplaintByAdmin(req: Request, res: Response) {

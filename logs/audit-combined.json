@@ -1,7 +1,7 @@
 {
     "keep": {
         "days": true,
-        "amount": 3
+        "amount": 1
     },
     "auditLog": "logs/audit-combined.json",
     "files": [
