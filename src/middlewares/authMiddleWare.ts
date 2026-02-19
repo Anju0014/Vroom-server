@@ -153,25 +153,22 @@ import { Request, Response, NextFunction } from 'express';
 import JwtUtils from '../utils/jwtUtils';
 import { Customer } from '../models/customer/customerModel';
 import { CarOwner } from '../models/carowner/carOwnerModel';
+import { StatusCode } from '@constants/statusCode';
 
 export interface CustomRequest extends Request {
   userId?: string;
   email?: string;
   role?: 'carOwner' | 'customer' | 'admin';
 }
-
-/**
- * JWT Authentication Middleware
- */
 const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): void => {
   try {
-    console.log('Auth Header:', req.header('Authorization'));
+    // console.log('Auth Header:', req.header('Authorization'));
 
     const authHeader = req.header('Authorization');
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      console.log("authheader",authHeader)
-      res.status(401).json({ message: 'Unauthorized. Token missing.' });
+      // console.log("authheader",authHeader)
+      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized. Token missing.' });
       return;
     }
 
@@ -180,8 +177,8 @@ const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): 
     const decoded = JwtUtils.verifyToken(token);
 
     if (!decoded || typeof decoded !== 'object') {
-      console.log("decoded error")
-      res.status(401).json({ message: 'Invalid token.' });
+      // console.log("decoded error")
+      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Invalid token.' });
       return;
     }
 
@@ -192,7 +189,7 @@ const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): 
     };
 
     if (!id || !email || !role) {
-      res.status(401).json({ message: 'Invalid token payload.' });
+      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Invalid token payload.' });
       return;
     }
 
@@ -203,11 +200,11 @@ const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): 
     next();
   } catch (error: any) {
     if (error.name === 'TokenExpiredError') {
-      res.status(401).json({ message: 'Token expired. Please login again.' });
+      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Token expired. Please login again.' });
       return;
     }
 
-    res.status(401).json({ message: 'Authentication failed.' });
+    res.status(StatusCode.UNAUTHORIZED).json({ message: 'Authentication failed.' });
   }
 };
 
@@ -217,7 +214,7 @@ const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): 
 export const verifyRole = (allowedRoles: ('carOwner' | 'customer' | 'admin')[]) => {
   return (req: CustomRequest, res: Response, next: NextFunction): void => {
     if (!req.role || !allowedRoles.includes(req.role)) {
-      res.status(403).json({ message: 'Forbidden: Access denied.' });
+      res.status(StatusCode.FORBIDDEN).json({ message: 'Forbidden: Access denied.' });
       return;
     }
     next();
@@ -236,7 +233,7 @@ export const checkBlocked = async (
     const { userId, role } = req;
 
     if (!userId || !role) {
-      res.status(401).json({ message: 'Unauthorized request.' });
+      res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized request.' });
       return;
     }
 
@@ -252,12 +249,12 @@ export const checkBlocked = async (
         : await CarOwner.findById(userId).lean();
 
     if (!user) {
-      res.status(404).json({ message: 'User not found.' });
+      res.status(StatusCode.NOT_FOUND).json({ message: 'User not found.' });
       return;
     }
 
     if (user.blockStatus === 1) {
-      res.status(403).json({
+      res.status(StatusCode.FORBIDDEN).json({
         message: 'Your account is blocked. Please contact support.',
       });
       return;
@@ -266,7 +263,7 @@ export const checkBlocked = async (
     next();
   } catch (error) {
     console.error('Blocked user check failed:', error);
-    res.status(500).json({ message: 'Internal server error.' });
+    res.status(StatusCode.BAD_REQUEST).json({ message: 'Internal server error.' });
   }
 };
 

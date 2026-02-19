@@ -243,7 +243,7 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     const { transactionId, paymentMethod } = req.body; // 'wallet' or 'stripe'
 
   if (!transactionId || !paymentMethod) {
-   res.status(400).json({ success: false, message: 'Missing transactionId or paymentMethod' });
+   res.status(StatusCode.BAD_REQUEST).json({ success: false, message: 'Missing transactionId or paymentMethod' });
    return
   }
 
@@ -331,7 +331,7 @@ async getBookingById(req: Request, res: Response) : Promise<void>{
 
   if (!booking) {
     console.log("error occured")
-res.status(404).json({ message: "Booking not found" });
+res.status(StatusCode.NOT_FOUND).json({ message: "Booking not found" });
 return
   }
 
@@ -351,7 +351,7 @@ async requestPickupOtp(req: CustomRequest, res: Response):Promise<void> {
 
   if (!booking) {
     console.log("error")
-    res.status(404).json({ message: "Booking not found" });
+    res.status(StatusCode.NOT_FOUND).json({ message: "Booking not found" });
      return
   }
 
@@ -389,7 +389,7 @@ async verifyPickupOtp(req: CustomRequest, res: Response):Promise<void> {
 
   if (!booking || !booking.pickupOtp) {
     console.log("error ....", booking.pickupOtp)
-  res.status(400).json({ message: "Invalid request" });
+  res.status(StatusCode.BAD_REQUEST).json({ message: "Invalid request" });
    return
   }
 
@@ -403,7 +403,7 @@ async verifyPickupOtp(req: CustomRequest, res: Response):Promise<void> {
     booking.pickupOtpExpiresAt < new Date()
   ) {
     console.log("error in otp")
-    res.status(400).json({ message: "Invalid or expired OTP" });
+    res.status(StatusCode.BAD_REQUEST).json({ message: "Invalid or expired OTP" });
      return
   }
 
@@ -515,17 +515,17 @@ async payWithWallet(req: CustomRequest, res: Response):Promise<void> {
   const booking=await Booking.findOne({_id:bookingId})
   if (!wallet) {
     console.log("show wallet no")
-    res.status(404).json({ message: 'Wallet not found' });
+    res.status(StatusCode.NOT_FOUND).json({ message: 'Wallet not found' });
     return
   }
   if (!booking) {
     // console.log("show wallet no")
-    res.status(404).json({ message: 'booking not found' });
+    res.status(StatusCode.NOT_FOUND).json({ message: 'booking not found' });
     return
   }
 
   if (wallet.balance < amount) {
-    res.status(400).json({ message: 'Insufficient wallet balance' });
+    res.status(StatusCode.BAD_REQUEST).json({ message: 'Insufficient wallet balance' });
     return
   }
    if (!booking.bookingId) {
@@ -571,7 +571,7 @@ async getWalletBalance(req: CustomRequest, res: Response):Promise<void> {
 
   if (!wallet) {
     console.log("no wallet")
-    res.status(404).json({ message: 'Wallet not found' });
+    res.status(StatusCode.NOT_FOUND).json({ message: 'Wallet not found' });
     return
   }
   console.log(wallet.balance)
