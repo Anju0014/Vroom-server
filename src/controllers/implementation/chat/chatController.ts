@@ -26,14 +26,42 @@ class ChatController implements IChatController {
   }
 
   async getOwnerChats(req: CustomRequest, res: Response) {
+    console.log("reached at ownerchats")
     const ownerId = req.userId;
     if (!ownerId) {
+      logger.warn('missing');
+      res.status(StatusCode.UNAUTHORIZED).json({
+       success: false,
+       message: 'Unauthorized',
+     
+      })
+       return
+    }
+
+    try {
+      const chats = await this._chatService.fetchOwnerChats(ownerId);
+      logger.info('ChatService', chats);
+      res.status(StatusCode.OK).json(chats);
+    } catch (error) {
+      this.handleError(res, error, StatusCode.BAD_REQUEST);
+    }
+  }
+
+
+    async getCustomerChats(req: CustomRequest, res: Response) {
+    const customerId = req.userId;
+    if (!customerId) {
+         res.status(StatusCode.UNAUTHORIZED).json({
+       success: false,
+       message: 'Unauthorized',
+     
+      })
       logger.warn('missing');
       return;
     }
 
     try {
-      const chats = await this._chatService.fetchOwnerChats(ownerId);
+      const chats = await this._chatService.fetchCustomerChats(customerId);
       logger.info('ChatService', chats);
       res.status(StatusCode.OK).json(chats);
     } catch (error) {
