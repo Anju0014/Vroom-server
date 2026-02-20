@@ -203,6 +203,21 @@ class AdminOwnerController implements IAdminOwnerController {
     }
   }
 
+    async getStats(req: Request, res: Response): Promise<void> {
+    try {
+      const stats= await this._adminOwnerService.getAdminStats();
+      console.log("stats",stats)
+      res.status(StatusCode.OK).json({
+        success: true,
+        message: MESSAGES.SUCCESS.STATS_RETRIEVED ?? 'Vroom stats retrieved successfully',
+        data:stats
+      });
+    } catch (error) {
+      this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+
   private handleError(
     res: Response,
     error: unknown,

@@ -22,6 +22,8 @@ export const MESSAGES = {
     CAR_DELETED: 'Car Deleted Successfully',
     CUSTOMERS_FETCHED: 'Customers fetched successfully',
     COMPLETED_REGISTRATION_FORM: 'Completed Registration Form',
+    STATS_RETRIEVED:'Vroom Stats Retrieved Succcessfully',
+    
   },
   ERROR: {
     MISSING_FIELDS: 'Required fields are missing',

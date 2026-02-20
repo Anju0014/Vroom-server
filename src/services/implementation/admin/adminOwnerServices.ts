@@ -24,6 +24,7 @@ import { AdminOwnerMapper } from '../../../mappers/adminOwner.mapper';
 import logger from '../../../utils/logger';
 import { IBooking } from '../../../models/booking/bookingModel';
 import { ICarPopulated } from '@models/car/carTypesModel';
+import { Stats } from '@app-types/stats';
 
 class AdminOwnerService implements IAdminOwnerService {
   private _adminOwnerRepository: IAdminOwnerRepository;
@@ -186,6 +187,30 @@ class AdminOwnerService implements IAdminOwnerService {
     // return AdminOwnerMapper.toCarVerifyDTO(updatedCar);
     return updatedCar;
   }
+
+ async getAdminStats(): Promise<Stats> {
+  const [
+    totalCars,
+    totalCustomers,
+    totalCarOwners,
+    totalBookings,
+    activeRentals,
+  ] = await Promise.all([
+    this._adminOwnerRepository.countCars(),
+    this._adminOwnerRepository.countCustomers(),
+    this._adminOwnerRepository.countOwners(),
+    this._adminOwnerRepository.countBookings(),
+    this._adminOwnerRepository.countActiveBookings()
+  ]);
+
+  return {
+    totalCars,
+    totalCustomers,
+    totalCarOwners,
+    totalBookings,
+    activeRentals,
+  };
+}
 }
 
 export default AdminOwnerService;

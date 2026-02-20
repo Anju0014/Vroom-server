@@ -8,6 +8,7 @@ import { PipelineStage } from 'mongoose';
 import { buildSearchQuery } from '@utils/queryUtils';
 import logger from '@utils/logger';
 import { ICarPopulated } from '@models/car/carTypesModel';
+import { Customer } from '@models/customer/customerModel';
 
 class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwnerRepository {
   constructor() {
@@ -265,5 +266,48 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
   async findCarById(carId: string): Promise<ICar | null> {
     return Car.findById(carId);
   }
+  
+
+   async countCustomers(): Promise<number> {
+    return Customer.countDocuments({
+      processStatus: 2,
+      verifyStatus: 1,
+    });
+  }
+
+
+  async countOwners(): Promise<number> {
+    return CarOwner.countDocuments({
+      processStatus: 2,
+      verifyStatus: 1,
+    });
+  }
+
+
+  async countCars(): Promise<number> {
+    return Car.countDocuments({
+      verifyStatus: 1,
+      isDeleted: false,
+      available: true,
+    });
+  }
+
+
+  async countBookings(): Promise<number> {
+    return Booking.countDocuments({
+      status: { $in: ['confirmed', 'cancelled', 'completed', 'active'] },
+    });
+  }
+
+async countActiveBookings(): Promise<number> {
+  const today = new Date();
+
+  return Booking.countDocuments({
+    status: 'confirmed',
+    startDate: { $lte: today },
+    endDate: { $gte: today },
+  });
+}
+
 }
 export default AdminOwnerRepository;
