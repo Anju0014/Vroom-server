@@ -132,4 +132,8 @@ carOwnerRouter.patch('/bookings/:bookingId/markCarReturned',authMiddleware,(req,
   carOwnerBookingController.markCarReturned(req, res)
 );
 
+carOwnerRouter.get('/getStats',authMiddleware,(req,res)=>{
+  carOwnerBookingController.getOwnerStats(req, res)
+})
+
 export default carOwnerRouter;

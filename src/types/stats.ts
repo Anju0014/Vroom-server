@@ -1,7 +1,7 @@
 export interface Stats {
   totalCars: number;
-  totalCustomers: number;
-  totalCarOwners: number;
+  totalCustomers?: number;
+  totalCarOwners?: number;
   totalBookings: number;
   activeRentals:number;
 

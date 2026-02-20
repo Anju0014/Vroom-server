@@ -1,3 +1,4 @@
+import { Stats } from '@app-types/stats';
 import { IBooking } from '@models/booking/bookingModel';
 
 export interface ICarOwnerBookingService {
@@ -12,5 +13,6 @@ export interface ICarOwnerBookingService {
    markCarReceived(
   bookingId: string,
   // carOwnerId: string
-): Promise<IBooking>
+): Promise<IBooking>;
+getOwnerStats(carOwnerId:string):Promise<Stats>;
 }

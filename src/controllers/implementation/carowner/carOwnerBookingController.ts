@@ -148,6 +148,27 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
   
     }
 
+    async getOwnerStats(req: CustomRequest, res: Response): Promise<void> {
+        try {
+          const carOwnerId = req.userId;
+      if (!carOwnerId) {
+        res
+          .status(StatusCode.NOT_FOUND)
+          .json({ success: false, message: MESSAGES.ERROR.NO_OWNER_ID_FOUND });
+        return;
+      }
+          const stats= await this._ownerBookingService.getOwnerStats(carOwnerId);
+          console.log("stats",stats)
+          res.status(StatusCode.OK).json({
+            success: true,
+            message: MESSAGES.SUCCESS.STATS_RETRIEVED ?? 'Vroom stats retrieved successfully',
+            data:stats
+          });
+        } catch (error) {
+          this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
+        }
+      }
+
 
    
 

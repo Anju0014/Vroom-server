@@ -3,6 +3,7 @@ import { ICarOwnerBookingService } from '@services/interfaces/carOwner/ICarOwner
 import ICarOwnerBookingRepository from '@repositories/interfaces/carOwner/ICarOwnerBookingRepository';
 
 import { IBooking } from '@models/booking/bookingModel';
+import { Stats } from '@app-types/stats';
 
 class CarOwnerBookingService implements ICarOwnerBookingService {
   private _ownersBookingRepository: ICarOwnerBookingRepository;
@@ -83,6 +84,25 @@ class CarOwnerBookingService implements ICarOwnerBookingService {
 
   return booking;
 }
+
+ async getOwnerStats(carOwnerId:string): Promise<Stats> {
+  const [
+    totalCars,
+    totalBookings,
+    activeRentals,
+  ] = await Promise.all([
+    this._ownersBookingRepository.countCars(carOwnerId),
+    this._ownersBookingRepository.countBookings(carOwnerId),
+    this._ownersBookingRepository.countActiveBookings(carOwnerId)
+  ]);
+
+  return {
+    totalCars,
+    totalBookings,
+    activeRentals,
+  };
+}
+
 
 }
 export default CarOwnerBookingService;

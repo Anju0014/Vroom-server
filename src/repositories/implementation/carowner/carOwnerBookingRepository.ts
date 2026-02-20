@@ -138,5 +138,33 @@ async findWalletByUserId(userId: string): Promise<IWallet | null> {
     return Wallet.findOneAndUpdate({ userId: wallet.userId }, wallet, { new: true });
   }
 
+  async countCars(carOwnerId:string): Promise<number> {
+    return Car.countDocuments({
+      owner:carOwnerId,
+      verifyStatus: 1,
+      isDeleted: false,
+      available: true,
+    });
+  }
+
+
+  async countBookings(carOwnerId:string): Promise<number> {
+    return Booking.countDocuments({
+      carOwnerId,
+      status: { $in: ['confirmed', 'cancelled', 'completed', 'active'] },
+    });
+  }
+
+async countActiveBookings(carOwnerId:string): Promise<number> {
+  const today = new Date();
+
+  return Booking.countDocuments({
+    carOwnerId,
+    status: 'confirmed',
+    startDate: { $lte: today },
+    endDate: { $gte: today },
+  });
+}
+
 }
 export default CarOwnerBookingRepository;
