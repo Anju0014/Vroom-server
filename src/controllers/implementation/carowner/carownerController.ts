@@ -82,7 +82,8 @@ class CarOwnerController implements ICarOwnerController {
       if (!carOwner) {
         res.status(StatusCode.NOT_FOUND).json({
           success: false,
-        message: MESSAGES.ERROR.OWNER_NOT_FOUND});
+          message: MESSAGES.ERROR.OWNER_NOT_FOUND,
+        });
         return;
       }
       res.status(StatusCode.OK).json({
@@ -114,7 +115,6 @@ class CarOwnerController implements ICarOwnerController {
       res.cookie('accessToken', accessToken, getCookieOptions(false));
       res.status(StatusCode.OK).json({ success: true, accessToken });
     } catch (error) {
-
       this.handleError(res, error, StatusCode.BAD_REQUEST);
     }
   }
@@ -132,11 +132,11 @@ class CarOwnerController implements ICarOwnerController {
       }
 
       const completeOwner = await this._carOwnerService.completeRegister(carOwnerId, req.body);
-      
+
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.COMPLETED_REGISTRATION_FORM,
-        completeOwner,//carOwnerMapper.ToDtoProfile
+        completeOwner, //carOwnerMapper.ToDtoProfile
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);
@@ -177,7 +177,7 @@ class CarOwnerController implements ICarOwnerController {
 
       res.status(StatusCode.OK).json({
         success: true,
-        message: MESSAGES.SUCCESS.PASSWORD_RESET_SUCCESSFULLY
+        message: MESSAGES.SUCCESS.PASSWORD_RESET_SUCCESSFULLY,
       });
     } catch (error) {
       logger.error('Reset Password Error:', error);
@@ -263,8 +263,8 @@ class CarOwnerController implements ICarOwnerController {
       //   sameSite: 'strict',
       //   maxAge: 7 * 24 * 60 * 60 * 1000,
       // });
-        res.cookie('refreshToken', refreshToken, getCookieOptions(true));
-        res.cookie('accessToken', accessToken, getCookieOptions(false));
+      res.cookie('refreshToken', refreshToken, getCookieOptions(true));
+      res.cookie('accessToken', accessToken, getCookieOptions(false));
 
       if (!carOwner) {
         res.status(StatusCode.NOT_FOUND).json({
@@ -305,7 +305,7 @@ class CarOwnerController implements ICarOwnerController {
         });
         return;
       }
-      console.log(ownerProfile)
+      console.log(ownerProfile);
       res.status(StatusCode.OK).json({
         success: true,
         carOwner: CarOwnerMapper.toDTOProfile(ownerProfile),
@@ -353,8 +353,6 @@ class CarOwnerController implements ICarOwnerController {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
     }
   }
-
-  
 
   async getBlockStatus(req: Request, res: Response): Promise<void> {
     try {

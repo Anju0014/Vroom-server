@@ -46,7 +46,6 @@ class AdminController implements IAdminController {
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
 
-    
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,

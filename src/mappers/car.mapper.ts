@@ -55,44 +55,43 @@ export class CarMapper {
     };
   }
   static toCarDTO(car: ICar): CarDTO {
-  return {
-    id: car._id.toString(),
+    return {
+      id: car._id.toString(),
 
-    carName: car.carName,
-    brand: car.brand,
-    year: car.year ? Number(car.year) : undefined,
-    fuelType: car.fuelType,
-    carType: car.carType,
+      carName: car.carName,
+      brand: car.brand,
+      year: car.year ? Number(car.year) : undefined,
+      fuelType: car.fuelType,
+      carType: car.carType,
 
-    rcBookNo: car.rcBookNo,
-    expectedWage: car.expectedWage,
+      rcBookNo: car.rcBookNo,
+      expectedWage: car.expectedWage,
 
-    verifyStatus: car.verifyStatus,
-    blockStatus: car.blockStatus,
-    available: car.available ?? true,
-    isDeleted: car.isDeleted ?? false,
+      verifyStatus: car.verifyStatus,
+      blockStatus: car.blockStatus,
+      available: car.available ?? true,
+      isDeleted: car.isDeleted ?? false,
 
-    location: {
-      address: car.location.address,
-      landmark: car.location.landmark,
-      coordinates: car.location.coordinates.coordinates as [number, number],
-    },
+      location: {
+        address: car.location.address,
+        landmark: car.location.landmark,
+        coordinates: car.location.coordinates.coordinates as [number, number],
+      },
 
-    images: car.images ?? [],
-    videos: car.videos ?? [],
+      images: car.images ?? [],
+      videos: car.videos ?? [],
 
-    rcBookProof: car.rcBookProof ?? '',
-    insuranceProof: car.insuranceProof ?? '',
+      rcBookProof: car.rcBookProof ?? '',
+      insuranceProof: car.insuranceProof ?? '',
 
-    unavailableDates: car.unavailableDates ?? [],
+      unavailableDates: car.unavailableDates ?? [],
 
-    ownerId: car.owner.toString(),
+      ownerId: car.owner.toString(),
 
-    createdAt: car.createdAt,
-    updatedAt: car.updatedAt,
-  };
-}
-
+      createdAt: car.createdAt,
+      updatedAt: car.updatedAt,
+    };
+  }
 
   // static toCarDTO(car: ICar): CarDTO {
   //   return {

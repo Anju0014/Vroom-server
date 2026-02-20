@@ -9,11 +9,9 @@ const chatRepository = new ChatRepository();
 const chatService = new ChatService(chatRepository);
 const chatController = new ChatController(chatService);
 
-chatRouter.get('/room/:roomId', (req, res) =>
-  chatController.getChatHistory(req, res)
-);
+chatRouter.get('/room/:roomId', (req, res) => chatController.getChatHistory(req, res));
 
-chatRouter.get('/ownerchats', authMiddleware,  (req, res) => chatController.getOwnerChats(req, res));
+chatRouter.get('/ownerchats', authMiddleware, (req, res) => chatController.getOwnerChats(req, res));
 chatRouter.get('/customerchats', authMiddleware, (req, res) =>
   chatController.getCustomerChats(req, res)
 );

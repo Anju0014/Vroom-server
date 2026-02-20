@@ -19,7 +19,7 @@ complaintRouter.get('/', authMiddleware, (req, res) =>
   complaintController.getMyComplaints(req, res)
 );
 
-complaintRouter.get('/admin', authMiddleware,  (req, res) =>
+complaintRouter.get('/admin', authMiddleware, (req, res) =>
   complaintController.getAllComplaints(req, res)
 );
 
@@ -28,4 +28,3 @@ complaintRouter.patch('/admin/:id', authMiddleware, verifyRole(['admin']), (req,
 );
 
 export default complaintRouter;
-

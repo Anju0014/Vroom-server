@@ -6,13 +6,13 @@ export interface ICarOwnerBookingService {
     carOwnerId: string,
     page: number,
     limit: number,
-    search:string,
-    status:string,
+    search: string,
+    status: string
   ): Promise<{ bookings: IBooking[]; total: number }>;
 
-   markCarReceived(
-  bookingId: string,
-  // carOwnerId: string
-): Promise<IBooking>;
-getOwnerStats(carOwnerId:string):Promise<Stats>;
+  markCarReceived(
+    bookingId: string
+    // carOwnerId: string
+  ): Promise<IBooking>;
+  getOwnerStats(carOwnerId: string): Promise<Stats>;
 }

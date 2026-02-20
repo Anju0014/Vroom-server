@@ -12,4 +12,3 @@ export interface UpdateComplaintByAdminDTO {
   priority: 'low' | 'medium' | 'high';
   adminResponse?: string;
 }
-

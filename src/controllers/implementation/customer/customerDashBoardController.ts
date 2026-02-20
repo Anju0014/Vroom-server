@@ -35,13 +35,13 @@ class CustomerDashBoardController implements ICustomerDashBoardController {
       }
       const bookings = await this._customerDashService.getCustomerBookings(userId, page, limit);
       const total = await this._customerDashService.getCustomerBookingCount(userId);
-      console.log(bookings)
+      console.log(bookings);
       const bookingDTOs = CustomerBookingMapper.toDTOList(bookings);
       res.status(StatusCode.OK).json({
         success: true,
         // data: {
-          bookings: bookingDTOs,
-          total,
+        bookings: bookingDTOs,
+        total,
         // },
       });
       return;

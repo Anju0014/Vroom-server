@@ -145,10 +145,6 @@
 //   }
 // };
 
-
-
-
-
 import { Request, Response, NextFunction } from 'express';
 import JwtUtils from '../utils/jwtUtils';
 import { Customer } from '../models/customer/customerModel';
@@ -162,12 +158,12 @@ export interface CustomRequest extends Request {
 }
 const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction): void => {
   try {
-   console.log('Auth Header:', req.header('Authorization'));
+    console.log('Auth Header:', req.header('Authorization'));
 
     const authHeader = req.header('Authorization');
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      console.log("authheader",authHeader)
+      console.log('authheader', authHeader);
       res.status(StatusCode.UNAUTHORIZED).json({ message: 'Unauthorized. Token missing.' });
       return;
     }

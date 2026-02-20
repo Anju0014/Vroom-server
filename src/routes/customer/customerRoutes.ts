@@ -31,7 +31,8 @@ const customerCarAndBookingService = new CustomerCarAndBookingService(
   notificationService
 );
 const customerCarAndBookingController = new CustomerCarAndBookingController(
-  customerCarAndBookingService,customerCarAndBookingRepository
+  customerCarAndBookingService,
+  customerCarAndBookingRepository
 );
 
 const customerDashBoardRepository = new CustomerDashBoardRepository();
@@ -129,22 +130,31 @@ customerRouter.post(`/tracking/update`, (req, res) =>
   customerCarAndBookingController.updateCarTracking(req, res)
 );
 
+customerRouter.get(`/bookings/:bookingId`, (req, res) =>
+  customerCarAndBookingController.getBookingById(req, res)
+);
+customerRouter.post(`/bookings/:bookingId/request-pickup-otp`, authMiddleware, (req, res) =>
+  customerCarAndBookingController.requestPickupOtp(req, res)
+);
+customerRouter.post(`/bookings/:bookingId/verify-pickup-otp`, authMiddleware, (req, res) =>
+  customerCarAndBookingController.verifyPickupOtp(req, res)
+);
 
-customerRouter.get(`/bookings/:bookingId`,(req, res) => customerCarAndBookingController.getBookingById(req, res));
-customerRouter.post(`/bookings/:bookingId/request-pickup-otp`,authMiddleware,(req, res) => customerCarAndBookingController.requestPickupOtp(req, res));
-customerRouter.post(`/bookings/:bookingId/verify-pickup-otp`,authMiddleware,(req, res) => customerCarAndBookingController.verifyPickupOtp(req, res));
-
-customerRouter.get("/bookings/getBalance",authMiddleware,(req, res) =>{
-  console.log(" Wallet balance endpoint hit!"); 
-  customerCarAndBookingController.getWalletBalance(req, res)
+customerRouter.get('/bookings/getBalance', authMiddleware, (req, res) => {
+  console.log(' Wallet balance endpoint hit!');
+  customerCarAndBookingController.getWalletBalance(req, res);
 });
 
-customerRouter.post(`/bookings/:bookingId/verify-pickup-otp`,authMiddleware,(req, res) => customerCarAndBookingController.verifyPickupOtp(req, res));
+customerRouter.post(`/bookings/:bookingId/verify-pickup-otp`, authMiddleware, (req, res) =>
+  customerCarAndBookingController.verifyPickupOtp(req, res)
+);
 
-customerRouter.get("/test",authMiddleware,(req, res) =>{
-  console.log(" Wallet balance endpoint hit!"); 
-   customerCarAndBookingController.getWalletBalance(req, res)
+customerRouter.get('/test', authMiddleware, (req, res) => {
+  console.log(' Wallet balance endpoint hit!');
+  customerCarAndBookingController.getWalletBalance(req, res);
 });
-customerRouter.post(`/bookings/payWithWalletBalance`,authMiddleware,(req, res) => customerCarAndBookingController.payWithWallet(req, res));
+customerRouter.post(`/bookings/payWithWalletBalance`, authMiddleware, (req, res) =>
+  customerCarAndBookingController.payWithWallet(req, res)
+);
 
 export default customerRouter;

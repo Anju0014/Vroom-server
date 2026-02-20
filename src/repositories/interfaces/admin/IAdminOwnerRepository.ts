@@ -30,8 +30,8 @@ interface IAdminOwnerRepository {
   ): Promise<{ bookings: IBooking[]; total: number }>;
   countCustomers(): Promise<number>;
   countOwners(): Promise<number>;
-  countCars(): Promise<number> 
-  countBookings(): Promise<number> 
-  countActiveBookings(): Promise<number>
+  countCars(): Promise<number>;
+  countBookings(): Promise<number>;
+  countActiveBookings(): Promise<number>;
 }
 export default IAdminOwnerRepository;

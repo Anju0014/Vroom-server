@@ -1,4 +1,3 @@
-
 import { Complaint, IComplaint } from '@models/complaint/complaintModel';
 import IComplaintRepository from '@repositories/interfaces/complaint/IComplaintRepository';
 
@@ -20,36 +19,34 @@ class ComplaintRepository implements IComplaintRepository {
   // }
 
   async findAll(
-  page: number,
-  limit: number,
-  search?: string
-): Promise<{ complaints: IComplaint[]; total: number }> {
+    page: number,
+    limit: number,
+    search?: string
+  ): Promise<{ complaints: IComplaint[]; total: number }> {
+    const query: any = {};
 
-  const query: any = {};
+    if (search && search.trim()) {
+      const regex = new RegExp(search.trim(), 'i');
 
-  if (search && search.trim()) {
-    const regex = new RegExp(search.trim(), "i");
+      query.$or = [
+        { title: regex },
+        { description: regex },
+        { raisedByName: regex },
+        { raisedByEmail: regex },
+        { raisedByPhone: regex },
+      ];
+    }
 
-    query.$or = [
-      { title: regex },
-      { description: regex },
-      { raisedByName: regex },
-      { raisedByEmail: regex },
-      { raisedByPhone: regex },
-    ];
+    const total = await Complaint.countDocuments(query);
+
+    const complaints = await Complaint.find(query)
+      .populate('raisedBy', 'fullName email phoneNumber')
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit);
+
+    return { complaints, total };
   }
-
-  const total = await Complaint.countDocuments(query);
-
-  const complaints = await Complaint.find(query)
-    .populate("raisedBy", "fullName email phoneNumber")
-    .sort({ createdAt: -1 })
-    .skip((page - 1) * limit)
-    .limit(limit);
-
-  return { complaints, total };
-}
-
 
   async findById(id: string): Promise<IComplaint | null> {
     return await Complaint.findById(id);

@@ -10,23 +10,22 @@ export interface CustomerDTO {
   verifyStatus: number;
   blockStatus: number;
   idVerified: boolean;
-  idProof:string;
+  idProof: string;
   profileImage?: string;
-  role:string;
+  role: string;
   createdAt?: Date;
   address?: IAddress;
 }
 
 export interface CustomerProfileUpdateDTO {
-  id: string
-  fullName: string,
-  email: string,
-  phoneNumber?: string,
-  isVerified: boolean,
-  profileImage: string,
-  role:string,
-  address?:IAddress
-       
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber?: string;
+  isVerified: boolean;
+  profileImage: string;
+  role: string;
+  address?: IAddress;
 }
 
 // export interface CustomerIdProofDTO{

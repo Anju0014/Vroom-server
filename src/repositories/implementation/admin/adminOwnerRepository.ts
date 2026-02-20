@@ -266,15 +266,13 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
   async findCarById(carId: string): Promise<ICar | null> {
     return Car.findById(carId);
   }
-  
 
-   async countCustomers(): Promise<number> {
+  async countCustomers(): Promise<number> {
     return Customer.countDocuments({
       processStatus: 2,
       verifyStatus: 1,
     });
   }
-
 
   async countOwners(): Promise<number> {
     return CarOwner.countDocuments({
@@ -282,7 +280,6 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
       verifyStatus: 1,
     });
   }
-
 
   async countCars(): Promise<number> {
     return Car.countDocuments({
@@ -292,22 +289,20 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
     });
   }
 
-
   async countBookings(): Promise<number> {
     return Booking.countDocuments({
       status: { $in: ['confirmed', 'cancelled', 'completed', 'active'] },
     });
   }
 
-async countActiveBookings(): Promise<number> {
-  const today = new Date();
+  async countActiveBookings(): Promise<number> {
+    const today = new Date();
 
-  return Booking.countDocuments({
-    status: 'confirmed',
-    startDate: { $lte: today },
-    endDate: { $gte: today },
-  });
-}
-
+    return Booking.countDocuments({
+      status: 'confirmed',
+      startDate: { $lte: today },
+      endDate: { $gte: today },
+    });
+  }
 }
 export default AdminOwnerRepository;

@@ -33,7 +33,7 @@ interface IBooking extends Document<Types.ObjectId> {
   pickupVerified: boolean;
   pickupOtpAttempts: number;
   isCarReturned: boolean;
-  }
+}
 
 const BookingSchema = new Schema<IBooking>(
   {
@@ -46,7 +46,7 @@ const BookingSchema = new Schema<IBooking>(
     totalPrice: { type: Number, required: true },
     status: {
       type: String,
-      enum: ['confirmed', 'pending', 'cancelled', 'failed', 'agreementAccepted','completed'],
+      enum: ['confirmed', 'pending', 'cancelled', 'failed', 'agreementAccepted', 'completed'],
       default: 'pending',
     },
     transactionId: { type: String, default: null },
@@ -65,12 +65,12 @@ const BookingSchema = new Schema<IBooking>(
       lng: { type: Number },
     },
     lockedUntil: { type: Date },
-    pickupOtp: {type:String},
-    pickupOtpExpiresAt: {type:Date},
-    pickupOtpRequestedAt: {type:Date},
-    pickupVerified: {type:Boolean,default:false},
-    pickupOtpAttempts: {type:Number},
-    isCarReturned: {type: Boolean,default: false},
+    pickupOtp: { type: String },
+    pickupOtpExpiresAt: { type: Date },
+    pickupOtpRequestedAt: { type: Date },
+    pickupVerified: { type: Boolean, default: false },
+    pickupOtpAttempts: { type: Number },
+    isCarReturned: { type: Boolean, default: false },
   },
   {
     timestamps: true,

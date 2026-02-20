@@ -6,4 +6,3 @@ export interface IChatService {
   fetchOwnerChats(ownerId: string): Promise<IChatMessage[]>;
   fetchCustomerChats(customerId: string): Promise<IChatMessage[]>;
 }
-

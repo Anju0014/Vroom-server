@@ -68,11 +68,10 @@ export async function toBookingDTO(booking: any): Promise<BookingDTO> {
 
     createdAt: booking.createdAt,
     updatedAt: booking.updatedAt,
-    isCarReturned:booking.isCarReturned,
+    isCarReturned: booking.isCarReturned,
   };
 }
 
 export async function toBookingDTOs(bookings: IBooking[]): Promise<BookingDTO[]> {
   return Promise.all(bookings.map((b) => toBookingDTO(b)));
 }
-

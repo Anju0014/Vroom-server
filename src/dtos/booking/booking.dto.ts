@@ -36,11 +36,10 @@ export interface BookingDTO {
   endDate: Date;
   totalPrice: number;
   status: string;
-  isCarReturned?:boolean;
+  isCarReturned?: boolean;
 
   receiptUrl?: string;
 
   createdAt: Date;
   updatedAt: Date;
 }
-

@@ -1,7 +1,4 @@
-import {
-  CreateComplaintDTO,
-  UpdateComplaintByAdminDTO,
-} from '@dtos/complaint/complaint.dto';
+import { CreateComplaintDTO, UpdateComplaintByAdminDTO } from '@dtos/complaint/complaint.dto';
 
 import IComplaintRepository from '@repositories/interfaces/complaint/IComplaintRepository';
 import IComplaintService from '@services/interfaces/complaint/IComplaintServices';
@@ -72,90 +69,84 @@ class ComplaintService implements IComplaintService {
   // }
 
   async getAllComplaints(
-  page: number,
-  limit: number,
-  search: string
-): Promise<{ complaints: ComplaintAdminResponseDTO[]; total: number }> {
+    page: number,
+    limit: number,
+    search: string
+  ): Promise<{ complaints: ComplaintAdminResponseDTO[]; total: number }> {
+    const { complaints, total } = await this._complaintRepository.findAll(page, limit, search);
 
-  const { complaints, total } =
-    await this._complaintRepository.findAll(page, limit, search);
+    // 🔹 Collect IDs
+    const customerIds = complaints
+      .filter((c) => c.raisedByRole === 'customer')
+      .map((c) => c.raisedBy);
 
-  // 🔹 Collect IDs
-  const customerIds = complaints
-    .filter(c => c.raisedByRole === "customer")
-    .map(c => c.raisedBy);
+    const carOwnerIds = complaints
+      .filter((c) => c.raisedByRole === 'carOwner')
+      .map((c) => c.raisedBy);
 
-  const carOwnerIds = complaints
-    .filter(c => c.raisedByRole === "carOwner")
-    .map(c => c.raisedBy);
+    // 🔹 Fetch users in parallel
+    const [customers, carOwners] = await Promise.all([
+      Customer.find({ _id: { $in: customerIds } })
+        .select('fullName email phoneNumber')
+        .lean(),
+      CarOwner.find({ _id: { $in: carOwnerIds } })
+        .select('fullName email phoneNumber')
+        .lean(),
+    ]);
 
-  // 🔹 Fetch users in parallel
-  const [customers, carOwners] = await Promise.all([
-    Customer.find({ _id: { $in: customerIds } })
-      .select("fullName email phoneNumber")
-      .lean(),
-    CarOwner.find({ _id: { $in: carOwnerIds } })
-      .select("fullName email phoneNumber")
-      .lean(),
-  ]);
+    // 🔹 Create lookup maps
+    const customerMap = new Map(customers.map((c) => [c._id.toString(), c]));
 
-  // 🔹 Create lookup maps
-  const customerMap = new Map(
-    customers.map(c => [c._id.toString(), c])
-  );
+    const carOwnerMap = new Map(carOwners.map((o) => [o._id.toString(), o]));
 
-  const carOwnerMap = new Map(
-    carOwners.map(o => [o._id.toString(), o])
-  );
+    // 🔹 Build response DTO
+    const response = complaints.map((c) => {
+      let raisedByUser: RaisedByUserDTO | null = null;
 
-  // 🔹 Build response DTO
-  const response = complaints.map((c) => {
-    let raisedByUser: RaisedByUserDTO | null = null;
-
-    if (c.raisedByRole === "customer") {
-      const customer = customerMap.get(c.raisedBy.toString());
-      if (customer) {
-        raisedByUser = {
-          _id: customer._id.toString(),
-          fullName: customer.fullName,
-          email: customer.email,
-          phoneNumber: customer.phoneNumber,
-          role: "customer",
-        };
+      if (c.raisedByRole === 'customer') {
+        const customer = customerMap.get(c.raisedBy.toString());
+        if (customer) {
+          raisedByUser = {
+            _id: customer._id.toString(),
+            fullName: customer.fullName,
+            email: customer.email,
+            phoneNumber: customer.phoneNumber,
+            role: 'customer',
+          };
+        }
       }
-    }
 
-    if (c.raisedByRole === "carOwner") {
-      const owner = carOwnerMap.get(c.raisedBy.toString());
-      if (owner) {
-        raisedByUser = {
-          _id: owner._id.toString(),
-          fullName: owner.fullName,
-          email: owner.email,
-          phoneNumber: owner.phoneNumber,
-          role: "carOwner",
-        };
+      if (c.raisedByRole === 'carOwner') {
+        const owner = carOwnerMap.get(c.raisedBy.toString());
+        if (owner) {
+          raisedByUser = {
+            _id: owner._id.toString(),
+            fullName: owner.fullName,
+            email: owner.email,
+            phoneNumber: owner.phoneNumber,
+            role: 'carOwner',
+          };
+        }
       }
-    }
 
-    return {
-      _id: c._id.toString(),
-      bookingId: c.bookingId,
-      title: c.title,
-      description: c.description,
-      category: c.category,
-      status: c.status,
-      priority: c.priority,
-      adminResponse: c.adminResponse,
-      resolvedAt: c.resolvedAt,
-      createdAt: c.createdAt,
-      raisedByRole: c.raisedByRole,
-      raisedByUser,
-    };
-  });
+      return {
+        _id: c._id.toString(),
+        bookingId: c.bookingId,
+        title: c.title,
+        description: c.description,
+        category: c.category,
+        status: c.status,
+        priority: c.priority,
+        adminResponse: c.adminResponse,
+        resolvedAt: c.resolvedAt,
+        createdAt: c.createdAt,
+        raisedByRole: c.raisedByRole,
+        raisedByUser,
+      };
+    });
 
-  return { complaints: response, total };
-}
+    return { complaints: response, total };
+  }
 
   // async getAllComplaints(): Promise<ComplaintAdminResponseDTO[]> {
   //   const complaints = await this._complaintRepository.findAll();

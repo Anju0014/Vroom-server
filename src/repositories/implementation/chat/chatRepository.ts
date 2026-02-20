@@ -55,7 +55,7 @@ class ChatRepository extends BaseRepository<IChatMessage> implements IChatReposi
   async getMessagesByRoom(roomId: string): Promise<IChatMessage[]> {
     return await ChatMessage.find({ roomId }).sort({ timestamp: 1 }).limit(50).lean();
   }
- async getActiveChatsByOwner(ownerId: string): Promise<IChatMessage[]> {
+  async getActiveChatsByOwner(ownerId: string): Promise<IChatMessage[]> {
     // Find all messages where owner is a participant
     const messages = await ChatMessage.find({ participants: ownerId })
       .sort({ timestamp: 1 })
@@ -73,15 +73,15 @@ class ChatRepository extends BaseRepository<IChatMessage> implements IChatReposi
   }
 }
 
-  // async getActiveChatsByOwner(ownerId: string): Promise<IChatMessage[]> {
-  //   const bookings = await Booking.find({ carOwnerId: ownerId }).select('bookingId');
-  //   logger.info('bookings', bookings);
-  //   const bookingIds = bookings.map((b) => b.bookingId);
+// async getActiveChatsByOwner(ownerId: string): Promise<IChatMessage[]> {
+//   const bookings = await Booking.find({ carOwnerId: ownerId }).select('bookingId');
+//   logger.info('bookings', bookings);
+//   const bookingIds = bookings.map((b) => b.bookingId);
 
-  //   const chats = await ChatMessage.find({ roomId: { $in: bookingIds } }).sort({ timestamp: 1 });
+//   const chats = await ChatMessage.find({ roomId: { $in: bookingIds } }).sort({ timestamp: 1 });
 
-  //   logger.info('chats', chats);
-  //   return chats;
-  // }
+//   logger.info('chats', chats);
+//   return chats;
+// }
 
 export default ChatRepository;

@@ -1,4 +1,4 @@
-import { Request,Response } from 'express';
+import { Request, Response } from 'express';
 import { CustomRequest } from '@middlewares/authMiddleWare';
 import { MESSAGES } from '@constants/message';
 import { StatusCode } from '@constants/statusCode';
@@ -34,16 +34,16 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
           message: MESSAGES.ERROR.INVALID_PAGE_OR_LIMIT,
         });
       }
-       const search = req.query.search as string|| '';
-        const status = req.query.status as string ||'' ;
+      const search = (req.query.search as string) || '';
+      const status = (req.query.status as string) || '';
       const { bookings, total } = await this._ownerBookingService.getBookingsForCarOwner(
         carOwnerId,
         page,
         limit,
         search,
-        status,
+        status
       );
-      console.log("bookings......",bookings)
+      console.log('bookings......', bookings);
       const bookingDTOs = await toBookingDTOs(bookings);
       const response: OwnerBookingListResponseDTO = {
         bookings: bookingDTOs,
@@ -113,16 +113,16 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
     }
   }
 
-   async markCarReturned(req: Request, res: Response) {
-     try {
-      const{ bookingId } = req.params;
-      console.log(bookingId)
-      if(!bookingId){
-        console.log("error")
-        return
+  async markCarReturned(req: Request, res: Response) {
+    try {
+      const { bookingId } = req.params;
+      console.log(bookingId);
+      if (!bookingId) {
+        console.log('error');
+        return;
       }
-      // const carOwnerId = req.userId; 
-      console.log("reached here*****")
+      // const carOwnerId = req.userId;
+      console.log('reached here*****');
       // if(!carOwnerId){
       //   console.log("owneidmissing")
       //   res.status(StatusCode.NOT_FOUND).json({
@@ -132,46 +132,40 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
       //   return
       // }
 
-      const updatedBooking =
-        await this._ownerBookingService.markCarReceived(
-          bookingId,
-          // carOwnerId
-        );
+      const updatedBooking = await this._ownerBookingService.markCarReceived(
+        bookingId
+        // carOwnerId
+      );
 
       res.status(StatusCode.OK).json({
         success: true,
-        message: "Car marked as received successfully",
+        message: 'Car marked as received successfully',
       });
     } catch (error) {
       this.handleError(res, error);
     }
-  
-    }
+  }
 
-    async getOwnerStats(req: CustomRequest, res: Response): Promise<void> {
-        try {
-          const carOwnerId = req.userId;
+  async getOwnerStats(req: CustomRequest, res: Response): Promise<void> {
+    try {
+      const carOwnerId = req.userId;
       if (!carOwnerId) {
         res
           .status(StatusCode.NOT_FOUND)
           .json({ success: false, message: MESSAGES.ERROR.NO_OWNER_ID_FOUND });
         return;
       }
-          const stats= await this._ownerBookingService.getOwnerStats(carOwnerId);
-          console.log("stats",stats)
-          res.status(StatusCode.OK).json({
-            success: true,
-            message: MESSAGES.SUCCESS.STATS_RETRIEVED ?? 'Vroom stats retrieved successfully',
-            data:stats
-          });
-        } catch (error) {
-          this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
-        }
-      }
-
-
-   
-
+      const stats = await this._ownerBookingService.getOwnerStats(carOwnerId);
+      console.log('stats', stats);
+      res.status(StatusCode.OK).json({
+        success: true,
+        message: MESSAGES.SUCCESS.STATS_RETRIEVED ?? 'Vroom stats retrieved successfully',
+        data: stats,
+      });
+    } catch (error) {
+      this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
+    }
+  }
 
   private handleError(
     res: Response,

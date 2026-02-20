@@ -131,4 +131,4 @@ const CarOwnerSchema = new Schema<ICarOwner>(
 
 const CarOwner = mongoose.model<ICarOwner>('CarOwner', CarOwnerSchema);
 
-export { ICarOwner, CarOwner,IAddress };
+export { ICarOwner, CarOwner, IAddress };

@@ -63,9 +63,9 @@ adminRouter.patch('/cars/verify-status/:carId', (req, res) =>
   adminOwnerController.updateCarVerifyStatus(req, res)
 );
 
-adminRouter.get('/getstats',(req,res)=>{
-  adminOwnerController.getStats(req, res)
-})
+adminRouter.get('/getstats', (req, res) => {
+  adminOwnerController.getStats(req, res);
+});
 
 export default adminRouter;
 

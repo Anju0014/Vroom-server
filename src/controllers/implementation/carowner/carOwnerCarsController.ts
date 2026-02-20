@@ -119,7 +119,7 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
       const cars = await this._ownerscarService.getCarsByOwner(ownerId, page, limit);
       const total = await this._ownerscarService.getCarsCount(ownerId);
 
-      console.log(cars)
+      console.log(cars);
       const carDTOs = CarMapper.toCarDTOs(cars);
       const response: CarListResponseDTO = { cars: carDTOs, total };
 
@@ -151,7 +151,7 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
       }
 
       const bookings = await this._ownerscarService.getBookingsByCarId(carId, ownerId);
-      console.log("bookings....................",bookings)
+      console.log('bookings....................', bookings);
       // const bookingDTOs = CarMapper.toCarBookingDTOs(bookings);
       res.status(StatusCode.OK).json({
         success: true,
@@ -198,7 +198,7 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
         ownerId,
         unavailableDates
       );
-      console.log(car)
+      console.log(car);
       const carResponse = CarMapper.toCarDTO(car);
       res.status(StatusCode.OK).json({
         success: true,
@@ -328,7 +328,7 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
         return;
       }
       const bookingDTOs = CarMapper.toCarBookingDTO(booking);
-      console.log("bokking................", booking)
+      console.log('bokking................', booking);
       // logger.info('booking/ ', booking);
       res.status(StatusCode.OK).json({ success: true, booking: bookingDTOs });
     } catch (error) {

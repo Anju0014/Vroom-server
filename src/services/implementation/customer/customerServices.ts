@@ -239,7 +239,6 @@ class CustomerService implements ICustomerService {
     const hashedPassword = await PasswordUtils.hashPassword(newPassword);
 
     await this._customerRepository.updatePassword(customerId, hashedPassword);
-
   }
 
   async logoutCustomer(refreshToken: string): Promise<void> {

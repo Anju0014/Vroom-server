@@ -76,15 +76,14 @@ class ComplaintController implements IComplaintController {
     const search = (req.query.search as string)?.trim() || '';
     console.log('reached at complaints');
 
-    const{complaints,total} = await this._complaintService
-      .getAllComplaints(
+    const { complaints, total } = await this._complaintService.getAllComplaints(
       page,
       limit,
-      search,
-      )
-      // ();
+      search
+    );
+    // ();
 
-    res.status(StatusCode.OK).json({complaints,total});
+    res.status(StatusCode.OK).json({ complaints, total });
   }
 
   async updateComplaintByAdmin(req: Request, res: Response) {

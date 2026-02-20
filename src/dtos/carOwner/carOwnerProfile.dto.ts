@@ -1,4 +1,4 @@
-import { IAddress } from "@models/carowner/carOwnerModel";
+import { IAddress } from '@models/carowner/carOwnerModel';
 
 export interface CarOwnerProfileDTO {
   id: string;
@@ -29,7 +29,6 @@ export interface UpdateCarOwnerProfileRequestDTO {
   };
 }
 
-
 export interface OwnerProfileDTO {
   id: string;
   fullName: string;
@@ -40,23 +39,22 @@ export interface OwnerProfileDTO {
   processStatus: number;
   verifyStatus: number;
   blockStatus: number;
-  idProof?:string;
+  idProof?: string;
   idVerified?: boolean;
   profileImage?: string;
   rejectionReason?: string;
-  role:string;
+  role: string;
   createdAt?: Date;
   address?: IAddress;
 }
 
 export interface OwnerProfileUpdateDTO {
-  id: string
-  fullName: string,
-  email: string,
-  phoneNumber?: string,
-  isVerified: boolean,
-  profileImage: string,
-  role:string,
-  address?:IAddress
-       
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber?: string;
+  isVerified: boolean;
+  profileImage: string;
+  role: string;
+  address?: IAddress;
 }

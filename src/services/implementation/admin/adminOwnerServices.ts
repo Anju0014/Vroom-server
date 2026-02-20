@@ -188,29 +188,24 @@ class AdminOwnerService implements IAdminOwnerService {
     return updatedCar;
   }
 
- async getAdminStats(): Promise<Stats> {
-  const [
-    totalCars,
-    totalCustomers,
-    totalCarOwners,
-    totalBookings,
-    activeRentals,
-  ] = await Promise.all([
-    this._adminOwnerRepository.countCars(),
-    this._adminOwnerRepository.countCustomers(),
-    this._adminOwnerRepository.countOwners(),
-    this._adminOwnerRepository.countBookings(),
-    this._adminOwnerRepository.countActiveBookings()
-  ]);
+  async getAdminStats(): Promise<Stats> {
+    const [totalCars, totalCustomers, totalCarOwners, totalBookings, activeRentals] =
+      await Promise.all([
+        this._adminOwnerRepository.countCars(),
+        this._adminOwnerRepository.countCustomers(),
+        this._adminOwnerRepository.countOwners(),
+        this._adminOwnerRepository.countBookings(),
+        this._adminOwnerRepository.countActiveBookings(),
+      ]);
 
-  return {
-    totalCars,
-    totalCustomers,
-    totalCarOwners,
-    totalBookings,
-    activeRentals,
-  };
-}
+    return {
+      totalCars,
+      totalCustomers,
+      totalCarOwners,
+      totalBookings,
+      activeRentals,
+    };
+  }
 }
 
 export default AdminOwnerService;

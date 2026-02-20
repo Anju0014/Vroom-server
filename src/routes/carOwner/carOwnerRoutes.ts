@@ -128,12 +128,12 @@ carOwnerRouter.get('/activebooking/:carId', authMiddleware, (req, res) =>
 carOwnerRouter.get('/booking/:bookingId/receipt-url', authMiddleware, (req, res) =>
   carOwnerBookingController.getReceiptUrl(req, res)
 );
-carOwnerRouter.patch('/bookings/:bookingId/markCarReturned',authMiddleware,(req, res) =>
+carOwnerRouter.patch('/bookings/:bookingId/markCarReturned', authMiddleware, (req, res) =>
   carOwnerBookingController.markCarReturned(req, res)
 );
 
-carOwnerRouter.get('/getStats',authMiddleware,(req,res)=>{
-  carOwnerBookingController.getOwnerStats(req, res)
-})
+carOwnerRouter.get('/getStats', authMiddleware, (req, res) => {
+  carOwnerBookingController.getOwnerStats(req, res);
+});
 
 export default carOwnerRouter;

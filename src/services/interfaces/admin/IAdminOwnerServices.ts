@@ -30,5 +30,5 @@ export interface IAdminOwnerService {
   updateOwnerBlockStatus(ownerId: string, newStatus: number): Promise<ICarOwner>;
   updateCarBlockStatus(carId: string, newStatus: number): Promise<ICar>;
   updateCarVerifyStatus(carId: string, verifyDetails: Partial<ICar>): Promise<ICar>;
-  getAdminStats():Promise<Stats>;
+  getAdminStats(): Promise<Stats>;
 }

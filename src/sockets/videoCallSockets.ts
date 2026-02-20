@@ -1,11 +1,8 @@
-
-
 // import { Server, Socket } from 'socket.io';
 
 // export default function videoCallSocket(io: Server) {
 //   io.on('connection', (socket: Socket) => {
 //     console.log('Video socket connected:', socket.id);
-
 
 //     socket.on('join-room', (roomId: string) => {
 //       socket.join(roomId);
@@ -34,7 +31,6 @@
 //   });
 // }
 
-
 import { Server, Socket } from 'socket.io';
 
 export default function videoCallSocket(io: Server) {
@@ -46,19 +42,17 @@ export default function videoCallSocket(io: Server) {
       socket.to(roomId).emit('user-joined');
     });
 
-
-
     socket.on('offer', ({ roomId, offer }) => {
-  socket.to(roomId).emit('offer', { offer });
-});
+      socket.to(roomId).emit('offer', { offer });
+    });
 
-socket.on('answer', ({ roomId, answer }) => {
-  socket.to(roomId).emit('answer', { answer });
-});
+    socket.on('answer', ({ roomId, answer }) => {
+      socket.to(roomId).emit('answer', { answer });
+    });
 
-socket.on('ice-candidate', ({ roomId, candidate }) => {
-  socket.to(roomId).emit('ice-candidate', { candidate });
-});
+    socket.on('ice-candidate', ({ roomId, candidate }) => {
+      socket.to(roomId).emit('ice-candidate', { candidate });
+    });
 
     socket.on('end-call', (roomId: string) => {
       socket.to(roomId).emit('end-call');

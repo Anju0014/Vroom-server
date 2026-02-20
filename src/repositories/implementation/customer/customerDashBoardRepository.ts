@@ -44,7 +44,7 @@ class CustomerDashBoardRepository
       carName: booking.carId.carName,
       brand: booking.carId.brand,
       pickupLocation: booking.carId.location.address,
-      pickupCoordinates:booking.carId.location.coordinates.coordinates,
+      pickupCoordinates: booking.carId.location.coordinates.coordinates,
       carNumber: booking.carId.rcBookNo,
       ownerName: booking.carOwnerId.fullName,
       ownerContact: booking.carOwnerId.phoneNumber,

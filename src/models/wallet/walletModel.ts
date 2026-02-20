@@ -11,7 +11,7 @@ interface IWallet {
 
 interface ITransaction {
   transactionId: string;
-  type: 'refund' | 'payment' | 'cancellation' | 'other'|'credit';
+  type: 'refund' | 'payment' | 'cancellation' | 'other' | 'credit';
   amount: number;
   date: Date;
   description?: string;
@@ -25,7 +25,7 @@ const WalletSchema = new Schema<IWallet>(
     //   required: true,
     //   // unique: true,
     // },
-       userId: {
+    userId: {
       type: Schema.Types.ObjectId,
       required: true,
       refPath: 'userType',
@@ -44,8 +44,6 @@ const WalletSchema = new Schema<IWallet>(
       {
         transactionId: {
           type: String,
-    
-          
         },
         type: {
           type: String, // 'refund', 'payment', 'cancellation', 'other'

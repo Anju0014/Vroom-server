@@ -1,7 +1,4 @@
-import {
-  CreateComplaintDTO,
-  UpdateComplaintByAdminDTO,
-} from '@dtos/complaint/complaint.dto';
+import { CreateComplaintDTO, UpdateComplaintByAdminDTO } from '@dtos/complaint/complaint.dto';
 import { ComplaintAdminResponseDTO } from '@dtos/complaint/complaintAdminResponse.dto';
 
 import { IComplaint } from '@models/complaint/complaintModel';
@@ -16,11 +13,11 @@ interface IComplaintService {
   getMyComplaints(userId: string, role: 'customer' | 'carOwner'): Promise<IComplaint[] | null>;
 
   // getAllComplaints(): Promise<ComplaintAdminResponseDTO[]>;
-getAllComplaints(
-  page: number,
-  limit: number,
-  search: string
-): Promise<{ complaints: ComplaintAdminResponseDTO[]; total: number }>
+  getAllComplaints(
+    page: number,
+    limit: number,
+    search: string
+  ): Promise<{ complaints: ComplaintAdminResponseDTO[]; total: number }>;
 
   updateComplaintByAdmin(
     complaintId: string,

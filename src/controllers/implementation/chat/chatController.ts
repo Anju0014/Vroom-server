@@ -26,16 +26,15 @@ class ChatController implements IChatController {
   }
 
   async getOwnerChats(req: CustomRequest, res: Response) {
-    console.log("reached at ownerchats")
+    console.log('reached at ownerchats');
     const ownerId = req.userId;
     if (!ownerId) {
       logger.warn('missing');
       res.status(StatusCode.UNAUTHORIZED).json({
-       success: false,
-       message: 'Unauthorized',
-     
-      })
-       return
+        success: false,
+        message: 'Unauthorized',
+      });
+      return;
     }
 
     try {
@@ -47,15 +46,13 @@ class ChatController implements IChatController {
     }
   }
 
-
-    async getCustomerChats(req: CustomRequest, res: Response) {
+  async getCustomerChats(req: CustomRequest, res: Response) {
     const customerId = req.userId;
     if (!customerId) {
-         res.status(StatusCode.UNAUTHORIZED).json({
-       success: false,
-       message: 'Unauthorized',
-     
-      })
+      res.status(StatusCode.UNAUTHORIZED).json({
+        success: false,
+        message: 'Unauthorized',
+      });
       logger.warn('missing');
       return;
     }

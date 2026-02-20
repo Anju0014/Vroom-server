@@ -167,9 +167,11 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
   //   return updatedBooking;
   // }
 
-
-    async confirmBooking(bookingId: string,  transactionId: string, 
-  paymentMethod: 'wallet' | 'stripe'): Promise<IBooking> {
+  async confirmBooking(
+    bookingId: string,
+    transactionId: string,
+    paymentMethod: 'wallet' | 'stripe'
+  ): Promise<IBooking> {
     const booking = await this._customerCarRepository.findBookingById(bookingId);
     console.log('booking-old-confirm', booking);
     if (!booking || booking.status !== 'agreementAccepted') {
@@ -177,14 +179,14 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
     }
 
     booking.status = 'confirmed';
-    booking.paymentMethod = paymentMethod;       // new
-    booking.transactionId = transactionId;  
+    booking.paymentMethod = paymentMethod; // new
+    booking.transactionId = transactionId;
     // booking.paymentIntentId = paymentIntentId;
     // const newBookingId = await this._customerCarRepository.generateBookingId();
     // booking.bookingId = newBookingId;
- if (!booking.bookingId) {
-    booking.bookingId = await this._customerCarRepository.generateBookingId();
-  }
+    if (!booking.bookingId) {
+      booking.bookingId = await this._customerCarRepository.generateBookingId();
+    }
     console.log('old -confirm???', booking);
     const newbooking = await this._customerCarRepository.saveBooking(booking);
     console.log('newbooking-confirm', newbooking);
