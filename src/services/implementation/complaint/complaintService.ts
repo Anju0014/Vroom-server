@@ -13,6 +13,7 @@ import {
   ComplaintAdminResponseDTO,
   RaisedByUserDTO,
 } from '@dtos/complaint/complaintAdminResponse.dto';
+import { IComplaint } from '@models/complaint/complaintModel';
 
 class ComplaintService implements IComplaintService {
   private _complaintRepository: IComplaintRepository;
@@ -60,8 +61,9 @@ class ComplaintService implements IComplaintService {
     });
   }
 
-  async getMyComplaints(userId: string) {
-    return await this._complaintRepository.findByUser(userId);
+   async getMyComplaints(userId: string, role: 'customer' | 'carOwner',page:number,limit:number): Promise<{complaints:IComplaint[] | null,total:number}> {
+    const {complaints,total}= await this._complaintRepository.findByUser(userId,page,limit);
+    return {complaints,total}
   }
 
   // async getAllComplaints() {

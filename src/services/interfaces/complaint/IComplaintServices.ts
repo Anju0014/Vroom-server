@@ -10,7 +10,7 @@ interface IComplaintService {
     role: 'customer' | 'carOwner'
   ): Promise<IComplaint>;
 
-  getMyComplaints(userId: string, role: 'customer' | 'carOwner'): Promise<IComplaint[] | null>;
+  getMyComplaints(userId: string, role: 'customer' | 'carOwner',page:number,limit:number): Promise<{complaints:IComplaint[] | null,total:number}>;
 
   // getAllComplaints(): Promise<ComplaintAdminResponseDTO[]>;
   getAllComplaints(

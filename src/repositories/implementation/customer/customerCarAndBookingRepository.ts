@@ -5,6 +5,7 @@ import { Car, ICar } from '@models/car/carModel';
 import { Booking, IBooking } from '@models/booking/bookingModel';
 import { Counter } from '@models/counter/counterModel'; // wherever your model is
 import { BookingData } from '@app-types/bookingData';
+import { countReset } from 'node:console';
 
 class CustomerCarAndBookingRepository
   extends BaseRepository<ICar>
@@ -221,4 +222,5 @@ class CustomerCarAndBookingRepository
     );
   }
 }
+
 export default CustomerCarAndBookingRepository;

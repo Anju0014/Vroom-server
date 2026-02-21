@@ -50,6 +50,16 @@ class ComplaintController implements IComplaintController {
       });
       return;
     }
+     const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 5;
+      console.log(page,limit)
+        if (page < 1 || limit < 1 || limit > 100) {
+              res.status(StatusCode.BAD_REQUEST).json({
+                success: false,
+                message: MESSAGES.ERROR.INVALID_PAGE_OR_LIMIT,
+              });
+              return;
+            }
     if (role === 'admin') {
       res.status(StatusCode.FORBIDDEN).json({
         message: 'Admins cannot create complaints',
@@ -57,9 +67,9 @@ class ComplaintController implements IComplaintController {
       return;
     }
 
-    const complaints = await this._complaintService.getMyComplaints(userId, role);
+    const {complaints,total}= await this._complaintService.getMyComplaints(userId, role,page, limit);
 
-    res.status(StatusCode.OK).json(complaints);
+    res.status(StatusCode.OK).json({complaints,total});
     return;
   }
 

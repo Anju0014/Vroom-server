@@ -61,19 +61,51 @@ class CustomerDashBoardRepository
   async findWalletByUserWithTransactions(userId: string, page: number, limit: number) {
     const skip = (page - 1) * limit;
 
-    const result = await Wallet.aggregate([
-      { $match: { userId: new Types.ObjectId(userId) } },
-      {
-        $project: {
-          balance: 1,
-          totalTransactions: { $size: '$transactions' },
-          transactions: {
-            $slice: ['$transactions', skip, limit],
-          },
-        },
-      },
-    ]);
+    // const result = await Wallet.aggregate([
+    //   { $match: { userId: new Types.ObjectId(userId) } },
+    //   {
+    //     $project: {
+    //       balance: 1,
+    //       totalTransactions: { $size: '$transactions' },
+    //       transactions: {
+    //         $slice: ['$transactions', skip, limit],
+    //       },
+    //     },
+    //   },
+    // ]);
 
+    const result = await Wallet.aggregate([
+  {
+    $match: {
+      userId: new Types.ObjectId(userId),
+    },
+  },
+  {
+    $unwind: "$transactions",
+  },
+  {
+    $sort: {
+      "transactions.date": -1, // newest first
+    },
+  },
+  {
+    $group: {
+      _id: "$_id",
+      balance: { $first: "$balance" },
+      totalTransactions: { $sum: 1 },
+      transactions: { $push: "$transactions" },
+    },
+  },
+  {
+    $project: {
+      balance: 1,
+      totalTransactions: 1,
+      transactions: {
+        $slice: ["$transactions", skip, limit],
+      },
+    },
+  },
+]);
     return result[0] || null;
   }
 

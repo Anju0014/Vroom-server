@@ -3,7 +3,8 @@ import { IComplaint } from '@models/complaint/complaintModel';
 interface IComplaintRepository {
   create(data: Partial<IComplaint>): Promise<IComplaint>;
 
-  findByUser(userId: string): Promise<IComplaint[]>;
+  findByUser(userId: string, page: number,
+    limit: number): Promise<{complaints:IComplaint[],total:number}>;
 
   findAll(
     page: number,

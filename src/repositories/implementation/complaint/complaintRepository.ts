@@ -6,8 +6,14 @@ class ComplaintRepository implements IComplaintRepository {
     return await Complaint.create(data);
   }
 
-  async findByUser(userId: string): Promise<IComplaint[]> {
-    return await Complaint.find({ raisedBy: userId }).sort({ createdAt: -1 });
+  async findByUser(userId: string, page: number,
+    limit: number): Promise<{complaints:IComplaint[],total:number}> {
+
+     const complaints=await Complaint.find({ raisedBy: userId }).sort({ createdAt: -1 }).skip((page - 1) * limit)
+      .limit(limit);
+
+      const total = await Complaint.countDocuments({raisedBy:userId});
+    return { complaints, total };;
   }
 
   // async findAll(page:number,limit:number,search:string): Promise<IComplaint[]> {
