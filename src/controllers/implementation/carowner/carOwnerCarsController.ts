@@ -151,8 +151,6 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
       }
 
       const bookings = await this._ownerscarService.getBookingsByCarId(carId, ownerId);
-      console.log('bookings....................', bookings);
-      // const bookingDTOs = CarMapper.toCarBookingDTOs(bookings);
       res.status(StatusCode.OK).json({
         success: true,
         message: 'Bookings fetched successfully',
@@ -328,8 +326,6 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
         return;
       }
       const bookingDTOs = CarMapper.toCarBookingDTO(booking);
-      console.log('bokking................', booking);
-      // logger.info('booking/ ', booking);
       res.status(StatusCode.OK).json({ success: true, booking: bookingDTOs });
     } catch (error) {
       this.handleError(res, error, StatusCode.BAD_REQUEST);

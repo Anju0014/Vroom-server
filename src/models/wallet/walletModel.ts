@@ -19,12 +19,7 @@ interface ITransaction {
 
 const WalletSchema = new Schema<IWallet>(
   {
-    // userId: {
-    //   type: Schema.Types.ObjectId,
-    //   ref: 'Customer',
-    //   required: true,
-    //   // unique: true,
-    // },
+ 
     userId: {
       type: Schema.Types.ObjectId,
       required: true,
@@ -46,7 +41,7 @@ const WalletSchema = new Schema<IWallet>(
           type: String,
         },
         type: {
-          type: String, // 'refund', 'payment', 'cancellation', 'other'
+          type: String, 
           required: true,
         },
         amount: {
@@ -66,7 +61,7 @@ const WalletSchema = new Schema<IWallet>(
   { timestamps: true }
 );
 
-// Creating the Wallet model
+
 const Wallet = model<IWallet>('Wallet', WalletSchema);
 
 export { Wallet, IWallet };

@@ -217,10 +217,6 @@ class CarOwnerController implements ICarOwnerController {
         return;
       }
       await this._carOwnerService.logoutCarOwner(refreshToken);
-
-      // res.clearCookie("carOwnerRefreshToken", {
-      //   ...getCookieOptions(true),
-      // });
       res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -256,13 +252,6 @@ class CarOwnerController implements ICarOwnerController {
         provider,
         role
       );
-
-      // res.cookie('refreshToken', refreshToken, {
-      //   httpOnly: true,
-      //   secure: process.env.NODE_ENV === 'production',
-      //   sameSite: 'strict',
-      //   maxAge: 7 * 24 * 60 * 60 * 1000,
-      // });
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
 
@@ -345,7 +334,6 @@ class CarOwnerController implements ICarOwnerController {
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.PROFILE_UPDATED,
-        // updatedOwner,
         updatedOwner: CarOwnerMapper.toDTOUpdateProfile(updatedOwner),
       });
     } catch (error) {

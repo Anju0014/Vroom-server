@@ -1,22 +1,4 @@
-// import { createLogger, transports, format } from 'winston';
 
-// const logger = createLogger({
-//   level: 'info',
-//   format: format.combine(
-//     format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-//     format.errors({ stack: true }),
-//     format.splat(),
-//     format.json()
-//   ),
-//   defaultMeta: { service: 'vroom-backend' },
-//   transports: [
-//     new transports.Console(),
-//     new transports.File({ filename: 'logs/error.log', level: 'error' }),
-//     new transports.File({ filename: 'logs/combined.log' }),
-//   ],
-// });
-
-// export default logger;
 
 import { createLogger, format, transports } from 'winston';
 import 'winston-daily-rotate-file';
@@ -47,7 +29,7 @@ const logger = createLogger({
       datePattern: 'YYYY-MM-DD',
       maxFiles: '3d',
       zippedArchive: true,
-      auditFile: 'logs/audit-combined.json', // move audit file here
+      auditFile: 'logs/audit-combined.json', 
     }),
   ],
 });

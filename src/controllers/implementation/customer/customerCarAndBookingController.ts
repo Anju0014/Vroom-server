@@ -233,15 +233,8 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
 
   async confirmBooking(req: Request, res: Response): Promise<void> {
     const { bookingId } = req.params;
-    // const { paymentIntentId } = req.body;
-    // if (!paymentIntentId) {
-    //   res.status(StatusCode.BAD_REQUEST).json({
-    //     success: false,
-    //     message: MESSAGES.ERROR.MISSING_PAYMENT_INTENT,
-    //   });
-    //   return;
-    // }
-    const { transactionId, paymentMethod } = req.body; // 'wallet' or 'stripe'
+
+    const { transactionId, paymentMethod } = req.body; 
 
     if (!transactionId || !paymentMethod) {
       res
@@ -251,7 +244,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     }
 
     try {
-      // await this._customerCarService.confirmBooking(bookingId, paymentIntentId);
       await this._customerCarService.confirmBooking(bookingId, transactionId, paymentMethod);
       const receiptKey = await generateAndUploadReceipt(bookingId);
       res.status(StatusCode.OK).json({ success: true, bookingId, receiptKey });
@@ -259,24 +251,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
       this.handleError(res, err, StatusCode.BAD_REQUEST);
     }
   }
-  // async confirmBooking(req: Request, res: Response): Promise<void> {
-  //   const { bookingId } = req.params;
-  //   const { paymentIntentId } = req.body;
-  //   if (!paymentIntentId) {
-  //     res.status(StatusCode.BAD_REQUEST).json({
-  //       success: false,
-  //       message: MESSAGES.ERROR.MISSING_PAYMENT_INTENT,
-  //     });
-  //     return;
-  //   }
-  //   try {
-  //     await this._customerCarService.confirmBooking(bookingId, paymentIntentId);
-  //     const receiptKey = await generateAndUploadReceipt(bookingId);
-  //     res.status(StatusCode.OK).json({ success: true, bookingId, receiptKey });
-  //   } catch (err) {
-  //     this.handleError(res, err, StatusCode.BAD_REQUEST);
-  //   }
-  // }
 
   async failedBooking(req: Request, res: Response): Promise<void> {
     const { bookingId } = req.params;
@@ -323,11 +297,10 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
   async getBookingById(req: Request, res: Response): Promise<void> {
     const { bookingId } = req.params;
     console.log(bookingId);
-    // const userId = req.userId; // from JWT middleware
+  
 
     const booking = await Booking.findOne({
       bookingId: bookingId,
-      // userId,
     });
 
     if (!booking) {
@@ -347,7 +320,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     const booking = await Booking.findOne({
       bookingId: bookingId,
       userId,
-      // pickupVerified: false,
     }).populate('userId', 'email');
 
     if (!booking) {
@@ -360,15 +332,12 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
 
     booking.pickupOtp = crypto.createHash('sha256').update(otp).digest('hex');
 
-    booking.pickupOtpExpiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 min
+    booking.pickupOtpExpiresAt = new Date(Date.now() + 5 * 60 * 1000); 
 
     await booking.save();
 
     console.log(booking);
-    // await sendEmail({
-    //   to: booking.userId.email,
-    //   ...pickupOtpTemplate(otp, booking._id),
-    // });
+  
 
     res.json({ message: 'Pickup OTP sent to your email' });
   }
@@ -381,7 +350,7 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     const booking = await Booking.findOne({
       bookingId: bookingId,
       userId,
-      // pickupVerified: false,
+   
     });
 
     if (!booking || !booking.pickupOtp) {
@@ -406,96 +375,7 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     res.json({ message: 'Pickup verified successfully' });
   }
 
-  // async getBookingById(req: Request, res: Response) {
-  //   const { bookingId } = req.body;
-  //    const booking = await Booking.findById(bookingId).populate("userId", "email name");
-  //   if (!booking) {
-  //     return res.status(404).json({ message: "Booking not found" });
-  //   }
 
-  // res.json(booking);
-  // }
-
-  // async requestPickupOtp(req: Request, res: Response) {
-  //   const { bookingId } = req.body;
-
-  //   const booking = await Booking.findById(bookingId).populate("userId", "email name");
-  //   if (!booking) {
-  //     return res.status(404).json({ message: "Booking not found" });
-  //   }
-
-  //   const otp = crypto.randomInt(100000, 999999).toString();
-
-  //   booking.pickupOtp = otp;
-  //   booking.pickupOtpExpiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
-  //   await booking.save();
-
-  //   const emailContent = pickupOtpTemplate(otp, booking._id);
-  //   await sendEmail({
-  //     to: booking.userId.email,
-  //     ...emailContent,
-  //   });
-
-  //   res.json({ message: "Pickup OTP sent successfully" });
-  // }
-
-  // async verifyPickupOtp(req: Request, res: Response) {
-  //   const { bookingId, otp } = req.body;
-
-  //   const booking = await Booking.findById(bookingId);
-
-  //   if (
-  //     !booking ||
-  //     booking.pickupOtp !== otp ||
-  //     booking.pickupOtpExpiresAt < new Date()
-  //   ) {
-  //     return res.status(400).json({ message: "Invalid or expired OTP" });
-  //   }
-
-  //   booking.pickupVerified = true;
-  //   booking.pickupOtp = undefined;
-  //   booking.pickupOtpExpiresAt = undefined;
-  //   await booking.save();
-
-  //   res.json({ message: "Pickup verified successfully" });
-  // };
-
-  // async payWithWallet(req: CustomRequest, res: Response):Promise<void> {
-  //   const { bookingId, amount } = req.body;
-  //   const userId = req.userId;
-
-  //   const wallet = await Wallet.findOne({ userId });
-
-  //   if (!wallet) {
-  //     console.log("show wallet no")
-  //     res.status(404).json({ message: 'Wallet not found' });
-  //     return
-  //   }
-
-  //   if (wallet.balance < amount) {
-  //     res.status(400).json({ message: 'Insufficient wallet balance' });
-  //     return
-  //   }
-
-  //   // deduct wallet
-  //   wallet.balance -= amount;
-  //   wallet.transactions.push({
-  //     type: 'payment',
-  //     amount,
-  //     description: `Booking payment - ${bookingId}`,
-  //     date: new Date(),
-  //   });
-
-  //   await wallet.save();
-
-  //   // update booking
-  //   await Booking.findByIdAndUpdate(bookingId, {
-  //     paymentStatus: 'paid',
-  //     paymentMethod: 'wallet',
-  //   });
-
-  //   res.json({ success: true });
-  // };
   async payWithWallet(req: CustomRequest, res: Response): Promise<void> {
     const { bookingId, amount } = req.body;
     const userId = req.userId;
@@ -508,7 +388,7 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
       return;
     }
     if (!booking) {
-      // console.log("show wallet no")
+   
       res.status(StatusCode.NOT_FOUND).json({ message: 'booking not found' });
       return;
     }
@@ -519,11 +399,11 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     }
     if (!booking.bookingId) {
       booking.bookingId = await this._customerCarRepository.generateBookingId();
-      await booking.save(); // save generated bookingId
+      await booking.save(); 
     }
 
     const transactionId = `wallet_${booking.bookingId}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
-    // Deduct wallet
+
     wallet.balance -= amount;
     wallet.transactions.push({
       transactionId,
@@ -534,13 +414,13 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     });
     await wallet.save();
 
-    // Update booking payment info
+
     await Booking.findByIdAndUpdate(bookingId, {
       paymentStatus: 'paid',
       paymentMethod: 'wallet',
     });
 
-    // Call unified confirm booking
+
     try {
       await this._customerCarService.confirmBooking(bookingId, transactionId, 'wallet');
       const receiptKey = await generateAndUploadReceipt(bookingId);

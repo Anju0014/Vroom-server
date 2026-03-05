@@ -41,7 +41,7 @@ class AdminService implements IAdminService {
     const admin2 = await this._adminRepository.findUserByRefreshToken(newRefreshToken);
     logger.info(admin2);
     logger.info(newRefreshToken);
-    // return AdminMapper.toLoginResponse(admin, adminAccessToken, newRefreshToken);
+
     return { accessToken: adminAccessToken, refreshToken: newRefreshToken, admin };
   }
 
@@ -101,7 +101,7 @@ class AdminService implements IAdminService {
     search: string
   ): Promise<{ customers: ICustomer[]; total: number }> {
     try {
-      // const { customers, total } = await this._adminRepository.getAllCustomers(page, limit, search);
+    
       return await this._adminRepository.getAllCustomers(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);
@@ -114,11 +114,7 @@ class AdminService implements IAdminService {
     search: string
   ): Promise<{ carOwners: ICarOwner[]; total: number }> {
     try {
-      // const { carOwners, total } = await this._adminRepository.getAllOwners(page, limit, search);
-      // return {
-      //   carOwners,
-      //   total,
-      // };
+    
       return await this._adminRepository.getAllOwners(page, limit, search);
     } catch (error) {
       logger.error('Error in listAllCustomers:', error);

@@ -5,7 +5,7 @@ export interface Stats {
   totalBookings: number;
   activeRentals: number;
 
-  // enable later
+
   // totalRevenue?: number;
   // activeRentals?: number;
   // monthlyRevenue?: { month: string; revenue: number }[];

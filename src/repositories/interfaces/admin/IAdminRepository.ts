@@ -31,13 +31,3 @@ interface IAdminRepository {
 
 export default IAdminRepository;
 
-// getAllOwnerVerify(): Promise<ICarOwner[]>
-// getAllCarsVerify(): Promise<ICar[]>
-// verifyCustomer(customerId: string, verificationType: "document" | "full"): Promise<ICustomer | null>
-
-// findCarOwnerById (ownerId:string): Promise<ICarOwner | null>
-
-// updateOwnerStatus(ownerId:string, updateData: Partial<ICarOwner>) :Promise<ICarOwner| null>
-// updateCarStatus(carId:string,updatedData:Partial<ICar>):Promise<ICar|null>
-// findCarById(carId: string): Promise<ICar | null>
-// updateCarStatus(carId: string, verifyDetails: Partial<ICar>): Promise<ICar | null>

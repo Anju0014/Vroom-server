@@ -62,7 +62,7 @@ class CarOwnerService implements ICarOwnerService {
 
     const otpContent = otpTemplate(otp);
     await sendEmail({ to: email, ...otpContent });
-    // await sendOTP(email, otp)
+ 
     logger.info('create new carOwner: ', carOwner);
     return { carOwner };
   }
@@ -116,7 +116,7 @@ class CarOwnerService implements ICarOwnerService {
 
     const otpContent = otpTemplate(newOtp);
     await sendEmail({ to: carOwner.email, ...otpContent });
-    // await sendOTP(carOwner.email,newOtp);
+
     logger.info('New OTP sent Successfully');
     return { message: 'OTP resend successfully' };
   }
@@ -165,7 +165,7 @@ class CarOwnerService implements ICarOwnerService {
 
     logger.info('Decoded refresh token:', decoded);
 
-    // Handle token verification results
+ 
     if (!decoded || typeof decoded === 'string') {
       logger.warn('Invalid or malformed refresh token');
       throw new Error('Invalid refresh token');
@@ -251,7 +251,7 @@ class CarOwnerService implements ICarOwnerService {
     const resetToken = JwtUtils.generateResetToken({ userId: carOwner._id });
 
     await sendResetEmail(carOwner.email, carOwner.fullName, resetToken, 'carOwner');
-    // await sendResetEmail(email, resetToken, 'carOwner');
+
   }
 
   async resetPassword(
@@ -374,17 +374,7 @@ class CarOwnerService implements ICarOwnerService {
     return await this._carOwnerRepository.getBlockStatusByUserId(userId);
   }
 
-  // async updateCarOwnerProfileId(carOwnerId: string,updatedData: Partial<ICarOwner>): Promise<ICarOwner> {
 
-  //   console.log("id",updatedData.idProof)
-  //   const updatedOwner = await this._carOwnerRepository.updateCarOwner(carOwnerId, updatedData);
-  //   console.log("updatedOwner",updatedOwner)
-  //   if (!updatedOwner) {
-  //     console.log("error2")
-  //     throw new Error("Car owner not found or update failed.");
-  //   }
-  //   return updatedOwner;
-  // }
 }
 
 export default CarOwnerService;

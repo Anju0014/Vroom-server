@@ -19,7 +19,6 @@ interface ICarOwner extends Document {
   processStatus: number;
   verifyStatus: number;
   blockStatus: number;
-  // status: number;
   previousStatus: number | null;
   otp?: string | null;
   otpExpires?: Date | null;
@@ -70,29 +69,23 @@ const CarOwnerSchema = new Schema<ICarOwner>(
     },
     processStatus: {
       type: Number,
-      enum: [0, 1, 2, 3], // -2: Blocked, -1: Doc Not Verified, 0: Not Verified, 1: Doc Verified, 2: Verified
+      enum: [0, 1, 2, 3], 
       default: 0,
     },
     blockStatus: {
       type: Number,
-      enum: [0, 1], // 0: Not Verified, 1: Doc Verified
+      enum: [0, 1], 
       default: 0,
     },
     verifyStatus: {
       type: Number,
-      enum: [-1, 0, 1], // -1: Blocked, 0: Not Verified, 1: Verified
+      enum: [-1, 0, 1], 
       default: 0,
     },
     rejectionReason: {
       type: String,
     },
-    // status: {
-    //   type: Number,
-    //   enum: [-2, -1, 0, 1, 2], // -2: Blocked, -1: Doc Not Verified, 0: Not Verified, 1: Doc Verified, 2: Verified
-    //   default: 0,
-    // },
 
-    // ✅ To store previous status before blocking
     previousStatus: { type: Number, enum: [-1, 0, 1, 2], default: 0 },
 
     otp: { type: String, required: false },

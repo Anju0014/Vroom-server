@@ -15,21 +15,7 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
     super(Admin);
   }
 
-  // async getAllOwnerVerify(page: number,limit: number,search: string):Promise<{ carOwners: ICarOwner[]; total: number }> {
-  //     try {
-  //         console.log("reached ,,,,6");
-  //         const carowners = await CarOwner.find({processStatus:2,verifyStatus:0}, "-password -refreshToken");
-  //         console.log("Customers fetched:", carowners);
-  //         if (!carowners || !Array.isArray(carowners)) {
-  //             console.error("No customers found or invalid format.");
-  //             return [];
-  //         }
-  //         return carowners;
-  //     } catch (error) {
-  //         console.error("Error in getAllOwners:", error);
-  //         throw new Error("Database query failed");
-  //     }
-  // }
+
 
   async getAllOwnerforVerify(
     page: number,
@@ -37,7 +23,7 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
     search: string
   ): Promise<{ carOwners: ICarOwner[]; total: number }> {
     try {
-      //  .filter((user: any) => user.processStatus > 0 && user.verifyStatus === 0)
+     
       const filter = {
         processStatus: 1,
         verifyStatus: 0,
@@ -57,21 +43,7 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
     }
   }
 
-  // async getAllCarsVerify(page: number,limit: number,search: string):Promise<{ cars: ICar[]; total: number }>{
-  //     try {
-  //         console.log("reached ,,,,6");
-  //         const cars = await Car.find().populate('owner', 'fullName email phoneNumber');
-  //         console.log("Customers fetched:", cars);
-  //         if (!cars || !Array.isArray(cars)) {
-  //             console.error("No customers found or invalid format.");
-  //             return [];
-  //         }
-  //         return cars;
-  //     } catch (error) {
-  //         console.error("Error in getAllOwners:", error);
-  //         throw new Error("Database query failed");
-  //     }
-  // }
+
 
   async getAllCarsforVerify(
     page: number,
@@ -100,15 +72,7 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
     }
   }
 
-  // async getAllVerifiedCars(page: number,limit: number,search: string):Promise<{ cars: ICar[]; total: number }>{
-  //     const cars=await Car.find({
-  //         verifyStatus: 1,
-  //         isDeleted: false,
-  //         available: true,
-  //       })
-  //       .populate('owner', 'fullName email phoneNumber');
-  //       return cars
-  // }
+  
 
   async getAllVerifiedCars(
     page: number,
@@ -137,45 +101,6 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
       throw new Error('Database query failed');
     }
   }
-
-  // async getAllBookings(page: number,limit: number,search: string): Promise<{ bookings: IBooking[]; total: number }> {
-  //     try {
-  //         const query: any = {
-  //   status: { $in: ['confirmed', 'cancelled'] },
-  // };
-
-  // console.log("search",search)
-
-  // if (search) {
-  //   query.$or = [
-  //     { 'userId.fullName': { $regex: search, $options: 'i' } },
-  //     { 'carOwnerId.fullName': { $regex: search, $options: 'i' } },
-  //     { 'carId.carName': { $regex: search, $options: 'i' } },
-  //   ];
-  // }
-  //         const bookings = await Booking.find(query)
-  //           .populate({
-  //             path: 'carOwnerId',
-  //               select: '_id fullName email',
-  //           }).populate({
-  //               path: 'userId',
-  //               select: '_id fullName email',
-  //             })
-  //             .populate({
-  //               path: 'carId',
-  //               select: '_id carName brand model',
-  //             })
-  //             .sort({ createdAt: -1 })
-  //             .skip((page - 1) * limit)
-  //          .limit(limit);
-
-  //         const total = await Booking.countDocuments(query);
-  //           return { bookings, total };
-  //     } catch (error) {
-  //         console.error("Error in getAllBookings:", error);
-  //         throw new Error("Database query failed");
-  //     }
-  // }
 
   async getAllBookings(
     page: number,

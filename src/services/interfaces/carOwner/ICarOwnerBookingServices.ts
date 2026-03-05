@@ -12,7 +12,7 @@ export interface ICarOwnerBookingService {
 
   markCarReceived(
     bookingId: string
-    // carOwnerId: string
+
   ): Promise<IBooking>;
   getOwnerStats(carOwnerId: string): Promise<Stats>;
 }

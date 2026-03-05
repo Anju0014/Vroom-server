@@ -50,7 +50,7 @@ class CustomerService implements ICustomerService {
     const otpContent = otpTemplate(otp);
     await sendEmail({ to: email, ...otpContent });
 
-    // await sendOTP(email, otp)
+
     logger.info('create new customer: ', customer);
 
     return { customer };
@@ -87,7 +87,7 @@ class CustomerService implements ICustomerService {
     await this._customerRepository.updateCustomer(customer._id.toString(), customer);
 
     logger.info('User OTP verified successfully!');
-    // return { success: true, message: "OTP Verified Successfully" };
+ 
     return { customer };
   }
 
@@ -109,7 +109,7 @@ class CustomerService implements ICustomerService {
     const otpContent = otpTemplate(newOtp);
     await sendEmail({ to: customer.email, ...otpContent });
 
-    // await sendOTP(customer.email,newOtp);
+ 
     logger.info('New OTP sent Successfully');
     return { message: 'OTP resend successfully' };
   }
@@ -168,9 +168,7 @@ class CustomerService implements ICustomerService {
       throw new Error('Invalid refresh token');
     }
 
-    // if (!decoded || typeof decoded === 'string' || !decoded.id) {
-    //     throw new Error("Invalid refresh token");
-    // }
+ 
 
     const customer = await this._customerRepository.findById(decoded.id);
     logger.info('Car owner:', customer);
@@ -199,7 +197,7 @@ class CustomerService implements ICustomerService {
     }
     const resetToken = JwtUtils.generateResetToken({ userId: customer._id });
     await sendResetEmail(customer.email, customer.fullName, resetToken, 'customer');
-    // await sendResetEmail(email, resetToken, 'customer');
+   
   }
   async resetPassword(
     token: string,
@@ -215,7 +213,7 @@ class CustomerService implements ICustomerService {
     if (role === 'customer') {
       await this._customerRepository.updatePassword(decoded.userId, hashedPassword);
     }
-    // return 'Password reset successful. Please log in.';
+
   }
 
   async changePassword(
@@ -285,7 +283,7 @@ class CustomerService implements ICustomerService {
     const refreshToken = JwtUtils.generateRefreshToken({ id: customer._id, role: 'customer' });
 
     await this._customerRepository.updateRefreshToken(customer._id.toString(), refreshToken);
-    // let customer2 = await this._customerRepository.findUserByEmail(email);
+   
     return { accessToken: customerAccessToken, refreshToken, customer };
   }
 

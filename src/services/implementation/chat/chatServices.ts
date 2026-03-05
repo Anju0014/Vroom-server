@@ -14,14 +14,6 @@ class ChatService implements IChatService {
     this._chatRepository = chatRepository;
   }
 
-  // async addMessage(roomId: string, senderId: string, message: string): Promise<IChatMessage> {
-  //   return await this._chatRepository.saveMessage({
-  //     roomId,
-  //     senderId,
-  //     message,
-  //     timestamp: new Date(),
-  //   });
-  // }
 
   async addMessage(senderId: string, receiverId: string, message: string): Promise<IChatMessage> {
     const roomId = [senderId, receiverId].sort().join('_');

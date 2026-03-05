@@ -11,36 +11,6 @@ class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwne
     super(Car);
   }
 
-  // async getBookingsForCarOwner(
-  //   carOwnerId: string,
-  //   page: number,
-  //   limit: number,
-  //   search:string,
-  //   status:string,
-  // ): Promise<{ bookings: IBooking[]; total: number }> {
-  //   const query = {
-  //     carOwnerId: carOwnerId,
-  //     status: { $in: ['confirmed', 'cancelled'] },
-  //   };
-
-  //   const total = await Booking.countDocuments(query);
-
-  //   const bookings = await Booking.find(query)
-  //     .populate({
-  //       path: 'userId',
-  //       select: '_id fullName email',
-  //     })
-  //     .populate({
-  //       path: 'carId',
-  //       select: '_id carName brand model',
-  //     })
-  //     .sort({ createdAt: -1 })
-  //     .skip((page - 1) * limit)
-  //     .limit(limit);
-
-  //   return { bookings, total };
-  // }
-
   async getBookingsForCarOwner(
     carOwnerId: string,
     page: number,
@@ -88,25 +58,16 @@ class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwne
     return { bookings, total };
   }
 
-  // async markCarReturned(bookingId: string,carOwnerId:string):Promise<IBooking|null> {
-  //     return Booking.findByIdAndUpdate(
-  //       bookingId,
-  //       {
-  //         isCarReturned: true,
-  //       },
-  //       { new: true }
-  //     );
-  //   }
+
   async markCarReturned(
     bookingId: string
-    // carOwnerId: string
+ 
   ): Promise<IBooking | null> {
     console.log(bookingId);
     return Booking.findOneAndUpdate(
       {
         bookingId,
-        // carOwnerId,
-        // isCarReturned: false,
+      
       },
       {
         $set: { isCarReturned: true },

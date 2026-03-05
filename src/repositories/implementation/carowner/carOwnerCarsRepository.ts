@@ -42,7 +42,7 @@ class CarOwnerCarsRepository extends BaseRepository<ICar> implements ICarOwnerCa
     try {
       let bookinglist = await Booking.find({
         carId: carId,
-        // carOwnerId: new Types.ObjectId(ownerId),
+     
       }).exec();
 
       return bookinglist;

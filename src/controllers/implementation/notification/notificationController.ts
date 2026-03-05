@@ -50,24 +50,27 @@ class NotificationController implements INotificationController {
     }
   }
 
-  async markAsRead(req: Request, res: Response): Promise<void> {
+  async markAllAsRead(req: Request, res: Response): Promise<void> {
     try {
-      const { id } = req.params;
+ 
       const userId = req.query.userId as string;
-
-      if (!id || !userId) {
+      console.log(req.params,req.query)
+console.log(userId)
+      if ( !userId) {
+         console.log("no userId")
         res.status(StatusCode.BAD_REQUEST).json({
+         
           success: false,
-          message: 'Notification id and userId are required',
+          message: 'userid is required',
         });
         return;
       }
 
-      const updated = await this._notificationService.markAsRead(id, userId);
-
+      await this._notificationService.markAllAsRead(userId);
+      console.log("ok")
       res.status(StatusCode.OK).json({
         success: true,
-        data: updated,
+        // data: updated,
       });
     } catch (error) {
       logger.error('Mark As Read Error:', error);

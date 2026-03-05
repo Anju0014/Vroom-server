@@ -90,8 +90,6 @@ class AdminOwnerController implements IAdminOwnerController {
         search
       );
       logger.info('Finished calling listAllBookings()');
-      // logger.info(bookings);
-      console.log(bookings);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.BOOKINGS_FETCHED || 'Bookings fetched successfully',

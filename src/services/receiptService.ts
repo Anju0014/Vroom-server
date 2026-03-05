@@ -24,10 +24,10 @@ export async function generateAndUploadReceipt(bookingId: string): Promise<strin
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     doc.on('error', reject);
 
-    // Header with colored bar
+
     doc.rect(0, 0, doc.page.width, 90).fill(primaryBlue);
 
-    // Logo placeholder
+
     doc.circle(60, 45, 25).fill(accentYellow);
     doc.fontSize(20).fillColor('#FFFFFF').text('V', 50, 33);
     doc.fontSize(24).fillColor('#FFFFFF').text('VROOM', 100, 30);
@@ -178,6 +178,5 @@ export async function generateAndUploadReceipt(bookingId: string): Promise<strin
   booking.receiptKey = key;
   await booking.save();
 
-  // return fileUrl;
   return key;
 }

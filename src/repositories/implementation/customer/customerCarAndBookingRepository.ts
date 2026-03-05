@@ -3,7 +3,7 @@ import { BaseRepository } from '@repositories/base/BaseRepository';
 import { HydratedDocument } from 'mongoose';
 import { Car, ICar } from '@models/car/carModel';
 import { Booking, IBooking } from '@models/booking/bookingModel';
-import { Counter } from '@models/counter/counterModel'; // wherever your model is
+import { Counter } from '@models/counter/counterModel'; 
 import { BookingData } from '@app-types/bookingData';
 import { countReset } from 'node:console';
 
@@ -78,12 +78,12 @@ class CustomerCarAndBookingRepository
       ];
     }
 
-    // 🆕 Handle availability between startDate and endDate
+  
     if (filters.startDate && filters.endDate) {
       const start = new Date(filters.startDate);
       const end = new Date(filters.endDate);
 
-      // Find bookings that overlap with the requested date range
+     
       const overlappingBookings = await Booking.find({
         status: { $in: ['confirmed', 'pending'] },
         startDate: { $lt: end },
@@ -210,7 +210,7 @@ class CustomerCarAndBookingRepository
       { new: true, upsert: true }
     );
 
-    const paddedSeq = counter.seq.toString().padStart(4, '0'); // 0001, 0023, etc
+    const paddedSeq = counter.seq.toString().padStart(4, '0'); 
     return `VROOM-RIDE-${paddedSeq}`;
   }
 

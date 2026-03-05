@@ -1,4 +1,4 @@
-// booking-list.response.dto.ts
+
 export interface BookingListItemDTO {
   id: string;
   bookingId: string;

@@ -116,7 +116,7 @@ class AdminOwnerService implements IAdminOwnerService {
     }
 
     logger.info('message');
-    // return AdminOwnerMapper.toOwnerVerifyDTO(updatedUser);
+
     return updatedUser;
   }
 
@@ -124,8 +124,7 @@ class AdminOwnerService implements IAdminOwnerService {
     logger.info('Processing status update:', ownerId, newStatus);
     const user = await this._adminOwnerRepository.findCarOwnerById(ownerId);
     if (!user) throw new Error('User not found');
-    // let updateData: Partial<ICarOwner> = { blockStatus: newStatus };
-    // return await this._adminOwnerRepository.updateOwnerStatus(ownerId, updateData);
+  
     const updatedOwner = await this._adminOwnerRepository.updateOwnerStatus(ownerId, {
       blockStatus: newStatus,
     });
@@ -141,9 +140,7 @@ class AdminOwnerService implements IAdminOwnerService {
     if (!car) throw new Error('Car not found');
     let updateData: Partial<ICar> = { blockStatus: newStatus };
     const updatedCar = await this._adminOwnerRepository.updateCarStatus(carId, updateData);
-    // const updatedCar = await this._adminOwnerRepository.updateCarStatus(carId, {
-    //   blockStatus: newStatus,
-    // });
+ 
 
     if (!updatedCar) throw new Error('Error updating car block status');
 

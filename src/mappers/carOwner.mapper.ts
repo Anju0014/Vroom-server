@@ -57,7 +57,7 @@ export class CarOwnerMapper {
       verifyStatus: owner.verifyStatus,
       blockStatus: owner.blockStatus,
       role: owner.role,
-      // status: owner.status,
+  
       idVerified: owner.idVerified,
       idProof: owner.idProof,
       rejectionReason: owner.rejectionReason,

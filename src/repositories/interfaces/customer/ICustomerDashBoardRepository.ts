@@ -8,7 +8,7 @@ interface ICustomerDashBoardRepository {
   saveBooking(bookingData: IBooking): Promise<IBooking>;
   logWalletTransaction(
     userId: string,
-    type: string, // 'refund', 'payment', 'cancellation'
+    type: string, 
     amount: number,
     description: string
   ): Promise<void>;

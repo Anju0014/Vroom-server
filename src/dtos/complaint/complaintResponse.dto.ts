@@ -1,4 +1,4 @@
-// dtos/complaints/complaintResponse.dto.ts
+
 
 import { IComplaint } from '@models/complaint/complaintModel';
 

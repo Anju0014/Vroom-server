@@ -8,7 +8,6 @@ export interface CarOwnerDTO {
   processStatus: number;
   verifyStatus: number;
   blockStatus: number;
-  // status: number;
   idVerified: boolean;
   rejectionReason?: string;
   profileImage?: string;

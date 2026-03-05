@@ -6,10 +6,7 @@ import { CarOwner, ICarOwner } from '@models/carowner/carOwnerModel';
 import { buildSearchQuery } from '@utils/queryUtils';
 import logger from '@utils/logger';
 
-// interface PaginationResult<T> {
-//   data: T[];
-//   total: number;
-// }
+
 class AdminRepository extends BaseRepository<IAdmin> implements IAdminRepository {
   constructor() {
     super(Admin);

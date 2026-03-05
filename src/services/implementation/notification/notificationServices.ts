@@ -29,10 +29,9 @@ class NotificationService implements INotificationService {
     return NotificationMapper.toDtoArray(notifications);
   }
 
-  async markAsRead(id: string, userId: string): Promise<NotificationResponseDto | null> {
-    const notification = await this._notificationRepository.markAsRead(id);
-    if (!notification) return null;
-    return NotificationMapper.toDto(notification);
+  async markAllAsRead(userId: string): Promise<void> {
+    await this._notificationRepository.markAllAsRead(userId);
+ 
   }
 
   async getUnReadCount(userId: string): Promise<number> {

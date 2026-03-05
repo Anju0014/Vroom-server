@@ -50,8 +50,7 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
       location?: string;
       startDate: string;
       endDate: string;
-      // latitude?: number;
-      // longitude?: number;
+ 
     }
   ): Promise<ICar[]> {
     return this._customerCarRepository.getAllCars(page, limit, filters);
@@ -65,8 +64,7 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
     location?: string;
     startDate: string;
     endDate: string;
-    // latitude?: number;
-    // longitude?: number;
+
   }): Promise<number> {
     return this._customerCarRepository.getCarsCount(filters);
   }
@@ -128,44 +126,7 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
     return booking._id.toString();
   }
 
-  // async confirmBooking(bookingId: string, paymentIntentId: string): Promise<IBooking> {
-  //   const booking = await this._customerCarRepository.findBookingById(bookingId);
-  //   console.log('booking-old-confirm', booking);
-  //   if (!booking || booking.status !== 'agreementAccepted') {
-  //     throw new Error('Invalid or non-pending booking');
-  //   }
 
-  //   booking.status = 'confirmed';
-  //   booking.paymentIntentId = paymentIntentId;
-  //   const newBookingId = await this._customerCarRepository.generateBookingId();
-  //   booking.bookingId = newBookingId;
-
-  //   console.log('old -confirm???', booking);
-  //   const newbooking = await this._customerCarRepository.saveBooking(booking);
-  //   console.log('newbooking-confirm', newbooking);
-  //   const token = generateTrackingToken();
-  //   const frontendUrl = process.env.FRONTEND_URL;
-  //   const trackingUrl = `${frontendUrl}/customer/tracking/${bookingId}?token=${token}`;
-  //   booking.trackingToken = token;
-  //   booking.trackingUrl = trackingUrl;
-
-  //   const updatedBooking = await this._customerCarRepository.saveBooking(booking);
-  //   const car = await Car.findById(booking.carId);
-  //   const carModel = car?.carName ?? 'Car';
-
-  //   await this._notificationService.create(
-  //     NotificationTemplates.bookingConfirmed(
-  //       booking.carOwnerId.toString(),
-  //       bookingId,
-  //       carModel,
-  //       booking.startDate,
-  //       booking.endDate
-  //     )
-  //   );
-  //   //   const io = getIO();
-  //   // io.to(booking.carOwnerId.toString()).emit("newNotification", notification);
-  //   return updatedBooking;
-  // }
 
   async confirmBooking(
     bookingId: string,
@@ -179,11 +140,9 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
     }
 
     booking.status = 'confirmed';
-    booking.paymentMethod = paymentMethod; // new
+    booking.paymentMethod = paymentMethod; 
     booking.transactionId = transactionId;
-    // booking.paymentIntentId = paymentIntentId;
-    // const newBookingId = await this._customerCarRepository.generateBookingId();
-    // booking.bookingId = newBookingId;
+
     if (!booking.bookingId) {
       booking.bookingId = await this._customerCarRepository.generateBookingId();
     }
@@ -209,8 +168,7 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
         booking.endDate
       )
     );
-    //   const io = getIO();
-    // io.to(booking.carOwnerId.toString()).emit("newNotification", notification);
+
     return updatedBooking;
   }
 

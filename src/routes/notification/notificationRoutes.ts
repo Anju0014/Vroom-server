@@ -12,7 +12,8 @@ notificationRouter.post('/', (req, res) => notificationController.createNotifica
 
 notificationRouter.get('/', (req, res) => notificationController.getByUser(req, res));
 
-notificationRouter.patch('/:id/read', (req, res) => notificationController.markAsRead(req, res));
+notificationRouter.patch('/mark-all-read', (req, res) => 
+  notificationController.markAllAsRead(req, res));
 
 notificationRouter.get('/unread-count', (req, res) =>
   notificationController.getUnreadCount(req, res)

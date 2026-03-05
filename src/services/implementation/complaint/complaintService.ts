@@ -22,28 +22,9 @@ class ComplaintService implements IComplaintService {
     this._complaintRepository = complaintRepository;
   }
 
-  // async createComplaint(
-  //   data: CreateComplaintDTO,
-  //   userId: string,
-  //   role: "customer" | "carOwner"
-  // ) {
-  //   return await this._complaintRepository.create({
-  //      bookingId: new Types.ObjectId(data.bookingId),
-  //   raisedBy: new Types.ObjectId(userId),
-  //   raisedByRole: role,
-  //   title: data.title,
-  //   description: data.description,
-  //   category: data.category,
-  //   status: "open",
-  //   priority: "medium",
-  //   });
-  // }
 
   async createComplaint(data: CreateComplaintDTO, userId: string, role: 'customer' | 'carOwner') {
-    // if (!Types.ObjectId.isValid(data.bookingId)) {
-    //   throw new Error("Invalid bookingId");
-    // }
-
+   
     if (!Types.ObjectId.isValid(userId)) {
       throw new Error('Invalid userId');
     }
@@ -66,9 +47,6 @@ class ComplaintService implements IComplaintService {
     return {complaints,total}
   }
 
-  // async getAllComplaints() {
-  //   return await this._complaintRepository.findAll();
-  // }
 
   async getAllComplaints(
     page: number,
@@ -77,7 +55,7 @@ class ComplaintService implements IComplaintService {
   ): Promise<{ complaints: ComplaintAdminResponseDTO[]; total: number }> {
     const { complaints, total } = await this._complaintRepository.findAll(page, limit, search);
 
-    // 🔹 Collect IDs
+
     const customerIds = complaints
       .filter((c) => c.raisedByRole === 'customer')
       .map((c) => c.raisedBy);
@@ -86,7 +64,7 @@ class ComplaintService implements IComplaintService {
       .filter((c) => c.raisedByRole === 'carOwner')
       .map((c) => c.raisedBy);
 
-    // 🔹 Fetch users in parallel
+
     const [customers, carOwners] = await Promise.all([
       Customer.find({ _id: { $in: customerIds } })
         .select('fullName email phoneNumber')
@@ -96,12 +74,12 @@ class ComplaintService implements IComplaintService {
         .lean(),
     ]);
 
-    // 🔹 Create lookup maps
+  
     const customerMap = new Map(customers.map((c) => [c._id.toString(), c]));
 
     const carOwnerMap = new Map(carOwners.map((o) => [o._id.toString(), o]));
 
-    // 🔹 Build response DTO
+  
     const response = complaints.map((c) => {
       let raisedByUser: RaisedByUserDTO | null = null;
 
@@ -149,65 +127,6 @@ class ComplaintService implements IComplaintService {
 
     return { complaints: response, total };
   }
-
-  // async getAllComplaints(): Promise<ComplaintAdminResponseDTO[]> {
-  //   const complaints = await this._complaintRepository.findAll();
-
-  //   let raisedByUser: RaisedByUserDTO | null = null;
-
-  //   return Promise.all(
-  //     complaints.map(async (c) => {
-  //       let raisedByUser: RaisedByUserDTO | null = null;
-
-  //       if (c.raisedByRole === 'customer') {
-  //         const customer = await Customer.findById(c.raisedBy)
-  //           .select('fullName email phoneNumber')
-  //           .lean();
-
-  //         if (customer) {
-  //           raisedByUser = {
-  //             _id: customer._id.toString(),
-  //             fullName: customer.fullName,
-  //             email: customer.email,
-  //             phoneNumber: customer.phoneNumber,
-  //             role: 'customer',
-  //           };
-  //         }
-  //       }
-
-  //       if (c.raisedByRole === 'carOwner') {
-  //         const carOwner = await CarOwner.findById(c.raisedBy)
-  //           .select('fullName email phoneNumber')
-  //           .lean();
-
-  //         if (carOwner) {
-  //           raisedByUser = {
-  //             _id: carOwner._id.toString(),
-  //             fullName: carOwner.fullName,
-  //             email: carOwner.email,
-  //             phoneNumber: carOwner.phoneNumber,
-  //             role: 'carOwner',
-  //           };
-  //         }
-  //       }
-
-  //       return {
-  //         _id: c._id.toString(),
-  //         bookingId: c.bookingId,
-  //         title: c.title,
-  //         description: c.description,
-  //         category: c.category,
-  //         status: c.status,
-  //         priority: c.priority,
-  //         adminResponse: c.adminResponse,
-  //         resolvedAt: c.resolvedAt,
-  //         createdAt: c.createdAt,
-  //         raisedByRole: c.raisedByRole,
-  //         raisedByUser,
-  //       };
-  //     })
-  //   );
-  // }
 
   async updateComplaintByAdmin(complaintId: string, data: UpdateComplaintByAdminDTO) {
     const update: any = {

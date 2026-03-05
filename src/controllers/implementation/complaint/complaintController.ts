@@ -73,13 +73,6 @@ class ComplaintController implements IComplaintController {
     return;
   }
 
-  // async getAllComplaints(req: Request, res: Response) {
-  //   const complaints =
-  //     await this._complaintService.getAllComplaints();
-
-  //  res.status(StatusCode.OK).json(complaints);
-  //   return
-  // }
   async getAllComplaints(req: Request, res: Response) {
     const page = Number(req.query.page) || 1;
     const limit = Number(req.query.limit) || 10;
@@ -91,7 +84,7 @@ class ComplaintController implements IComplaintController {
       limit,
       search
     );
-    // ();
+
 
     res.status(StatusCode.OK).json({ complaints, total });
   }

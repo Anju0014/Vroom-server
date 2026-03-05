@@ -9,7 +9,6 @@ export type ComplaintPriority = 'low' | 'medium' | 'high';
 export interface IComplaint extends Document<Types.ObjectId> {
   _id: Types.ObjectId;
   bookingId: string;
-  //   carId: Types.ObjectId;
   raisedBy: Types.ObjectId;
   raisedByRole: 'customer' | 'carOwner';
   title: string;
@@ -32,11 +31,6 @@ const complaintSchema = new Schema<IComplaint>(
       required: true,
     },
 
-    // carId: {
-    //   type: Schema.Types.ObjectId,
-    //   ref: "Car",
-    //   required: true,
-    // },
 
     raisedBy: {
       type: Schema.Types.ObjectId,

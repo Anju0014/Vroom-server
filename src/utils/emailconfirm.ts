@@ -12,49 +12,6 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-// const resetLink = `${process.env.NEXT_PUBLIC_FRONTEND_URL}/forgotpassword/newPassword?token=${token}&role=${role}`;
-
-// const resetLink = `${process.env.FRONTEND_URL}/forgotpassword/newPassword?token=${token}&role=${role}`;
-
-// export const sendResetEmail = async (email: string, token: string,role: "customer" | "carOwner") => {
-//   try{
-
-//   const frontendUrl = process.env.FRONTEND_URL;
-// if (!frontendUrl) {
-//   console.error("FRONTEND_URL is not defined!");
-//   return;
-// }
-
-// const resetLink = `${frontendUrl}/forgotpassword/newPassword?token=${token}&role=${role}`;
-
-//   const mailOptions = {
-//     from: process.env.EMAIL_USER,
-//     to: email,
-//     subject: 'Password Reset Request',
-//     html: `<p>You requested a password reset. Click <a href="${resetLink}">here</a> to reset your password. The link expires in 15 minutes.</p>`,
-//   };
-
-//   await transporter.sendMail(mailOptions);
-//  }catch(error){
-//   console.log("error sending reset otp")
-//  }
-// }
-
-// export const sendOTP = async (email: string, otp: string) => {
-//     try{
-
-//   const mailOptions = {
-//     from: process.env.EMAIL_USER,
-//     to: email,
-//     subject: " Your OTP Code for Vroom",
-//     text: `Your OTP code is: ${otp}. It is valid for 10 minutes.`,
-//   };
-
-//   await transporter.sendMail(mailOptions);
-// }catch(error){
-//     console.log("error sending mail")
-// }
-// }
 
 export const sendResetEmail = async (
   email: string,
@@ -104,17 +61,3 @@ export const sendEmail = async ({
   }
 };
 
-// export const  sendTrackingEmail=async(to:string,trackingUrl:string)=>{
-//   try{
-//     await transporter.sendMail({
-//       from:process.env.EMAIL_USER,
-//       to,
-//       subject:"Your Ride Starts Tomorrow",
-//       text:`Hi Rider, Your Ride wil start soon. Please Share your live location: ${trackingUrl}`
-//     })
-//     console.log(`email send for trackingid ${to}`)
-//   }
-//   catch(error){
-//     console.log("error sending trackingid:",error)
-//   }
-// }

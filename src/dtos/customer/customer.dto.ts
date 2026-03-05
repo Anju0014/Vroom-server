@@ -27,7 +27,3 @@ export interface CustomerProfileUpdateDTO {
   role: string;
   address?: IAddress;
 }
-
-// export interface CustomerIdProofDTO{
-//   idProof:string
-// }

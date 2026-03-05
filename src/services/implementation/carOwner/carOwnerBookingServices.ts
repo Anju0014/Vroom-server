@@ -30,11 +30,11 @@ class CarOwnerBookingService implements ICarOwnerBookingService {
   }
   async markCarReceived(
     bookingId: string
-    // carOwnerId: string
+
   ): Promise<IBooking> {
     const booking = await this._ownersBookingRepository.markCarReturned(
       bookingId
-      // carOwnerId
+
     );
 
     if (!booking) {
@@ -44,9 +44,7 @@ class CarOwnerBookingService implements ICarOwnerBookingService {
     if (booking.status !== 'confirmed') {
       throw new Error('Only confirmed bookings can be completed');
     }
-    // if (booking.isPayoutCompleted) {
-    //   throw new Error("Payout already completed");
-    // }
+
     const totalAmount = booking.totalPrice;
     const platformFeeRate = 0.03; // 3%
     const platformFee = Math.round(totalAmount * platformFeeRate);

@@ -50,5 +50,5 @@ export interface ICustomerCarAndBookingService {
     lat: number;
     lng: number;
   }): Promise<void>;
-  //        generateAndUploadReceipt(bookingId: string):Promise<string>
+
 }

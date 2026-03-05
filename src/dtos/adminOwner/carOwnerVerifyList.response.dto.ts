@@ -1,4 +1,4 @@
-// owner-verify-list.response.dto.ts
+
 export interface OwnerVerifyListItemDTO {
   id: string;
   fullName: string;

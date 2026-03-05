@@ -17,8 +17,14 @@ export class NotificationRepository
     return await Notification.find({ userId }).sort({ createdAt: -1 }).limit(limit);
   }
 
-  async markAsRead(id: string): Promise<INotification | null> {
-    return await Notification.findByIdAndUpdate(id, { isRead: true }, { new: true });
+  async markAllAsRead(userId: string): Promise<void> {
+   
+     const notification=await Notification.updateMany(
+      { userId, isRead: false },
+      { $set: { isRead: true } }
+    )
+    console.log("notification",notification)
+    return 
   }
 
   async getUnReadCount(userId: string): Promise<number> {

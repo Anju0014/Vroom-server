@@ -1,4 +1,4 @@
-// car-verify-list.response.dto.ts
+
 export interface CarVerifyListItemDTO {
   id: string;
   carName: string;

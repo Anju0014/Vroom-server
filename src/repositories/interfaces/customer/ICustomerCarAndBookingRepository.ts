@@ -3,11 +3,6 @@ import { IBooking } from '@models/booking/bookingModel';
 import { BookingData } from '@app-types/bookingData';
 
 interface ICustomerCarAndBookingRepository {
-  // createCar(car:Partial<ICar>): Promise<ICar>
-  // getCarsByOwner(ownerId: string): Promise<ICar[]>
-  // findCarById(carId:string): Promise<ICar|null>
-  // deleteCarById(carId: string): Promise<ICar | null>
-  // updateCarById(carId: string, updatedData: Partial<ICar>): Promise<ICar | null>
 
   findNearbyCars(lat: number, lng: number, maxDistance: number): Promise<ICar[]>;
   findFeaturedCars(): Promise<ICar[]>;

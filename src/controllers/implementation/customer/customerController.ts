@@ -165,7 +165,7 @@ class CustomerContoller implements ICustomerController {
 
   async changePassword(req: CustomRequest, res: Response): Promise<void> {
     try {
-      const customerId = req.userId; // Set in middleware
+      const customerId = req.userId; 
 
       if (!customerId) {
         logger.warn('customer not reached  at change password');
@@ -199,9 +199,6 @@ class CustomerContoller implements ICustomerController {
       }
       await this._customerService.logoutCustomer(refreshToken);
 
-      // res.clearCookie("customerRefreshToken", {
-      //   ...getCookieOptions(true),
-      // });
       res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -237,19 +234,6 @@ class CustomerContoller implements ICustomerController {
           provider,
           role
         );
-      // res.cookie('refreshToken', refreshToken, {
-      //   httpOnly: true,
-      //   secure: process.env.NODE_ENV === 'production',
-      //   sameSite: 'strict',
-      //   maxAge: 7 * 24 * 60 * 60 * 1000,
-      // });
-
-      // res.cookie('accessToken', accessToken, {
-      //   httpOnly: true,
-      //   secure: process.env.NODE_ENV === 'production',
-      //   sameSite: 'strict',
-      //   maxAge: 60 * 60 * 1000,
-      // });
 
       res.cookie('refreshToken', refreshToken, getCookieOptions(true));
       res.cookie('accessToken', accessToken, getCookieOptions(false));
@@ -265,8 +249,6 @@ class CustomerContoller implements ICustomerController {
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,
         ...CustomerMapper.toLoginDTO(customer, accessToken),
-        // accessToken,
-        // user: customer ? CustomerMapper.toAuthDTO(customer) : null,
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
@@ -343,7 +325,7 @@ class CustomerContoller implements ICustomerController {
       logger.info('id', idProof);
       if (!idProof) {
         logger.warn(' no id proof error1');
-        // res.status(400).json({ message: "No data provided to update." });
+
         res.status(StatusCode.BAD_REQUEST).json({
           success: false,
           message: MESSAGES.ERROR.NO_UPDATE_DATA,
@@ -351,13 +333,12 @@ class CustomerContoller implements ICustomerController {
         return;
       }
 
-      // const updatedCustomer =
+ 
       await this._customerService.updateCustomerProfileId(customerId, { idProof });
 
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.ID_PROOF_UPDATED,
-        // customer: CustomerMapper.toDTO(updatedCustomer),
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);

@@ -12,7 +12,6 @@ interface ICarOwnerBookingRepository {
 
   markCarReturned(
     bookingId: string
-    // carownerId:string
   ): Promise<IBooking | null>;
   createWallet(userId: string): Promise<IWallet | null>;
   findWalletByUserId(userId: string): Promise<IWallet | null>;

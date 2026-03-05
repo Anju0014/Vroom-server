@@ -121,20 +121,9 @@ class CarOwnerBookingController implements ICarOwnerBookingController {
         console.log('error');
         return;
       }
-      // const carOwnerId = req.userId;
-      console.log('reached here*****');
-      // if(!carOwnerId){
-      //   console.log("owneidmissing")
-      //   res.status(StatusCode.NOT_FOUND).json({
-      //     success:false,
-      //     message:"not authenticated"
-      //   })
-      //   return
-      // }
-
+    
       const updatedBooking = await this._ownerBookingService.markCarReceived(
         bookingId
-        // carOwnerId
       );
 
       res.status(StatusCode.OK).json({

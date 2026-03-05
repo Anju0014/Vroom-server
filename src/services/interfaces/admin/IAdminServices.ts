@@ -23,19 +23,3 @@ export interface IAdminService {
   updateCustomerBlockStatus(customerId: string, newStatus: number): Promise<ICustomer | null>;
 }
 
-// import { AdminLoginResponseDTO } from '../../../dtos/admin/adminLogin.response.dto';
-// import { CustomerListResponseDTO } from '../../../dtos/customer/customerList.response.dto';
-// import { CarOwnerListResponseDTO } from '../../../dtos/carOwner/carOwnerList.response.dto';
-// import { CustomerDTO } from '../../../dtos/customer/customer.dto';
-
-// export interface IAdminService {
-//   loginAdmin(email: string, password: string): Promise<AdminLoginResponseDTO>;
-
-//   logoutAdmin(refreshToken: string): Promise<void>;
-
-//   listAllCustomers(page: number, limit: number, search: string): Promise<CustomerListResponseDTO>;
-
-//   listAllCarOwners(page: number, limit: number, search: string): Promise<CarOwnerListResponseDTO>;
-
-//   updateCustomerBlockStatus(customerId: string, blockStatus: number): Promise<CustomerDTO>;
-// }

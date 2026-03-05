@@ -20,6 +20,6 @@ cron.schedule('0 0 * * *', async () => {
   for (const booking of bookings) {
     const trackingContent = trackingEmailTemplate(booking.trackingUrl);
     await sendEmail({ to: booking.userId.email, ...trackingContent });
-    // await sendTrackingEmail(booking.userId.email, booking.trackingUrl);
+  
   }
 });

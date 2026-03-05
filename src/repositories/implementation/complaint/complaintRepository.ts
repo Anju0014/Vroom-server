@@ -16,13 +16,7 @@ class ComplaintRepository implements IComplaintRepository {
     return { complaints, total };;
   }
 
-  // async findAll(page:number,limit:number,search:string): Promise<IComplaint[]> {
-  //   // return await Complaint.find()
-  //   //   .sort({ createdAt: -1 });
-  //   return await Complaint.find()
-  //     .populate('raisedBy', 'fullName email phoneNumber')
-  //     .sort({ createdAt: -1 });
-  // }
+
 
   async findAll(
     page: number,

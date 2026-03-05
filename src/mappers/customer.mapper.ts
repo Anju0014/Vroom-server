@@ -64,11 +64,7 @@ export class CustomerMapper {
     };
   }
 
-  // static toIdProofDTO(customer: ICustomer): CustomerIdProofDTO {
-  //   return {
-  //     idProof:customer.idProof,
-  // }
-  // }
+
 
   static toDTOList(customers: ICustomer[]): CustomerDTO[] {
     return customers.map((c) => this.toDTO(c));

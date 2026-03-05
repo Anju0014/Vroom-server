@@ -61,18 +61,7 @@ class CustomerDashBoardRepository
   async findWalletByUserWithTransactions(userId: string, page: number, limit: number) {
     const skip = (page - 1) * limit;
 
-    // const result = await Wallet.aggregate([
-    //   { $match: { userId: new Types.ObjectId(userId) } },
-    //   {
-    //     $project: {
-    //       balance: 1,
-    //       totalTransactions: { $size: '$transactions' },
-    //       transactions: {
-    //         $slice: ['$transactions', skip, limit],
-    //       },
-    //     },
-    //   },
-    // ]);
+  
 
     const result = await Wallet.aggregate([
   {
@@ -85,7 +74,7 @@ class CustomerDashBoardRepository
   },
   {
     $sort: {
-      "transactions.date": -1, // newest first
+      "transactions.date": -1, 
     },
   },
   {
@@ -126,7 +115,7 @@ class CustomerDashBoardRepository
 
   async logWalletTransaction(
     userId: string,
-    type: string, // 'refund', 'payment', 'cancellation'
+    type: string, 
     amount: number,
     description: string
   ): Promise<void> {

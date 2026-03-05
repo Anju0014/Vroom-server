@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { stripe } from '@config/stripeConfig';
-import { Booking } from '@models/booking/bookingModel'; // Adjust path to your Booking model
+import { Booking } from '@models/booking/bookingModel'; 
 import { StatusCode } from '@constants/statusCode';
 import logger from '@utils/logger';
 
@@ -38,7 +38,7 @@ export const createPaymentData = async (req: Request, res: Response): Promise<vo
       return;
     }
 
-    // Create payment intent
+ 
     const paymentIntent = await stripe.paymentIntents.create({
       amount: Math.round(totalPrice * 100), // Convert rupees to paise
       currency: 'inr',
@@ -48,7 +48,7 @@ export const createPaymentData = async (req: Request, res: Response): Promise<vo
         carId,
         startDate,
         endDate,
-        bookingId, //  bookingId in metadata
+        bookingId, 
         integration_check: 'accept_a_payment',
       },
     });
