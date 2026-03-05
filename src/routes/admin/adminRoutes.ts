@@ -63,5 +63,13 @@ adminRouter.get('/getstats', (req, res) => {
   adminOwnerController.getStats(req, res);
 });
 
+adminRouter.get("/owner-wallets", (req, res) => {
+  adminOwnerController.getOwnerWallets(req, res);
+  });
+
+adminRouter.post(`/owner-payout`, (req, res) => {
+  adminOwnerController.payoutOwner(req, res);
+  });
+
 export default adminRouter;
 

@@ -11,7 +11,6 @@ class CarService implements ICarService {
   }
 
   async registerNewCar(carDetails: Partial<ICar>, ownerId: string): Promise<ICar> {
-    console.log('registering car for owner', ownerId);
     if (!ownerId) throw new Error('Owner ID is required');
 
     const carData: Partial<ICar> = {

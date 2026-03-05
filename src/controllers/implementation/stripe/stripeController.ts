@@ -3,6 +3,8 @@ import { stripe } from '@config/stripeConfig';
 import { Booking } from '@models/booking/bookingModel'; 
 import { StatusCode } from '@constants/statusCode';
 import logger from '@utils/logger';
+import { CustomRequest } from '@middlewares/authMiddleWare';
+import { CarOwner } from '@models/carowner/carOwnerModel';
 
 export const createPaymentData = async (req: Request, res: Response): Promise<void> => {
   logger.info('Received payment intent request:', req.body);
@@ -67,5 +69,52 @@ export const createPaymentData = async (req: Request, res: Response): Promise<vo
     }
     logger.error('Unexpected error:', err);
     res.status(StatusCode.INTERNAL_SERVER_ERROR).json({ error: 'Internal Server Error' });
+  }
+};
+
+export const createConnectAccount = async (
+  req: CustomRequest,
+  res: Response
+): Promise<void> => {
+  try {
+    const ownerId = req.userId;
+
+    const owner = await CarOwner.findById(ownerId);
+
+    if (!owner) {
+      res.status(StatusCode.NOT_FOUND).json({
+        error: "Owner not found",
+      });
+      return;
+    }
+
+    const account = await stripe.accounts.create({
+      type: "express",
+      country: "IN",
+      email: owner.email,
+      capabilities: {
+        transfers: { requested: true },
+      },
+    });
+
+    owner.stripeAccountId = account.id;
+    await owner.save();
+
+    const accountLink = await stripe.accountLinks.create({
+      account: account.id,
+      refresh_url: `${process.env.FRONTEND_URL}/owner/wallet`,
+      return_url: `${process.env.FRONTEND_URL}/owner/wallet?onboarding=complete`,
+      type: "account_onboarding",
+    });
+
+    res.json({
+      url: accountLink.url,
+    });
+  } catch (error) {
+    logger.error("Stripe Connect Error:", error);
+
+    res.status(StatusCode.INTERNAL_SERVER_ERROR).json({
+      error: "Failed to create Stripe Connect account",
+    });
   }
 };

@@ -18,7 +18,6 @@ class CustomerContoller implements ICustomerController {
   async registerBasicDetails(req: Request, res: Response): Promise<void> {
     try {
       const { customer } = await this._customerService.registerBasicDetails(req.body);
-      console.log(customer);
       res.status(StatusCode.CREATED).json({
         success: true,
         message: MESSAGES.SUCCESS.OTP_SENT,
@@ -32,7 +31,6 @@ class CustomerContoller implements ICustomerController {
   async verifyOtp(req: Request, res: Response): Promise<void> {
     try {
       const { email, otp } = req.body;
-      console.log(email, otp);
       await this._customerService.otpVerify(email, otp);
       res.status(StatusCode.OK).json({
         success: true,
@@ -88,7 +86,6 @@ class CustomerContoller implements ICustomerController {
         });
         return;
       }
-      console.log(accessToken);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.LOGIN_SUCCESS,

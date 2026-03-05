@@ -4,11 +4,12 @@ import { BaseRepository } from '@repositories//base/BaseRepository';
 import { CarOwner, ICarOwner } from '@models/carowner/carOwnerModel';
 import { Car, ICar } from '@models/car/carModel';
 import { Booking } from '@models/booking/bookingModel';
-import { PipelineStage } from 'mongoose';
+import { PipelineStage, Types } from 'mongoose';
 import { buildSearchQuery } from '@utils/queryUtils';
 import logger from '@utils/logger';
 import { ICarPopulated } from '@models/car/carTypesModel';
 import { Customer } from '@models/customer/customerModel';
+import { IWallet, Wallet } from '@models/wallet/walletModel';
 
 class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwnerRepository {
   constructor() {
@@ -228,6 +229,23 @@ class AdminOwnerRepository extends BaseRepository<IAdmin> implements IAdminOwner
       startDate: { $lte: today },
       endDate: { $gte: today },
     });
+  }
+
+async getOwnerWallets(): Promise<IWallet[]> {
+  return Wallet.find({ userType: "CarOwner" })
+    .populate("userId", "fullName email payoutEnabled")
+    .lean();
+}
+
+async getWalletByOwnerId(ownerId: string): Promise<IWallet | null> {
+  return Wallet.findOne({
+    userId: new Types.ObjectId(ownerId),
+    userType: "CarOwner",
+  });
+}
+
+  async savewallet(wallet: any):Promise<void> {
+    return wallet.save();
   }
 }
 export default AdminOwnerRepository;

@@ -4,7 +4,6 @@ import { sendEmail } from '@utils/emailconfirm';
 import { trackingEmailTemplate } from '@templates/emailTemplates';
 
 cron.schedule('0 0 * * *', async () => {
-  console.log('Running daily booking job...');
 
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);

@@ -48,14 +48,12 @@ export const sendEmail = async ({
   text: string;
 }) => {
   try {
-    console.log('sending email');
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to,
       subject,
       text,
     });
-    console.log(`Email sent to ${to}`);
   } catch (error) {
     console.error('Error sending email:', error);
   }

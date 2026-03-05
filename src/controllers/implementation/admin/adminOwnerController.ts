@@ -204,11 +204,37 @@ class AdminOwnerController implements IAdminOwnerController {
   async getStats(req: Request, res: Response): Promise<void> {
     try {
       const stats = await this._adminOwnerService.getAdminStats();
-      console.log('stats', stats);
       res.status(StatusCode.OK).json({
         success: true,
         message: MESSAGES.SUCCESS.STATS_RETRIEVED ?? 'Vroom stats retrieved successfully',
         data: stats,
+      });
+    } catch (error) {
+      this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+    async getOwnerWallets(req: Request, res: Response) {
+    try {
+      const wallets = await this._adminOwnerService.getOwnerWallets();
+      res.status(StatusCode.OK).json({
+        success: true,
+        data: wallets,
+      });
+    } catch (error) {
+      this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  async payoutOwner(req: Request, res: Response) {
+    try {
+      const { ownerId, amount } = req.body;
+console.log("reached")
+      const payout = await this._adminOwnerService.payoutOwner(ownerId, amount);
+
+      res.status(StatusCode.OK).json({
+        success: true,
+        data: payout,
       });
     } catch (error) {
       this.handleError(res, error, StatusCode.INTERNAL_SERVER_ERROR);
@@ -229,5 +255,6 @@ class AdminOwnerController implements IAdminOwnerController {
       message: errorMessage,
     });
   }
+  
 }
 export default AdminOwnerController;

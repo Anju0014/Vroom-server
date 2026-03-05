@@ -13,7 +13,6 @@ const s3 = new S3Client({
 });
 
 export const generatePresignedUrl = async (fileName: string, fileType: string) => {
-  console.log('ffjjifjij');
   const key = `car-images/${Date.now()}-${fileName}`;
 
   const command = new PutObjectCommand({

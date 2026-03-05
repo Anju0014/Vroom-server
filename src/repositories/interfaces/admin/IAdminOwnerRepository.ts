@@ -2,6 +2,7 @@ import { ICar } from '@models/car/carModel';
 import { ICarOwner } from '@models/carowner/carOwnerModel';
 import { IBooking } from '@models/booking/bookingModel';
 import { ICarPopulated } from '@models/car/carTypesModel';
+import { IWallet } from '@models/wallet/walletModel';
 
 interface IAdminOwnerRepository {
   getAllOwnerforVerify(
@@ -33,5 +34,9 @@ interface IAdminOwnerRepository {
   countCars(): Promise<number>;
   countBookings(): Promise<number>;
   countActiveBookings(): Promise<number>;
+  getOwnerWallets() :Promise<IWallet[]|null>
+  getWalletByOwnerId(ownerId: string):Promise<IWallet|null> 
+  savewallet(wallet: any) :Promise<void>
+  
 }
 export default IAdminOwnerRepository;

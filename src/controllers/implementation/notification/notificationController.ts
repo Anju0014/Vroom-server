@@ -54,10 +54,7 @@ class NotificationController implements INotificationController {
     try {
  
       const userId = req.query.userId as string;
-      console.log(req.params,req.query)
-console.log(userId)
       if ( !userId) {
-         console.log("no userId")
         res.status(StatusCode.BAD_REQUEST).json({
          
           success: false,
@@ -67,7 +64,6 @@ console.log(userId)
       }
 
       await this._notificationService.markAllAsRead(userId);
-      console.log("ok")
       res.status(StatusCode.OK).json({
         success: true,
         // data: updated,

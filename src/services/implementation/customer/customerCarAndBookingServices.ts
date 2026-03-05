@@ -134,7 +134,6 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
     paymentMethod: 'wallet' | 'stripe'
   ): Promise<IBooking> {
     const booking = await this._customerCarRepository.findBookingById(bookingId);
-    console.log('booking-old-confirm', booking);
     if (!booking || booking.status !== 'agreementAccepted') {
       throw new Error('Invalid or non-pending booking');
     }
@@ -146,9 +145,7 @@ class CustomerCarAndBookingService implements ICustomerCarAndBookingService {
     if (!booking.bookingId) {
       booking.bookingId = await this._customerCarRepository.generateBookingId();
     }
-    console.log('old -confirm???', booking);
     const newbooking = await this._customerCarRepository.saveBooking(booking);
-    console.log('newbooking-confirm', newbooking);
     const token = generateTrackingToken();
     const frontendUrl = process.env.FRONTEND_URL;
     const trackingUrl = `${frontendUrl}/customer/tracking/${bookingId}?token=${token}`;

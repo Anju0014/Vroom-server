@@ -141,7 +141,6 @@ customerRouter.post(`/bookings/:bookingId/verify-pickup-otp`, authMiddleware, (r
 );
 
 customerRouter.get('/bookings/getBalance', authMiddleware, (req, res) => {
-  console.log(' Wallet balance endpoint hit!');
   customerCarAndBookingController.getWalletBalance(req, res);
 });
 
@@ -150,7 +149,6 @@ customerRouter.post(`/bookings/:bookingId/verify-pickup-otp`, authMiddleware, (r
 );
 
 customerRouter.get('/test', authMiddleware, (req, res) => {
-  console.log(' Wallet balance endpoint hit!');
   customerCarAndBookingController.getWalletBalance(req, res);
 });
 customerRouter.post(`/bookings/payWithWalletBalance`, authMiddleware, (req, res) =>

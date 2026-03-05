@@ -118,8 +118,6 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
       }
       const cars = await this._ownerscarService.getCarsByOwner(ownerId, page, limit);
       const total = await this._ownerscarService.getCarsCount(ownerId);
-
-      console.log(cars);
       const carDTOs = CarMapper.toCarDTOs(cars);
       const response: CarListResponseDTO = { cars: carDTOs, total };
 
@@ -196,7 +194,6 @@ class CarOwnerCarsController implements ICarOwnerCarsController {
         ownerId,
         unavailableDates
       );
-      console.log(car);
       const carResponse = CarMapper.toCarDTO(car);
       res.status(StatusCode.OK).json({
         success: true,

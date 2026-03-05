@@ -5,6 +5,8 @@ import { Booking, IBooking } from '@models/booking/bookingModel';
 import { IWallet, Wallet } from '@models/wallet/walletModel';
 import logger from '@utils/logger';
 import { StdioNull } from 'node:child_process';
+import { Types } from 'mongoose';
+import { CarOwner } from '@models/carowner/carOwnerModel';
 
 class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwnerBookingRepository {
   constructor() {
@@ -63,7 +65,6 @@ class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwne
     bookingId: string
  
   ): Promise<IBooking | null> {
-    console.log(bookingId);
     return Booking.findOneAndUpdate(
       {
         bookingId,
@@ -122,5 +123,104 @@ class CarOwnerBookingRepository extends BaseRepository<ICar> implements ICarOwne
       endDate: { $gte: today },
     });
   }
+  async findWalletByUserWithTransactions(userId: string, page: number, limit: number) {
+  const skip = (page - 1) * limit;
+
+  const result = await Wallet.aggregate([
+    {
+      $match: {
+        userId: new Types.ObjectId(userId),
+      },
+    },
+    {
+      $unwind: "$transactions",
+    },
+    {
+      $sort: {
+        "transactions.date": -1,
+      },
+    },
+    {
+      $group: {
+        _id: "$_id",
+
+        balance: { $first: "$balance" },
+        pendingPayout: { $first: "$pendingPayout" },
+        totalWithdrawn: { $first: "$totalWithdrawn" },
+        currency: { $first: "$currency" },
+        payoutEnabled: { $first: "$payoutEnabled" },
+        lastPayout: { $first: "$lastPayout" },
+
+        totalTransactions: { $sum: 1 },
+
+        transactions: { $push: "$transactions" },
+      },
+    },
+    {
+      $project: {
+        balance: 1,
+        pendingPayout: 1,
+        totalWithdrawn: 1,
+        currency: 1,
+        payoutEnabled: 1,
+        lastPayout: 1,
+        totalTransactions: 1,
+        transactions: {
+          $slice: ["$transactions", skip, limit],
+        },
+      },
+    },
+  ]);
+
+  return result[0] || null;
+}
+  // async findWalletByUserWithTransactions(userId: string, page: number, limit: number) {
+  //     const skip = (page - 1) * limit;
+  
+  
+  
+  //     const result = await Wallet.aggregate([
+  //   {
+  //     $match: {
+  //       userId: new Types.ObjectId(userId),
+  //     },
+  //   },
+  //   {
+  //     $unwind: "$transactions",
+  //   },
+  //   {
+  //     $sort: {
+  //       "transactions.date": -1, 
+  //     },
+  //   },
+  //   {
+  //     $group: {
+  //       _id: "$_id",
+  //       balance: { $first: "$balance" },
+  //       totalTransactions: { $sum: 1 },
+  //       transactions: { $push: "$transactions" },
+  //     },
+  //   },
+  //   {
+  //     $project: {
+  //       balance: 1,
+  //       totalTransactions: 1,
+  //       transactions: {
+  //         $slice: ["$transactions", skip, limit],
+  //       },
+  //     },
+  //   },
+  // ]);
+  //     return result[0] || null;
+  //   }
+  
+    async getTransactionCount(userId: string): Promise<number> {
+      const wallet = await Wallet.findOne({ userId }, { transactions: 1 });
+      return wallet ? wallet.transactions.length : 0;
+    }
+  async getPayoutStatus(userId: string): Promise<boolean> {
+  const owner = await CarOwner.findById(userId);
+  return owner?.payoutEnabled ?? false;
+}
 }
 export default CarOwnerBookingRepository;

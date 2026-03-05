@@ -15,4 +15,7 @@ export interface ICarOwnerBookingService {
 
   ): Promise<IBooking>;
   getOwnerStats(carOwnerId: string): Promise<Stats>;
+  getOwnerWallet(userId: string, page: number, limit: number): Promise<any[]>;
+  getOwnerWalletTransactionCount(userId: string): Promise<number>;
+  getPayoutStatus(userId:string):Promise<boolean>;
 }

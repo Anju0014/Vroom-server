@@ -136,4 +136,11 @@ carOwnerRouter.get('/getStats', authMiddleware, (req, res) => {
   carOwnerBookingController.getOwnerStats(req, res);
 });
 
+carOwnerRouter.get('/me/wallet', authMiddleware, (req, res) =>
+  carOwnerBookingController.getOwnerWalletDetails(req, res)
+);
+
+carOwnerRouter.post('/create-account', authMiddleware, (req, res) =>
+  carOwnerBookingController.createConnectAccount(req, res)
+)
 export default carOwnerRouter;

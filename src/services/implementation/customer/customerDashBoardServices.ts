@@ -42,7 +42,6 @@ class CustomerDashBoardService implements ICustomerDashBoardService {
     let wallet = await this._customerDashRepository.findWalletByUserId(booking.userId.toString());
 
     if (!wallet) {
-      console.log('Wallet not found. Creating new wallet...');
       wallet = await this._customerDashRepository.createWallet(booking.userId.toString());
       if (!wallet) throw new Error('Failed to create wallet');
     }
@@ -53,7 +52,6 @@ class CustomerDashBoardService implements ICustomerDashBoardService {
           payment_intent: booking.transactionId,
           amount: refundAmount * 100, // Stripe uses cents/paise
         });
-        console.log('Stripe refund processed:', refund.id);
       } catch (err) {
         console.error('Stripe refund failed:', err);
         throw new Error('Stripe refund failed. Cancellation aborted.');

@@ -26,7 +26,6 @@ class ChatController implements IChatController {
   }
 
   async getOwnerChats(req: CustomRequest, res: Response) {
-    console.log('reached at ownerchats');
     const ownerId = req.userId;
     if (!ownerId) {
       logger.warn('missing');

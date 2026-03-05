@@ -23,7 +23,6 @@ export class NotificationRepository
       { userId, isRead: false },
       { $set: { isRead: true } }
     )
-    console.log("notification",notification)
     return 
   }
 

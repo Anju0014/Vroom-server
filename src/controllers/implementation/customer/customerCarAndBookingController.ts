@@ -296,7 +296,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
 
   async getBookingById(req: Request, res: Response): Promise<void> {
     const { bookingId } = req.params;
-    console.log(bookingId);
   
 
     const booking = await Booking.findOne({
@@ -304,12 +303,9 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     });
 
     if (!booking) {
-      console.log('error occured');
       res.status(StatusCode.NOT_FOUND).json({ message: 'Booking not found' });
       return;
     }
-
-    console.log('booking->', booking);
     res.json({ data: booking });
   }
 
@@ -323,7 +319,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     }).populate('userId', 'email');
 
     if (!booking) {
-      console.log('error');
       res.status(StatusCode.NOT_FOUND).json({ message: 'Booking not found' });
       return;
     }
@@ -335,10 +330,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     booking.pickupOtpExpiresAt = new Date(Date.now() + 5 * 60 * 1000); 
 
     await booking.save();
-
-    console.log(booking);
-  
-
     res.json({ message: 'Pickup OTP sent to your email' });
   }
 
@@ -354,7 +345,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     });
 
     if (!booking || !booking.pickupOtp) {
-      console.log('error ....', booking.pickupOtp);
       res.status(StatusCode.BAD_REQUEST).json({ message: 'Invalid request' });
       return;
     }
@@ -362,7 +352,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     const hashedOtp = crypto.createHash('sha256').update(otp).digest('hex');
 
     if (booking.pickupOtp !== hashedOtp || booking.pickupOtpExpiresAt < new Date()) {
-      console.log('error in otp');
       res.status(StatusCode.BAD_REQUEST).json({ message: 'Invalid or expired OTP' });
       return;
     }
@@ -383,7 +372,6 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
     const wallet = await Wallet.findOne({ userId });
     const booking = await Booking.findOne({ _id: bookingId });
     if (!wallet) {
-      console.log('show wallet no');
       res.status(StatusCode.NOT_FOUND).json({ message: 'Wallet not found' });
       return;
     }
@@ -437,17 +425,14 @@ class CustomerCarAndBookingController implements ICustomerCarAndBookingControlle
   }
 
   async getWalletBalance(req: CustomRequest, res: Response): Promise<void> {
-    console.log('come');
     const userId = req.userId;
 
     const wallet = await Wallet.findOne({ userId });
 
     if (!wallet) {
-      console.log('no wallet');
       res.status(StatusCode.NOT_FOUND).json({ message: 'Wallet not found' });
       return;
     }
-    console.log(wallet.balance);
     res.json({ balance: wallet.balance });
   }
 }

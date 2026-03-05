@@ -5,7 +5,6 @@ import { StatusCode } from '@constants/statusCode';
 const router: Router = express.Router();
 
 router.post('/generate-upload-url', async (req: Request, res: Response): Promise<void> => {
-  console.log('jjukk');
   const { fileName, fileType } = req.body;
   if (!fileName || !fileType) {
     res.status(StatusCode.BAD_REQUEST).json({ error: 'Missing parameters' });

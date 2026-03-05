@@ -33,6 +33,8 @@ interface ICarOwner extends Document {
   role: 'carOwner';
   updatedAt: Date;
   createdAt: Date;
+  stripeAccountId?: string;
+  payoutEnabled?: boolean;
 }
 
 const CarOwnerSchema = new Schema<ICarOwner>(
@@ -117,6 +119,14 @@ const CarOwnerSchema = new Schema<ICarOwner>(
     },
     provider: {
       type: String,
+    },
+    stripeAccountId:{
+      type:String,
+      default: null
+    },
+    payoutEnabled: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }

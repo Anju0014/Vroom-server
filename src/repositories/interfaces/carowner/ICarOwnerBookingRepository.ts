@@ -19,5 +19,8 @@ interface ICarOwnerBookingRepository {
   countCars(carOwnerId: string): Promise<number>;
   countBookings(carOwnerId: string): Promise<number>;
   countActiveBookings(carOwnerId: string): Promise<number>;
+   findWalletByUserWithTransactions(userId: string, page: number, limit: number): Promise<any>;
+  getTransactionCount(userId: string): Promise<number>;
+  getPayoutStatus(userId: string): Promise<boolean>;
 }
 export default ICarOwnerBookingRepository;

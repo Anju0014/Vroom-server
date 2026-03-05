@@ -1,7 +1,7 @@
 import IAdminOwnerRepository from '@repositories/interfaces/admin/IAdminOwnerRepository';
 import { IAdminOwnerService } from '@services/interfaces/admin/IAdminOwnerServices';
 
-import { ICarOwner } from '@models/carowner/carOwnerModel';
+import { CarOwner, ICarOwner } from '@models/carowner/carOwnerModel';
 import { sendEmail } from '@utils/emailconfirm';
 import { ICar } from '@models/car/carModel';
 
@@ -25,6 +25,8 @@ import logger from '../../../utils/logger';
 import { IBooking } from '../../../models/booking/bookingModel';
 import { ICarPopulated } from '@models/car/carTypesModel';
 import { Stats } from '@app-types/stats';
+import { stripe } from '@config/stripeConfig';
+import { IWallet } from '@models/wallet/walletModel';
 
 class AdminOwnerService implements IAdminOwnerService {
   private _adminOwnerRepository: IAdminOwnerRepository;
@@ -202,6 +204,55 @@ class AdminOwnerService implements IAdminOwnerService {
       totalBookings,
       activeRentals,
     };
+  }
+  async getOwnerWallets():Promise<IWallet[]|null> {
+    return  this._adminOwnerRepository.getOwnerWallets();
+  }
+
+  async payoutOwner(ownerId: string, amount: number):Promise<{ wallet: IWallet; transferId: string }>  {
+
+    const owner = await CarOwner.findById(ownerId);
+
+    if (!owner?.stripeAccountId) {
+      throw new Error("Stripe account not found");
+    }
+
+    if (!owner.payoutEnabled) {
+      throw new Error("Payout not enabled for this owner");
+    }
+
+    const wallet = await this._adminOwnerRepository.getWalletByOwnerId(ownerId);
+
+    if (!wallet) throw new Error("Wallet not found");
+
+    if (wallet.balance < amount) {
+      throw new Error("Insufficient wallet balance");
+    }
+
+    const transfer = await stripe.transfers.create({
+      amount: amount * 100,
+      currency: "inr",
+      destination: owner.stripeAccountId,
+    });
+
+    wallet.balance -= amount;
+    wallet.totalWithdrawn += amount;
+
+    wallet.transactions.push({
+      transactionId: transfer.id,
+      type: "payout",
+      amount,
+      description: "Admin payout",
+      status: "completed",
+      date: new Date(),
+    });
+
+    await  this._adminOwnerRepository.savewallet(wallet);
+
+   return {
+  wallet,
+  transferId: transfer.id,
+};
   }
 }
 

@@ -294,7 +294,6 @@ class CarOwnerController implements ICarOwnerController {
         });
         return;
       }
-      console.log(ownerProfile);
       res.status(StatusCode.OK).json({
         success: true,
         carOwner: CarOwnerMapper.toDTOProfile(ownerProfile),

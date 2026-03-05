@@ -63,13 +63,23 @@ class CarOwnerBookingService implements ICarOwnerBookingService {
     }
 
     wallet.balance += payoutAmount;
-    wallet.transactions.push({
-      transactionId: `payout_${booking.bookingId}_${Date.now()}`,
-      type: 'credit',
-      amount: payoutAmount,
-      description: `Payout for booking ${booking.bookingId}`,
-      date: new Date(),
-    });
+    wallet.pendingPayout += payoutAmount;
+    // wallet.transactions.push({
+    //   transactionId: `payout_${booking.bookingId}_${Date.now()}`,
+    //   type: 'credit',
+    //   amount: payoutAmount,
+    //   description: `Payout for booking ${booking.bookingId}`,
+    //   date: new Date(),
+    // });
+     wallet.transactions.push({
+    transactionId: `credit_${booking.bookingId}_${Date.now()}`,
+    type: "credit",
+    amount: payoutAmount,
+    bookingId: booking._id,
+    description: `Trip earnings for booking ${booking.bookingId}`,
+    status: "completed",
+    date: new Date(),
+  });
 
     await this._ownersBookingRepository.saveWallet(wallet);
     await booking.save();
@@ -89,6 +99,16 @@ class CarOwnerBookingService implements ICarOwnerBookingService {
       totalBookings,
       activeRentals,
     };
+  }
+
+    async getOwnerWallet(userId: string, page: number, limit: number) {
+    return this._ownersBookingRepository.findWalletByUserWithTransactions(userId, page, limit);
+  }
+    async getOwnerWalletTransactionCount(userId: string) {
+    return this._ownersBookingRepository.getTransactionCount(userId);
+  }
+     async getPayoutStatus(userId: string) {
+    return this._ownersBookingRepository.getPayoutStatus(userId);
   }
 }
 export default CarOwnerBookingService;

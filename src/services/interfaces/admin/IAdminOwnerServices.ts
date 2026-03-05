@@ -3,6 +3,7 @@ import { ICar } from '@models/car/carModel';
 import { IBooking } from '@models/booking/bookingModel';
 import { ICarPopulated } from '@models/car/carTypesModel';
 import { Stats } from '@app-types/stats';
+import { IWallet } from '@models/wallet/walletModel';
 
 export interface IAdminOwnerService {
   listAllOwnerforVerify(
@@ -31,4 +32,6 @@ export interface IAdminOwnerService {
   updateCarBlockStatus(carId: string, newStatus: number): Promise<ICar>;
   updateCarVerifyStatus(carId: string, verifyDetails: Partial<ICar>): Promise<ICar>;
   getAdminStats(): Promise<Stats>;
+  getOwnerWallets() :Promise<IWallet[]|null> ;
+  payoutOwner(ownerId: string, amount: number):Promise<{ wallet: IWallet; transferId: string }> ;
 }
